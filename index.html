@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf6ec">
-<meta name="description" content="去曼谷、东京、苏黎世各打一个月的工。你每个月能存多少钱？一周能休几天？">
+<meta name="description" content="在津巴布韦当淘金人，在纽约送外卖，或回到大停电时的哈瓦那。换份工作，你能过上什么样的生活？">
 <title>全球打工重开 · 你想在哪座城市生活？</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:light}
@@ -308,12 +308,85 @@ body:has(.reading) header{height:68px}
  @keyframes posted{from{opacity:.1;translate:0 -6px}to{opacity:1;translate:0}}
 }
 .paid .equiv{color:var(--light);font-size:14px;font-weight:500}
+
+/* New lives */
+#atlas9,.draw9{display:inline-flex;align-items:center;justify-content:center;background:#17413b;padding:7px 13px;border-radius:24px;color:#fffefa;font-weight:680;gap:6px;white-space:nowrap}
+body[data-screen="episode"] #atlas9,body[data-screen="catalog"] #atlas9{display:none}
+body[data-screen="catalog"] #trips{display:block}
+body[data-screen="catalog"] :is(header,footer),.catalog9{width:min(920px,92%);margin:auto}
+.catalog9{padding:30px 0 20px;min-height:calc(100svh - 150px)}
+.choose9,.fil9,.meta9,.label9 small,.episode9 .paid{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.choose9 h1{margin:0;font-family:inherit;font-weight:780;font-size:30px;letter-spacing:-.03em}
+.draw9{font-size:15px;padding:10px 15px}
+.fil9{justify-content:flex-start;gap:28px;margin:17px 0 20px;border-bottom:1px solid #d6d6bf}
+.fil9 button{padding:10px 2px;font-weight:630;border-bottom:3px solid transparent;color:#5f6b60}
+.fil9 .selected9{border-bottom-color:#b24b26;color:#973419;font-weight:760}
+.grid9{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.cover9{display:flex;border-radius:16px;border:1px solid #d3d6c7;box-shadow:0 3px 0 #263a2910;background:var(--paper);overflow:hidden;align-items:stretch;min-height:142px}
+.art9{position:relative;flex:0 0 35%;overflow:hidden;min-height:100%}
+.place9{width:100%;height:100%;position:absolute;inset:0;object-position:70% 50%;display:block}
+.label9{padding:14px;display:flex;flex:1;flex-direction:column;justify-content:center}
+.label9 small,.label9 span{color:#435852;line-height:1.48;font-size:15px}
+.label9 small{font-size:13px;gap:3px;flex-wrap:wrap;color:#8d422a;font-weight:600}
+.label9 i{font-style:normal;color:#236154;font-size:13px}
+.label9 b{font-size:18px;line-height:1.35;margin:4px 0 7px}
+.end9{display:flex;justify-content:center;padding:10px}
+.meta9{margin-bottom:10px;font-weight:640;font-size:15px}
+.meta9 span{color:#59675f;font-size:14px}
+.episode9 .ticketText{max-width:75%;padding-right:0;background:var(--deep)}
+.episode9 .ticketText:after{inset:0 -35px 0 99%}
+.episode9 .role{letter-spacing:.01em}
+.episode9 .hours{font-size:16px}
+.episode9 .pay{line-height:1.4;gap:8px;flex-wrap:wrap}
+.episode9 .pay strong{font-size:28px}
+.episode9 .vista{width:52%}
+.episode9 .earn9,.episode9 .row strong.earn9{color:#206349}
+.episode9 .paid button{font-size:15px}
+.episode9 .paid button+button{font-size:14px;color:#4e605c;flex-shrink:0}
+.episode9 .row strong{white-space:normal;font-size:16px}
+.episode9 .reader{margin-top:16px}
+.episode9 .paid+.reader{margin-top:12px}
+.episode9 .end{margin-top:15px}
+.episode9 .ask h1{max-width:95%}
+.episode9 .end h1{font-size:24px}
+.episode9 .row{gap:5px 14px}
+.episode9 .detail{margin-top:5px}
+.episode9 .links{gap:9px;font-size:14px}
+.episode9 #note9{text-align:center;font-size:14px;color:#53665e}
+@media(hover:hover){.cover9:hover{border-color:#548071;box-shadow:0 4px 0 #17413833}#atlas9:hover,.draw9:hover{color:#ffe19b}.fil9 button:hover{color:#953924}}
+@media(prefers-reduced-motion:no-preference){.enter9 .vista{animation:pan .65s ease-out both}.enter9 .role{animation:roll .36s ease both}.enter9 .pay{animation:roll .4s .12s ease both}.cover9{animation:appear .27s ease-out}}
+@media(max-width:850px){
+ .grid9{grid-template-columns:1fr;gap:12px}
+ body[data-screen="catalog"] :is(header,footer),.catalog9{width:min(92%,570px)}
+ .catalog9{padding:19px 0}
+ .choose9 h1{font-size:22px}.fil9{margin:12px 0 15px;gap:22px;font-size:15px}
+ .cover9{min-height:118px}
+ .art9{flex-basis:32%}.art9 .place9{width:116%;left:-14%}
+ .label9{padding:12px}.label9 b{font-size:17px;margin:4px 0}
+ .label9 span{font-size:15px}.label9 small{font-size:13px}
+ .episode9 .pay strong{font-size:clamp(20px,5.6vw,26px)}
+ .episode9 .ticketText{padding:15px 0 15px 4%;max-width:68%}
+ .episode9 .hours,.episode9 .pay{font-size:14px}
+ .episode9 .role{font-size:16px}
+ .episode9 .pay{gap:2px 6px}
+ .episode9 .vista{width:50%}.episode9 .end h1{font-size:21px}
+ .episode9 .meta9{margin:0 2px 9px}
+ .episode9 .row strong{font-size:15px}
+ .episode9 .options .choice{gap:8px}
+ .draw9{font-size:14px;padding:8px 12px}
+ header #trips{display:none!important}
+ body[data-screen="catalog"] header #trips{display:inline-block!important}
+ header nav{gap:10px}#atlas9{padding:6px 10px}
+}
+@media(max-width:480px){header #logo{font-size:16px}header nav{gap:8px}header #logo svg{width:26px}header #currency{padding:5px 6px}header #currency svg{width:13px}}
+@media(max-width:380px){.choose9 h1{font-size:19px}.draw9{padding:7px 10px;gap:4px}.episode9 .ticketText{max-width:72%}header #logo{font-size:15px}header #logo svg{width:22px}header nav{gap:7px}header #atlas9{padding:6px 8px}.episode9 .links{font-size:13px}.art9{flex-basis:29%}.label9{padding:10px}.label9 b{font-size:16px}.label9 span{font-size:14px}}
+
 </style>
 </head>
 <body>
 <header>
  <button id="logo" data-do="map" aria-label="全球打工重开，换座城市"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="23" cy="24" r="20" fill="#16433f"/><g stroke="#fff8e3" stroke-width="1.6" transform="rotate(24 23 24)"><circle cx="23" cy="24" r="14"/><ellipse cx="23" cy="24" rx="6.6" ry="14"/><path d="M9 24h28M12 16q10 4 22 0M12 32q10-4 22 0"/></g><path d="m32 5 14-3-6 14-2-7z" fill="#e65a31"/></svg>全球打工重开</button>
- <nav><button data-do="money" id="currency" title="切换显示货币"></button><button data-do="map" id="trips">换城市</button><button data-do="about">关于游戏</button></nav>
+ <nav><button id="atlas9" data-do="open9">选职业</button><button data-do="money" id="currency" title="切换显示货币"></button><button data-do="map" id="trips">换城市</button><button data-do="about">关于</button></nav>
 </header>
 <main id="stage" tabindex="-1"></main>
 <footer><span id="foot"></span><button data-do="journal">我的进度</button></footer>
@@ -840,8 +913,8 @@ function travel(journal=false){
  openSheet(journal?'我的进度':'接下来想去哪里？',`<p>${journal?'你已经在 '+S.done.length+' 座城市过完了一个月。'+saved:'进度会保留，随时可以回来接着玩。'}</p><div class="sheetList">${items}</div>${S.done.length===3?btn('decide','回看我的三种生活','primary'):''}${btn('random',icon('repeat')+'随机换一座城市')}`)
 }
 function about(){
- openSheet('关于全球打工重开',`<p>如果明天换个地方上班，你会住在哪儿，和谁吃饭，一周能有几天留给自己？</p>
- <p>每一局，你都是 24 岁，在当地过一个普通的月份。看到喜欢的生活就选，想反悔随时可以回上一步。玩完三座城市，你可以选出最想住的城市。</p>
+ openSheet('关于全球打工重开',`<p>点上方的「选职业」，可体验三城以外的独立故事。每个故事都有自己的结算方式和资料来源。</p><p>如果明天换个地方上班，你会住在哪儿，和谁吃饭，一周能有几天留给自己？</p>
+ <p>原版三城里，你都是 24 岁，在当地过一个普通的月份。看到喜欢的生活就选，想反悔随时可以回上一步。玩完三座城市，你可以选出最想住的城市。</p>
  <details><summary>钱是怎么算的？</summary>
  <p>到手工资已经扣了预计税费和个人社保。瑞士的基本医保另外付，先按未领补贴计算。第 13 薪不会分摊到每月。</p>
  <p>先从到手工资里扣掉房租、吃饭、交通等这局提到的开销。年结余按普通月份乘 12，不含第 13 薪。没选的项目不会自动加进账单。可退的押金、入住礼金和一次性采购不算进普通月份。余额只代表付完所列项目后手里的钱。</p>
@@ -889,6 +962,7 @@ function showPlan(k){
  })
 }
 function navigate(action){
+ if(action9(action))return
  const k=Number(action.slice(-1))
  if(action.startsWith('plan')){showPlan(k);save();return}
  if(action==='close'){sheet.close();return}
@@ -936,7 +1010,9 @@ sheet.addEventListener('click',e=>{
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()
 })
 document.addEventListener('keydown',e=>{
- if(sheet.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat||S.view!=='story'||!live.choices)return
+ if(sheet.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+ if(screen9){const j=keys.indexOf(e.key.toUpperCase());if(chapter9?.turn?.opts[j])action9('take'+j);return}
+ if(S.view!=='story'||!live.choices)return
  const k=keys.indexOf(e.key.toUpperCase())
  if(k>=0&&live.choices[k])navigate('pick'+k)
 })
@@ -1010,6 +1086,409 @@ async function sendCard(){
 }
 
 
+const sources9={"film":["https://www.bilibili.com/video/BV17E896RE5G/","影视飓风 · 非洲淘金"],"zim":["https://www.rbz.co.zw/documents/Exchange_Rates/2024/September/RATES_27_SEPTEMBER_2024.pdf#page=1","津巴布韦央行 · 9月27日"],"zold":["https://www.rbz.co.zw/documents/Exchange_Rates/2024/September/RATES_26_SEPTEMBER_2024.pdf#page=1","津巴布韦央行 · 9月26日"],"gold":["https://www.zimfieldguide.com/sites/midlands/zimbabwe%E2%80%99s-artisanal-miners-popularly-known-makorokoza-risk-their-lives-make-decent-living","Zimbabwe Field Guide · 淘金分账"],"gang":["https://www.crisisgroup.org/sites/default/files/294-all-that-glitters-zimbabwe-.pdf#page=19","国际危机组织 · 矿区冲突"],"cuba":["https://eltoque.com/cuba-2024-comer-menos-pagar-mas","elTOQUE · 2024 古巴食品价格"],"power":["https://www.cbsnews.com/news/cuba-blackout-electricity-not-fully-restored-major-power-outage/","CBS · 2024年10月停电"],"ny":["https://www.nyc.gov/mayors-office/news/2025/04/mayor-adams-full-minimum-pay-rate-app-based-restaurant-delivery-workers-now-in","纽约市政府 · 2025年外卖报酬"],"au":["https://au.seek.com/Dump-Truck-Operator-%2B-FIFO-jobs/in-All-Perth-WA","SEEK · 西澳矿卡招聘"],"ig":["https://www.igmetall.de/download/20250324_Metall_Elektroindustrie_ERA_Tabellen_7e4cd62f0fce7927100fe5287f4e1b152ac9a030.pdf#page=1","IG Metall · 金属行业工资表"],"tech":["https://in.indeed.com/career/junior-software-engineer/salaries/Bengaluru--Karnataka","Indeed · 班加罗尔初级软件工程师"],"office":["https://haken.en-japan.com/shinjukuku/ippanjimu/zaitaku/","エン派遣 · 新宿办公室招聘"],"truck":["https://www.bls.gov/ooh/transportation-and-material-moving/heavy-and-tractor-trailer-truck-drivers.htm","美国劳工统计局 · 重型卡车司机"],"nhs":["https://www.nhsemployers.org/articles/pay-scales-202526","NHS · 2025/26 薪级表"],"night":["https://www.nhsemployers.org/articles/unsocial-hours-payments","NHS · 夜间和周日补贴"],"tip":["https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa","美国劳工部 · 小费工资"],"wire":["https://www.jobbank.gc.ca/marketreport/wages-occupation/20684/geo9219","加拿大 Job Bank · 多伦多电工"],"pipe":["https://www.jobbank.gc.ca/marketreport/wages-occupation/4747/22437","加拿大 Job Bank · 多伦多水管工"],"teach":["https://getintoteaching.education.gov.uk/life-as-a-teacher/pay-and-benefits/teacher-pay","英国教育部 · 教师薪资"],"pe":["https://www.ilo.org/resource/news/cachorreo-system-used-exploit-miners-la-rinconada","国际劳工组织 · 秘鲁矿工调查"]}
+const roles=[]
+// A role defines a short, self-contained month. Unknown costs are scenario inputs.
+function role(id,place,name,period,unit,rate,base,hook,caption,art,refs,notes,play){roles.push({id,place,name,period,unit,rate,base,hook,caption,art,refs,notes,play})}
+const firstFive=5
+const asMoney=(v,u)=>Number(v.toFixed(2)).toLocaleString('zh-CN',{maximumFractionDigits:2})+' '+u
+const round=x=>Math.round(x*100)/100
+const pick9=(p,a)=>a[Math.min(a.length-1,Math.floor(p*a.length))]
+function runRole(r,a,seed){
+ const d={r,a,seed,cash:r.base,log:[],step:0,headline:r.caption,outcome:null,turn:null,rate:r.rate}
+ const pause=Symbol(),f=(v)=>asMoney(v,r.unit)
+ function post(label,delta){if(!delta)return;d.cash=round(d.cash+delta);d.log.push([label,round(delta),d.step])}
+ function ask(title,body,opts){
+  if(d.step===a.length){d.turn={title,body,opts};throw pause}
+  const k=a[d.step++],o=opts[k];d.last=o?.[0];if(!Number.isInteger(k)||!o)throw Error('invalid selection')
+  if(o[2])post(o[4]||o[0],o[2]);return k
+ }
+ function end(title,body,insight){d.outcome={title,body,insight}}
+ try{r.play({d,ask,post,end,f,luck:seed})}catch(e){if(e!==pause)throw e}
+ if(d.step!==a.length)throw Error('invalid length')
+ return d
+}
+role('gold','奎奎','手工淘金人','津巴布韦 · 矿区','美元',7,90,'干满 22 天，拿日薪还是押这一批矿石？','开工前的积蓄','gold','film gold','矿区有按产出分账的做法。矿石价值、三人分成、借支与开支均为虚构情境，抽签结果等可能，不代表当地概率。',({d,ask,post,end,f,luck})=>{
+ const share=ask('你要日薪，还是跟矿队分账？','你身上有 90 美元。矿队要干 22 天，没挖到金子也得吃饭。',[
+ ['拿日薪','每天 6 美元，收工当天结清。',132,'22 天共 132 美元'],
+ ['三个人平分','扣完矿主和出资人的份额，你们再分。也可能白干。',0,'没有保底']])
+ const food=ask('家里还等着你寄钱，住哪儿？',share?'你在分账单上签了名。到月底才知道能拿到多少。':'这 22 天的工钱定了。就算矿队卖了个好价钱，你也不多分一块。',[
+ ['跟工友一起住','拼房、一起开伙，走路上工。',-55],['每天从家里过来','算上车费和家用，每天多花一个多小时在路上。',-82]])
+ const pool=pick9(luck,[0,156,435,960]),part=pool/3
+ if(share)post('分到的工钱',part)
+ d.headline='矿队结账日'
+ const remit=ask('今天寄多少钱回家？','矿石卖了，扣完矿主和出资人的份额，三个人分 '+f(pool)+'。'+(share?'你分到 <b>'+f(part)+'</b>。':'分账的人每人拿到 <b>'+f(part)+'</b>，你拿了 132 美元。'),[
+ ['先寄学费',d.cash<60?'把钱都寄走，还得跟工友借 '+f(60-d.cash)+'。':'家里能先把学费凑齐。',-60],['先留生活费','身上留 30 美元，有多的再寄回家。',-Math.max(0,d.cash-30)]])
+ end(share&&part===0?'你上了 22 天工，没领到工钱。':(share?'这次你分到 '+f(part)+'。':'这次你拿了 132 美元日薪。'),(food?'你每天都回家吃晚饭。':'你和两个工友挤了一间屋子。')+'这个月寄回家 '+f(remit===0?60:Math.max(0,90+(share?part:132)-(food?82:55)-30))+'。','如果当初选了'+(share?'日薪，你能拿 132 美元。':'分账，你能拿 '+f(part)+'。')+'再玩一次，矿队的收成可能会变。')
+})
+role('zig','哈拉雷','手机维修员','津巴布韦 · 2024 年 9 月','ZiG',7/13.9987,1400,'昨天值 100 美元的工资，今天还值多少？','9 月 26 日 · 工资到账','notes','zold zim','两天均取津巴布韦央行美元兑本币的银行间中间价，分别为 13.9987 和 24.3902。剧情把进货价按当日中间价折算，实际零售报价会不同。人民币仅按 1 美元约 7 元换算。',({d,ask,post,end,f})=>{
+ const cost=rate=>Math.round(rate*40)
+ const early=ask('这块屏幕，今天订还是明天订？','刚发了 <b>1,400 ZiG</b> 工资。你还接了笔私活，换一块手机屏。配件商按 40 美元报价，顾客只肯付 800 ZiG。',[
+ ['现在订','今天 1 美元约合 14 ZiG，配件按今天的价结。',-cost(13.9987)],
+ ['等顾客明天确认','万一对方反悔，屏幕就砸在手里了。',0,'先不付款']])===0
+ d.rate=7/24.3902;d.headline='9 月 27 日 · 汇率变了'
+ const still=ask(early?'客人来了，按约定修吗？':'客人确认了，这单还接吗？','昨天 1 美元换 14 ZiG，今天能换 24.39 ZiG。<b>同一块屏从 560 涨到 976 ZiG。</b>'+(early?'你昨天已经付过钱了。':'按原价做，你得倒贴 176 ZiG。'),early?[
+ ['照旧收 800','把手机修好，顾客当场付清。',800],['把配件转给隔壁店','隔壁愿出 900，但这位老顾客得去别处修。',900]]:[
+ ['按约定修','收 800，付 976，自己补差价。',-176],['把报价给客人看','对方决定先用旧手机。',0,'取消订单']])
+ const rent=ask('下个月的住处，选哪间？',(early?(still?'隔壁收走了屏幕。你没能给老顾客修手机。':'这单赚了 240 ZiG。'):(still?'这单没做成，工资数字没变。':'你倒贴了 176 ZiG。'))+'房东也重新算了房租。',[
+ ['续租原来的单间','租金 40 美元，按今天的汇率交。',-976],['跟表哥合住','这月只要分摊 500 ZiG。',-500]])
+ end('工资没变，折成美元却少了约 43%。','同样是 1,400 ZiG，昨天约合 100 美元，今天只值 57.40 美元。'+(rent?'你搬去跟表哥住。':'你续租了原来的房间。'),'昨天的工资刚好能买两块屏。今天，买完一块就不够买第二块了。')
+})
+role('havana','哈瓦那','食堂厨师','古巴 · 2024 年 10 月','古巴比索',0,5800,'冰箱刚塞满，整座城突然停电了。','发薪日 · 两个人吃饭','cuba','power cuba','2024 年 10 月 18 日古巴电网发生大范围故障。鸡腿价格取自 2024 年报道的样本，不代表所有商店。停电时长、花费和食物份数是剧情设定。此局用食物份数衡量购买力。',({d,ask,post,end})=>{
+ const stock=ask('今天发工资，先买什么？','你和母亲住在一起。店里今天有货，<b>5 公斤冻鸡腿要 1,200 比索</b>。买整袋得一直放在冰箱里。',[
+ ['买整袋冻鸡腿','够两个人吃十顿，家里有冰箱。',-1200],['先买米、豆子和罐头','够两个人吃八顿，不用冷藏。',-1450],['和邻居分一袋','买一半，够两个人吃五顿。',-600]])
+ d.headline='10 月 18 日 · 停电'
+ const cold=stock!==1,meals=[10,8,5][stock]
+ const k=ask(cold?'冰箱刚停，你把鸡肉送去哪儿？':'电炉用不了，今晚怎么办？','电网瘫痪，街上好几家店关了门。'+(cold?'冰箱里还有 '+meals+' 顿鸡肉。':'你买的干粮没坏，家里却没法开火。'),cold?[
+ ['和邻居一起做饭','趁刚停电把肉交给街坊做大锅饭，大家一起吃。',0,'分给邻居一半'],['送去有备用电的亲戚家','来回要付车钱。',-650],['只留下今晚的一顿','其余的趁早送人。',0,'留 1 顿']]:[
+ ['跟邻居合用炉子','你出豆子，他们出燃料。',0,'分出 2 顿'],['先吃罐头','干粮留到来电再煮。',0,'暂时不开火']])
+ const have=cold?[Math.ceil(meals/2),meals,1][k]:k?8:6
+ const buy=ask('第三天，附近的小店重新开门了。','你们家能分到的食物一共够吃 <b>'+have+' 顿</b>。水费、通勤和家里其他开销还得留 2,800 比索。',[
+ ['再买四顿干粮','不用靠冰箱，等供电稳定了再买肉。',-900],['先不买了','家里还要留现金坐车、买药。',0,'把钱留下']])
+ post('这月其他家用',-2800)
+ end('这几次采购，够两个人吃 '+(have+(buy?0:4))+' 顿。',cold&&k===0?'邻居把大锅端到楼下。你们分了鸡肉，他们也把炉子借了出来。':'街上的灯终于亮起来了。你回家先看了一眼冰箱。','在这家店，5 公斤鸡肉要花掉月薪的 21%。能不能把它吃完，还取决于电什么时候来。')
+})
+role('crew','矿区小镇','帮派临时打手','津巴布韦 · 虚构故事','美元',7,45,'说好给钱站场，到了才知道是两伙人争矿。','手里的现金 · 零工','crew','gang','矿区暴力与雇人争夺矿权有报道记录。小镇、角色、工资和结局虚构，不能用来推算当地从业人数或收入。',({d,ask,post,end})=>{
+ const join=ask('你本来在等装卸的活。','一个熟人说，跟他去矿区站一天就给 60 美元，先付 15。货站搬一周货也只能拿 36。',[
+ ['跟熟人走','先收 15 美元，剩下的事后给。',15],['留在货站','这周有三天活，按天结。',36]])===0
+ d.headline=join?'当天傍晚 · 矿场外':'周五 · 货站'
+ const leave=ask(join?'你还要等那 45 美元吗？':'朋友想回家，车钱还差 12 美元。',join?'到了才知道，他们雇人来是要跟另一伙人打架。有人已经受伤，答应结钱的人一直没露面。':'跟熟人走的工友回来了。他只拿到了 15 美元，尾款没人认账。',join?[
+ ['先离开','自己买票回镇上，放弃尾款。',-8],['留下等人结账','错过了末班车，只能在镇外住一晚。',-18]]:[
+ ['帮他补上车钱','你们坐同一班车回去。',-12],['陪他联系家人','等到家人来接，耽误了晚上的一趟活。',0,'等到晚上']])
+ const steady=ask('下周的活怎么选？',join?(leave?'天亮后，雇你的人还是联系不上。':'回到家，听说留下的人也没拿到尾款。'):'回去的路上，朋友跟你说，招人时根本没提打架。',[
+ ['在修车铺帮工','先干两周，有午饭。',70],['去仓库搬货','七天工钱，剩下时间照顾家人。',56]])
+ post('住处和家用',-86)
+ end(join?'说好的 60 美元，只拿到 15。':'货站的工钱到手了。',steady?'你把下周空出来的时间留给了家里。':'修车铺老板给你留了一双沾满机油的手套。','这一回，站场的尾款没拿到。扣掉路费或住宿费，有人忙了一天还倒贴钱。')
+})
+role('andes','拉林科纳达','高山矿工','秘鲁 · 安第斯山','索尔',1.88,360,'干了二十多天，矿上给你的工资是一袋石头。','开工前的积蓄','andes','pe','ILO 描述的 cachorreo 制度下，矿工为矿主劳动二十多天后才有机会为自己采矿。天数、交易价格与矿石估值是故事设定。',({d,ask,post,end,f,luck})=>{
+ const ore=ask('你怎么拿工钱？','这里有人先给矿主干二十多天，再轮到自己留矿石。隔壁旅馆也在招搬运工。',[
+ ['去矿上','先干 24 天没有现金工资，最后留一袋矿石。',0,'按矿石结算'],['在旅馆搬货','干 24 天，每天结 32 索尔。',768]])===0
+ const bed=ask('住在山上还是山下？',ore?'要撑到月底，你只能先花自己的积蓄。':'旅馆只包一顿早饭，晚上得自己找住处。',[
+ ['跟工友挤宿舍','床位和伙食一起算。',-320],['住到山下亲戚家','不用交房租，但要来回坐车。',-245]])
+ const worth=pick9(luck,[70,380,900,1450])
+ const sold=ask(ore?'有人愿意出 420 索尔收走整袋。':'今天矿工来旅馆找人帮忙搬货。',ore?'干了 24 天，袋子终于交到你手里。里面究竟值多少，谁也说不准。':'有人用一袋看不出成色的矿石抵搬运费，旅馆也还缺一天人手。',ore?[
+ ['整袋卖掉','今天就能拿钱。',420],['等估价再卖','按估价结算，另付 40 索尔费用。',0,'等结果']]:[
+ ['按天领工钱','再干一天。',32],['收下矿石','等估价出来，付 40 索尔费用。',0,'等结果']])
+ if(sold)post('矿石净收入',worth-40)
+ end('矿石估了 '+f(worth)+'。',sold?'扣掉费用，卖矿石拿到了 '+f(worth-40)+'。':'你没有等估价，直接拿了现金。','矿工先干的 24 天没有底薪。'+(bed?'你住在亲戚家，省了床位钱。':'吃住先花了 320 索尔。')+'这袋矿石换个结果，同样的劳动就会换来完全不同的收入。')
+})
+role('rider','纽约','外卖骑手','美国 · 2025 年 4 月','美元',7,0,'在线 8 小时，有几小时能拿到钱？','开工第一天','bike','ny','参考纽约市 2025 年 4 月公布的每小时 21.44 美元标准，不含小费。剧情假定采用按行程计时并按此基准支付的账单。平台实际算法不一。每月跑 22 天，税费预留 15%。',({d,ask,post,end,f})=>{
+ const ride=ask('跑外卖，你用什么车？','你打算每月跑 22 天，每天在线 8 小时。这个平台按接单到送达的时间结账，等单的空当不算。',[
+ ['骑自己的自行车','平路好骑，能接的远单少。',-40,'保养 40 美元'],['租电动单车','跑得远一些，月租含换电。',-210]])
+ const shift=ask('今天几点出门？',ride?'你租的车能换电。午晚高峰之间还有四小时空档。':'你把车停在餐馆门口。等了半小时，手机才响。',[
+ ['一口气跑完','上午十点到傍晚六点。',0,'每天出门 8 小时'],['专跑午晚高峰','中间歇四小时，晚上十点收工。',0,'每天出门 12 小时']])
+ const h=[4.5,5.5,5,6.5][ride*2+shift]*22,tips=(shift?24:16)*22,gross=round(h*21.44+tips)
+ post('行程报酬',round(h*21.44));post('小费',tips);post('预留税费',-Math.round(gross*.15))
+ d.headline='22 天 · 在线 176 小时'
+ const home=ask('下个月，你还住这么远吗？','在线 176 小时，账单只算了 <b>'+h+' 小时</b>。每小时 21.44 美元，另收小费 '+f(tips)+'。扣掉用车和税费，摊到在线时间，每小时剩 '+f(round(d.cash/176))+'。',[
+ ['继续住合租房','单程 50 分钟。',-1100],['搬到餐馆附近','单程 10 分钟，等单时能回家。',-1530]])
+ post('伙食、电话和日用品',-640)
+ end('你有 '+(176-h)+' 小时在等单。','算上通勤，每天出门到回家要 '+((shift?12:8)+(home?0:1))+' 小时 '+(home?'20 分钟':'40 分钟')+'。','账面时薪 21.44 美元。把等单时间算上，每个在线小时的基本报酬只有 '+f(round(21.44*h/176))+'，小费另算。')
+})
+role('pit','珀斯','矿卡司机','澳大利亚 · 西澳矿区','澳元',4.65,0,'住矿区包食宿，休班那周还租城里的房吗？','从珀斯飞矿区','truck','au','西澳矿卡招工样本可见长班、从珀斯往返及驻矿轮休。以 28 天为一轮，报价和下列班表为不同情境的组合。预留 25% 税费。',({d,ask,post,end,f})=>{
+ const k=ask('你能接受多久不回家？','公司包往返矿区的机票、宿舍和饭。每班 12 小时，按每小时 60 澳元算。这轮一共 28 天。',[
+ ['上七休七','飞两趟，一共上 14 天班。',10080,'税前 10,080 澳元'],['上十四休七','这轮先上 14 天、休 7 天，再上 7 天。',15120,'税前 15,120 澳元']])
+ const days=k?21:14;post('预留税费',-d.cash*.25)
+ d.headline='这轮上了 '+days+' 天班'
+ const keep=ask('你在珀斯的房间怎么办？','这轮有 <b>'+days+' 晚</b>睡矿区宿舍。珀斯的房东说，人在不在，房租一样。',[
+ ['把房间留下','衣服家具不用搬。',-1450],['退租，回来住短租房','每晚 110 澳元，另付 120 澳元仓储费。',-110*(28-days)-120]])
+ const rest=ask('明早飞回珀斯，怎么休息？',keep?'你这轮只住 '+(28-days)+' 晚短租，算上仓储费，'+(k?'比整租省 560 澳元。':'比保留房间还贵 210 澳元。'):'你付了整月房租，实际只睡了 '+(28-days)+' 晚，摊下来每晚 '+f(Math.round(1450/(28-days)))+'。',[
+ ['在家补觉','休班期间的伙食、通勤和生活费。',-510],['去海边住两天','生活费另加租车和住宿。',-1180]])
+ end('这 28 天，你开了 '+days*12+' 小时矿卡。',rest?'休班后第二天，你才有精神去看海。':'返程的飞机刚起飞，你就睡着了。','你有 '+(28-days)+' 天不用上班。'+(k?'下轮从轮休开始，收入也会不同。':'分成两次，每次连休一周。'))
+})
+role('clerk','东京','公司文员','日本 · 新宿','日元',.0418,235000,'同在新宿上班，办公室能比便利店多存多少？','每周休两天 · 月薪到手','office','office','参考新宿一般事务派遣职位，示例月薪税前 288,600 日元，税后和通勤时间为估算。与原版东京便利店共用房租和部分消费价格。',({d,ask,post,end,f})=>{
+ const home=ask('每周能在家办公两天，你住哪儿？','税前月薪 288,600 日元，通勤费公司报销。去办公室的日子，九点之前要到。',[
+ ['新宿小阁楼','12.6㎡，走路 15 分钟。',-60000],['调布一居室','20㎡，电车坐 25 分钟，单程共 50 分钟。',-51000]])
+ const lunch=ask('午休只有一小时，跟同事吃吗？','这个月去公司 12 天。'+(home?'住调布省下 9,000 日元，路上多花了 14 小时。':'从公司走回家吃饭，来回就要半小时。'),[
+ ['自己带饭','午饭提前做好，早晚也自己做。',-22800],['和同事吃午间套餐','工作日吃定食，其他时间自己做。',-37000]])
+ const party=ask('今晚部门聚餐，要续下一场吗？',lunch?'午饭时，同事已经约好了下班去居酒屋。':'今天你带了便当。下午，前辈来问你下班聚餐去不去。',[
+ ['赶末班车回家','只参加第一场。',-4500],['再去唱一轮','错过末班车，'+(home?'打车回调布。':'走回家就行。'),home?-19800:-7800]])
+ post('水电、燃气和通信',-14400)
+ end(home?'省下的房租，够几次深夜打车？':'散场后，你走了 15 分钟就到家了。',party&&home?'光今晚的车费就超过了你省下的房租。':'你一个月花在通勤上的时间是 '+(home?20:6)+' 小时。','同样住新宿、在店里上 20 个白班的便利店员，这局设定的到手工资约 17 万日元。你多拿了约 6.5 万日元。')
+})
+role('factory','柏林','汽车零件装配工','德国 · 2025 年','欧元',7.8,2260,'这两天加班，换钱还是换个长周末？','早班 · 每周 35 小时','mill','ig','参考 IG Metall 金属与电气行业工资表。工厂、35 小时合同、额外班次报酬和调休为本局设定，不代表全德国。',({d,ask,post,end})=>{
+ const k=ask('这批零件赶着出货，你接哪班？','质检退回了一批车门。厂里下周要临时补两个班，每班 7 小时。',[
+ ['领加班费','这两天照常上班，工资里多一笔。',230],['把工时存起来','多干 14 小时，下个月可以调休两天。',0,'调休 2 天'],['按原班表走','周末已经有约了。',0,'不补班']])
+ const far=ask('早班六点开工，你住哪儿？',k===1?'工时账户里多了 14 小时。你看了眼下个月的火车票。':k?'周末你没进厂，照常去踢了场球。':'两次加班费到账，周末却只剩晚上能见朋友。',[
+ ['住厂区附近','骑车 10 分钟，房租含杂费。',-940],['搬去远一点的合租房','首班车到得太晚，得跟同事拼车。合计每月 710 欧元。',-710]])
+ ask('下个月要回家，你怎么买票？',(far?'你省下的房租和车费差额，刚好抵两班加班费。':'你每天能比拼车的同事多睡半小时。')+(k===1?'调休获批，可以错开周末。':'周一还得回来上班。'),[
+ [k===1?'周四出发，周一再回':'周五下班出发','去看家人。',k===1?-68:-158],['留在柏林','和朋友逛跳蚤市场。',-32]])
+ post('伙食、通信等',-485)
+ end(k===1?'你把 14 小时加班换成了两天假。':k?'这个月，你保住了一个周末。':'多上两天班，到手多了 230 欧元。','你选了'+(far?'合租，每天得赶同事的车。':'住在厂门口附近。'),'厂里给的两个选项，相当于问你，愿不愿意用 230 欧元换两天自由时间。')
+})
+role('dev','班加罗尔','初级程序员','印度 · 科技园','卢比',.075,39000,'房租省了一半，每天却要多坐多久的车？','上五休二 · 月薪到手','code','tech','参考 Indeed 的班加罗尔初级软件工程师年薪样本，约 52.3 万卢比。到手工资、通勤与公司报销为模拟。',({d,ask,post,end,f})=>{
+ const far=ask('第一个月到手 39,000 卢比，租哪间？','你进了科技园的一家外包公司，项目组每周去办公室四天。',[
+ ['园区边的单间','走路 15 分钟到工位。',-18000],['和同学合租','单程坐车 75 分钟，含通勤费。',-10500]])
+ const call=ask('晚上要跟美国客户开会，在哪儿接？',far?'16 天通勤一共 40 小时，比住园区边多了整整 32 小时。':'你下班可以先走回家，再打开电脑。',[
+ ['回家接视频','升级宽带，备一个路由器电源。',-1600],['留在公司开完','每周两晚，回家打车，公司报一半。',far?-2400:-480]])
+ const cook=ask('这月的晚饭怎么解决？',call?'开完会已是深夜，楼下食堂关门了。':'你把电脑放在饭桌上，刚开饭客户就进了会议室。',[
+ ['订家常盒饭','每天送到楼下，含其余两餐。',-7500],['跟着项目组点外卖','下单方便，三餐都算在内。',-11900]])
+ post('水电、话费等',-2800)
+ end('这个月，你有 '+(far?40:8)+' 小时在通勤。','你'+(cook?'常点外卖':'订了家常盒饭')+'，每周还有两个晚上要配合客户的时差。','住得远能省 '+f(7500)+'，代价是多坐 32 小时车。平均每小时换来约 234 卢比。')
+})
+role('truck','芝加哥','长途卡车司机','美国 · 伊利诺伊州','美元',7,0,'车没动的那些小时，谁给你发工资？','公司出车 · 按英里计薪','road','truck','美国劳工统计局介绍了按里程付薪与长期在外的情况。每英里 0.62 美元、等待时间和车队制度是情境设定。税费预留 20%。',({d,ask,post,end,f})=>{
+ const k=ask('车队有两条线，你跑哪条？','公司管车和油。你每跑一英里拿 0.62 美元，空等装卸通常没里程钱。',[
+ ['跑周边仓库','一个月 6,200 英里，大部分晚上能回家。',3844],['跑跨州长途','一个月 8,400 英里，18 晚睡车上。',5208]])
+ const wait=k?26:42
+ post('预留税费',-Math.round(d.cash*.2))
+ const meal=ask('第一次停靠休息站，吃什么？','这个月等了 '+wait+' 小时装卸。工时记上去了，工资单上的里程一英里也没多。',[
+ ['带车载冰箱','出门前备饭，算上采购和租冰箱。',k?-470:-390],['在休息站吃','路上买热饭和咖啡，含在家吃饭。',k?-910:-560]])
+ const house=ask('家里那间房，要一直留着吗？',k?'每月只回去 12 晚。房东问你，下个月还租吗？':'跑短途能天天回家，但你得有个离车场不远的住处。',[
+ ['留着一居室','水电、房租和停车费合计。',-1590],['和朋友合租','自己的卧室，共用客厅。',-960]])
+ post('通信及其他日用品',-170)
+ end(k?'这个月，你有 18 晚睡在驾驶室。':'你有 42 小时在等装卸。',house?'你和朋友平摊了住房开销。':'你把自己的公寓留了下来。','两条线路的税前工资相差 '+f(1364)+'。'+(meal?'每次在服务区买饭，跑长途一个月要多花 350 美元。':'你给自己备好了路上的饭。'))
+})
+role('nurse','曼彻斯特','医院护士','英国 · 2025/26','英镑',9.1,2070,'夜班和周日班，哪一种能多拿钱？','NHS · 五级起薪','hospital','nhs night','英格兰 NHS 2025/26 薪表 Band 5 起薪 31,049 英镑。按正常工时中符合条件的时段估算加成，计薪基数取每小时 15.88 英镑，增量预留 25% 扣款。',({d,ask,post,end})=>{
+ const k=ask('同样上 24 小时，你愿意换哪几班？','病区缺人，护士长请你换班。工时不变，符合条件的工作日夜间时段每小时加 30%，周日加 60%。',[
+ ['维持白班','照原计划休周末。',0,'不加钱'],['换三个夜班','共 24 小时享受夜间加成。',86,'到手约多 86 英镑'],['换三个周日','共 24 小时享受周日加成。',172,'到手约多 172 英镑']])
+ const room=ask('你租哪间房？',['房东让你在两间卧室里选。','早上七点交完班。回家刚躺下，隔壁就开始装修。','三个周日都上班，朋友们的聚餐你一次也没赶上。'][k],[
+ ['临街的合租房','房租低，去医院坐车 30 分钟。',-690],['医院旁的背街单间','步行 8 分钟，有遮光窗帘。',-920]])
+ const ride=ask('交班经常拖到饭点，怎么吃？',room?'离医院近，每月省下 84 英镑车费。':'公交月票还要 84 英镑。',[
+ ['自己带饭','周末备菜，值班时用微波炉热。',-235],['在医院吃','食堂和自动售货机，含其他两餐。',-380]])
+ post('水电、日用品和交通',room?-210:-294)
+ end(['这个月你保住了周末。','三次夜班，平均一晚多拿约 29 英镑。','三次周日班，多拿了约 172 英镑。'][k],ride?'你交班后在食堂喝了杯热茶。':'你把下个班的饭盒装好，才去睡觉。','两个房间每月差 230 英镑。扣掉通勤费，住得近实际多花 146 英镑。')
+})
+role('tips','达拉斯','餐厅服务员','美国 · 得州','美元',7,340.8,'底薪每小时 2.13 美元，客人少给小费会怎样？','本月底薪 · 小费另算','diner','tip','以适用联邦小费抵扣规则的岗位为背景，雇主须按适用规则补足最低工资。本局假设每周 40 小时且小费均匀，周收入已高于最低工资。小费数额为剧情模拟。',({d,ask,post,end,f,luck})=>{
+ const k=ask('餐厅让你选固定班次。','四周一共 160 小时。工资单上底薪只有 340.80 美元，另外还有小费。',[
+ ['早午餐','客人多，翻台快，下午三点收工。',0,'每天约 32 桌'],['晚餐','桌数少，账单大，散场晚。',0,'每天约 16 桌']])
+ const pool=ask('要加入自愿小费池吗？',k?'餐厅接了几场团体预订。有人怕临时取消。':'你负责门边的小桌。今天的客人点完咖啡，坐了两个小时。',[
+ ['大家均分','餐厅里几个服务员平分小费。',0,'跟同事一起算'],['各拿各的','忙和闲都看自己这一区。',0,'自己留']])
+ const tips=pool?(k?pick9(luck,[1430,2840,4150]):pick9(luck,[1720,2320,2680])):(k?2520:2210)
+ post('本月小费',tips);post('预留税费',-Math.round(d.cash*.14))
+ const share=ask('房东发来续租合同。','你分到了 <b>'+f(tips)+' 小费</b>，占税前收入的 '+Math.round(100*tips/(340.8+tips))+'%。'+(k?'夜里回家还要考虑车费。':'下午下班还能赶上公交。'),[
+ ['继续合租','房租、通勤合计。',k?-1140:-940],['搬到店旁独居','步行回家，含水电。',-1380]])
+ post('三餐、手机和日用品',-545)
+ end('你挣的每 100 美元里，约有 '+Math.round(100*tips/(340.8+tips))+' 美元是小费。',share?'回家不再需要等车。':'这个月你依然跟室友平摊房租。','这里的 2.13 美元是直接现金底薪。适用最低工资有保障，旺季和淡季的小费可差得多。')
+})
+function tradeRole(pipe){
+ const rate=pipe?38:35.91,base=round(rate*160)
+ role(pipe?'plumber':'electric','多伦多',pipe?'水管工':'电工','加拿大 · 安大略省','加元',5.05,base,pipe?'凌晨接到漏水电话，出车一趟能留下多少？':'同样拿时薪，上门路上这两小时谁买单？','160 小时 · 税前工钱',pipe?'pipe':'wire',pipe?'pipe':'wire','以加拿大 Job Bank 多伦多地区时薪中位数为参考。工作安排、工具和派单收入为情境设定，预留 24% 用于税费与缴费。',({d,ask,post,end,f})=>{
+  const k=ask(pipe?'这周你接夜间值班吗？':'工头让你选一处工地。','这份工作时薪 '+f(rate)+'。'+(pipe?'公司接到两次半夜漏水的急单。':'同样是一个月 160 个工时，去工地的路上不算钱。'),pipe?[
+   ['白天跟队','公司出车，晚上手机关机。',0,'照常排班'],['值两晚夜班','两笔额外出车费，每笔 180 加元。',360]]:[
+   ['去附近的公寓楼','步行 15 分钟，做满一个月。',0,'没有补贴'],['去郊区厂房','每天往返两小时，20 天有交通补贴。',420]])
+  post('预留税费和缴费',-Math.round(d.cash*.24))
+  const gear=ask(pipe?'工具箱里少了一台检测仪。':'下个项目要用一套检测工具。',pipe?(k?'第二次电话是在凌晨三点。你回到家，孩子已经起床了。':'夜班同事回来了，正好把车钥匙交给你。'):(k?'每天多跑的路，一个月合计 30 小时。':'住得近，中午还能回家吃饭。'),[
+   ['按月租用','公司有统一租用价。',pipe?-145:-95],['买一套二手的','这个月一次付清，以后不用交租金。',pipe?-580:-475]])
+  ask('下个月住哪儿？',gear?'买工具的钱一次付清了。接下来得看看房租还剩多少。':'租来的工具坏了可以换。月底你打算继续用。',[
+   ['合租带车位的房子','房租含车位和水电。',-1280],['独居','小公寓加车位，每月合计。',-2260]])
+  post('伙食、出行和电话',-(pipe?780:k?1040:650))
+  end(pipe?'这套工具买断，相当于租四个月。':'这套工具买断，相当于租五个月。',pipe&&k?'两笔急单的出车费加起来，仍然不够买下检测仪。':!pipe&&k?'去郊区多拿 420 加元，出行多花 390，补贴还得扣税。':'你把工具箱放进玄关，今晚不用再接单。','这局的时薪按多伦多地区该职业的中位数取值。换成同城'+(pipe?'电工':'水管工')+'，同样干 160 小时，税前会'+(pipe?'少':'多')+' 334.40 加元。')
+ })
+}
+tradeRole(false);tradeRole(true)
+role('teacher','利兹','小学教师','英国 · 2026 学年','英镑',9.1,2190,'三点半放学，老师几点才能回家？','教龄第一年 · 月薪到手','school','teach','参照英格兰伦敦以外教师起薪约 34,000 英镑。每月到手、备课和通勤按这个角色设定，假期出行只计算当月。',({d,ask,post,end,f})=>{
+ const at=ask('下午三点半，孩子们放学了。','你早上八点到校。每天还有两小时的作业要改、第二天的课要备。',[
+ ['留校做完','五点半离开，晚上不碰电脑。',0,'留校 2 小时'],['带回家','三点半先走，晚饭后再做两小时。',0,'晚上备课']])
+ const home=ask('新学期要搬家，你选哪儿？',at?'四点前出了校门。晚上九点，电脑还没关。':'你收好作业本，出门正遇上晚高峰。',[
+ ['学校旁合租','走路十分钟，公共区域跟室友共用。',-690],['远一点自己住','有书房，坐车四十分钟。租金含车费。',-990]])
+ post('伙食和家用',-515)
+ const trip=ask('下周就是期中假，你准备去哪儿？',home?'你把书房布置好了，一个月坐车要花近 27 小时。':'你留了点旅行预算，一看假期的票价又犹豫了。',[
+ ['假期去海边','火车加三晚住宿。',-470],['住在家里','约朋友去徒步。',-62]])
+ end('学生走后，你每月还要工作 40 小时。',trip?'你把海边之行留到了下一次。':'海边的旅馆几乎住满了带孩子的家庭。','两种过假期的办法相差 '+f(408)+'。放学早不代表下班早。')
+})
+
+function scene9(type){
+ const groups=['gold truck','cuba crew','notes office','bike road','andes pipe','mill wire','hospital school','code diner']
+ const i=groups.findIndex(g=>g.split(' ').includes(type))
+ const [sky,sun,far,mid,ink,hot]=[
+ ['#ffc375','#fff2ae','#e39855','#af5437','#433335','#ffce42'],['#e57952','#ffdc81','#b5504c','#663954','#202a43','#34bcb2'],
+ ['#ffd598','#fffcda','#da9876','#a25443','#16453d','#51ac85'],['#87c9df','#fff4bc','#6a99ac','#3a677f','#293847','#ff9e3e'],
+ ['#bddbec','#fffcde','#8babc4','#58768e','#283950','#f8aa47'],['#eca579','#ffdd9a','#b76258','#864858','#2a3441','#ffce76'],
+ ['#acdacf','#fffbcc','#69aaa1','#3b7171','#184353','#fc8366'],['#cc99b7','#ffebad','#97759e','#624b78','#2d2847','#f4af53']][i]
+ const r=(x,y,w,h,c,k=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${k}" fill="${c}"/>`
+ const p=(d,c)=>`<path d="${d}" fill="${c}"/>`,line=(d,c,w=2)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`
+ const c=(x,y,h,col)=>`<circle cx="${x}" cy="${y}" r="${h}" fill="${col}"/>`
+ let out=r(0,0,260,160,sky)+c(181,47,32,sun)+many(5,j=>r((j*75+19)%235,20+j*12,16+j*5,2.2,'#ffffff75',2))
+ const wild=['gold','andes','truck','crew'].includes(type)
+ if(wild){
+  out+=p('M0 106L64 57L99 74L144 24L190 66L219 42L260 70V160H0Z',far)
+  if(type==='andes')out+=p('M115 56L144 24L176 53L157 47L145 56L139 43Z M205 54L219 42L237 55L218 52Z','#fffef3')
+  out+=p('M0 110L62 80H120L135 92H170L186 77L260 61V160H0Z',mid)+line('M76 99H157L183 90H255M77 111H204L232 99H260',far,3)
+ }else{
+  out+=many(19,j=>{let x=14*j,h=20+(j*31%65);return r(x,123-h,14,h,j%3?far:mid)+many(3,l=>r(x+2+l*4,127-h,2,h-8,l%2?'#ffffff24':'#ffffff55'))})
+  out+=many(9,j=>r(j*34,88+j*17%29,35,45,mid))
+ }
+ out+=r(0,125,260,35,ink)+r(0,130,260,3,mid)
+ const wheel=(x,y,s)=>c(x,y,s,ink)+c(x,y,s*.58,far)+c(x,y,s*.29,ink)
+ const pan=()=>p('M100 100L117 125H201L224 100Z',ink)+r(98,97,129,7,hot,3)+many(19,j=>p(`M${116+j*13%85} ${91-(j*7%16)}l6 -4 8 4 -3 7h-8Z`,j%3?hot:sun))+many(3,j=>p(`M${129+j*30} ${53+(j%2)*13}l3 -10 3 10 8 3-8 3-3 10-3-10-8-3Z`,sun))
+ const cab=()=>p('M178 82H203L222 105V120H178Z',hot)+p('M183 86H199L211 102H183Z',ink)+r(213,108,12,6,sun)
+ const screen=r(100,34,114,80,ink,6)+r(106,40,102,64,mid)+r(151,110,13,15,ink)+r(130,122,57,4,ink)
+ const icon9={
+ gold:()=>line('M112 109L139 36M112 29Q149 23 161 52L121 34',ink,7)+pan(),
+ andes:()=>p('M116 129Q94 98 135 67L119 42H184L168 67Q218 105 194 129Z',hot)+r(128,62,49,7,ink,3)+p('M130 116L136 99L147 97L154 83L171 95L180 116Z',ink),
+ notes:()=>'<g transform="rotate(-11 165 87)">'+many(4,j=>r(94+j*5,73-j*6,109,62,ink,4)+r(97+j*5,76-j*6,103,55,j===3?hot:sun,4))+r(116,61,95,49,ink)+r(119,64,89,43,hot)+c(164,86,17,sun)+c(164,86,11,hot)+c(131,85,5,ink)+c(195,85,5,ink)+'</g>'+line('M108 36L141 22L167 48L181 36L213 61M214 45V62H196',mid,5),
+ cuba:()=>many(5,j=>r(42+j*46,83-j%2*18,46,42+j%2*18,j%2?ink:mid)+r(40+j*46,79-j%2*18,49,5,ink)+many(4,l=>r(48+j*46+l%2*18,90-j%2*16+Math.floor(l/2)*18,10,12,(j+l)%6?ink:sun)))+p('M101 123V113L129 107L145 93H183L203 107L226 111V123Z',hot)+p('M137 106L148 96H161V106ZM165 96H181L194 106H165Z',ink)+wheel(129,123,10)+wheel(202,123,10)+r(91,30,4,103,ink)+line('M85 35Q177 57 245 30M80 39Q141 68 253 38',ink),
+ crew:()=>r(122,53,80,72,ink)+p('M110 57L163 21L215 57Z',ink)+r(153,75,20,49,sun)+r(132,69,12,16,hot)+r(179,69,12,16,hot)+many(3,j=>c(113+j*47,88-j%2*8,8,ink)+r(102+j*47,95-j%2*8,22,39,ink,9)),
+ bike:()=>wheel(104,119,20)+wheel(201,119,20)+line('M104 119L132 78L155 119H104M155 119L184 79H131M202 119L180 69H190M129 76H144',hot,5)+r(99,40,41,34,ink,3)+r(102,42,35,27,hot)+c(155,41,11,ink)+p('M141 39Q155 16 171 39Z',hot)+line('M133 69L150 54L173 74H183M139 71L158 87L149 110',ink,10),
+ road:()=>r(64,52,114,63,ink)+r(66,54,110,52,sun)+many(12,j=>r(69+j*9,55,2,49,far))+cab()+wheel(91,117,12)+wheel(118,117,12)+wheel(166,117,12)+wheel(201,117,12),
+ truck:()=>p('M61 60H160L173 74H207L192 86H165L153 101H87Z',ink)+p('M65 63H155L166 79H182L151 95H89Z',hot)+many(5,j=>line(`M${81+j*14} 70l9 18`,mid,3))+r(89,100,121,15,hot)+cab()+wheel(115,111,23)+wheel(194,111,23),
+ mill:()=>r(187,24,15,83,ink)+r(190,30,9,9,hot)+p('M65 125V73L110 52V73L155 52V73L202 52V125Z',ink)+many(7,j=>r(74+j*18,82,10,19,hot)),
+ code:()=>screen+line('M138 58L122 72L138 87M176 58L192 72L176 87M165 51L151 95',sun,5),
+ office:()=>screen+many(5,j=>r(115+j*18,94-10*j,10,4+10*j,hot))+r(81,101,21,24,sun,3)+c(102,113,7,sun)+c(102,113,4,ink),
+ hospital:()=>r(95,60,125,65,ink)+r(132,23,52,102,sun)+r(152,31,12,36,mid)+r(140,43,36,12,mid)+many(4,j=>r(j<2?101:190,71+j%2*22,23,11,hot))+r(145,90,27,35,mid),
+ diner:()=>r(76,44,149,81,ink)+r(89,65,122,54,sun)+many(9,j=>p(`M${77+j*16} 42h16l5 25h-17Z`,j%2?hot:'#ffeed2'))+r(148,66,9,58,ink)+r(100,97,96,6,mid)+many(3,j=>r(106+j*33,87,20,7,hot,3)),
+ school:()=>r(78,50,150,76,ink,3)+r(83,55,140,66,'#245d51')+line('M127 91H147M137 81V101M164 91H186M164 100H186M199 84Q200 72 211 80Q220 86 206 94M206 102V103',sun,3)+r(93,72,20,30,hot)+r(98,67,10,39,hot),
+ wire:()=>line('M126 126L158 22L193 126M140 79H178L130 113H189L139 79M111 47H204M103 65H213M0 29Q49 79 111 47M204 47Q230 62 260 51',ink,4)+p('M160 51L135 87H153L142 117L181 72H163L177 51Z',sun),
+ pipe:()=>line('M77 128V88H151V54H227',ink,25)+line('M77 128V88H151V54H227',hot,15)+r(97,70,10,35,ink)+r(190,36,10,35,ink)+p('M216 75Q189 111 216 111Q243 111 216 75Z',sun)
+ }
+ out+=icon9[type]()+many(7,j=>r(j*48-18,143,27,2,mid))
+ return `<svg class="place9" aria-hidden="true" viewBox="0 0 260 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${out}</svg>`
+}
+
+const vault='worldshift.workplaces.1'
+let shelf={},chapter9=null,screen9='',filter9='rare',inYuan=false
+try{
+ let raw=JSON.parse(localStorage.getItem(vault)||'{}')
+ for(let r of roles){
+  let v=raw[r.id]
+  if(v&&Array.isArray(v.a)&&v.a.length<=3&&Number.isFinite(v.seed)&&v.seed>=0&&v.seed<1){
+   try{runRole(r,v.a,v.seed);shelf[r.id]=v}catch{}
+  }
+ }
+}catch{}
+function persist9(){try{localStorage.setItem(vault,JSON.stringify(shelf))}catch{saveable=false}}
+function route9(hash,replace=false){
+ try{history[replace?'replaceState':'pushState'](null,'',hash||location.pathname+location.search)}
+ catch{if(location.hash!==hash)location.hash=hash}
+ launch9(true)
+}
+function header9(page){
+ screen9=page
+ if(sheet.open)sheet.close()
+ document.body.dataset.screen=page
+ $('#currency').hidden=true
+ $('#trips').textContent=page==='catalog'?'回到三城':'选职业'
+ $('nav button[data-do=about]').textContent='关于'
+ $('footer button').textContent=page==='catalog'?'原版进度':'随机换工作'
+ $('#foot').textContent='已玩完 '+Object.keys(shelf).filter(id=>shelf[id].a.length===3).length+' / '+roles.length+' 个新故事'
+}
+function top9(){stage.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
+function launch9(motion=false){
+ const hash=location.hash.slice(1),target=roles.find(r=>hash==='job-'+r.id)
+ if(hash==='jobs'||hash==='work'){
+  filter9=hash==='work'?'normal':'rare';catalog();return
+ }
+ if(target){
+  if(!shelf[target.id])shelf[target.id]={a:[],seed:Math.random()}
+  filter9=roles.indexOf(target)<firstFive?'rare':'normal'
+  if(chapter9?.r.id!==target.id)inYuan=false
+  play9(target,motion);return
+ }
+ if(screen9){
+  document.body.dataset.screen='';screen9='';chapter9=null
+  $('nav button[data-do=about]').textContent='关于'
+  $('footer button').textContent='我的进度';render(true,false)
+ }
+}
+function catalog(){
+ header9('catalog');chapter9=null
+ document.title='选职业｜全球打工重开'
+ stage.className='catalog9'
+ const list=filter9==='rare'?roles.slice(0,firstFive):roles.slice(firstFive)
+ const buttons=list.map(r=>{
+  const a=shelf[r.id]?.a,sub=a?.length===3?'已玩完':a?.length?'继续':''
+  return btn('open-'+r.id,`<span class="art9">${scene9(r.art)}</span><span class="label9"><small>${r.period}${sub?'<i>'+sub+'</i>':''}</small><b>${r.place} · ${r.name}</b><span>${r.hook}</span></span>`,'cover9')
+ }).join('')
+ stage.innerHTML=`<div class="choose9"><h1>这次做什么工作？</h1>${btn('draw9',icon('repeat',16)+'随机抽一个','draw9')}</div>
+ <div class="fil9">${[['rare','特殊经历'],['normal','各地工作'],['old','原版三城']].map(([id,s])=>btn(id+'9',s,filter9===id?'selected9':'')).join('')}</div>
+ <div class="grid9">${buttons}</div>
+ <div class="end9">${btn(filter9==='rare'?'normal9':'rare9',filter9==='rare'?'再看看另外 11 份工作':'去看看 5 段特殊经历','minor')}</div>`
+ top9()
+}
+function jobsNav(){route9(filter9==='rare'?'#jobs':'#work')}
+function classic9(picker=false){
+ if(sheet.open)sheet.close()
+ if(screen9)route9('')
+ if(picker) travel()
+}
+function play9(r,motion=false,scroll=true){
+ const state=shelf[r.id],d=runRole(r,state.a,state.seed)
+ chapter9=d;persist9();header9('episode')
+ const local=!inYuan||!d.rate
+ const money=(v)=>local?asMoney(v,r.unit):asMoney(v<2?round(v*d.rate):Math.round(v*d.rate),'元')
+ const currency=$('#currency')
+ currency.hidden=!d.rate;currency.innerHTML=(local?r.unit:'人民币')+icon('money',14)
+ currency.setAttribute('aria-label','切换到'+(local?'人民币':r.unit))
+ stage.style.setProperty('--tone',['#9b4026','#16645e','#ab3b50','#8f4332'][roles.indexOf(r)%4])
+ document.title=r.place+' · '+r.name+'｜全球打工重开'
+ stage.className='scene reading episode9'+(motion?' enter9':'')
+ const alt=!d.rate?'本局按古巴比索结账':'≈ '+(local?asMoney(Math.round(Math.abs(d.cash)*d.rate),'元'):asMoney(Math.abs(d.cash),r.unit))
+ const changes=d.log.filter(e=>e[2]===d.step)
+ const value=round(changes.reduce((t,item)=>t+item[1],0))
+ const kind=changes.length>1?(changes.every(x=>x[1]<0)?'合计支出':'本次净收入'):changes[0]?.[0]
+ const paidLabel=kind?kind+' <b class="'+(value>0?'earn9':'')+'">'+(value>0?'+':'−')+money(Math.abs(value))+'</b>':d.last
+ const balance=d.cash<0?(r.id==='rider'&&d.step===1?'先垫付':'还差'):d.outcome?'还剩':!state.a.length&&r.base===0?'尚未开工':'手里有'
+ const first=!state.a.length
+ const wage={rider:21.44,truck:.62,pit:60}[r.id]
+ const pay=first&&r.base===0?'<strong>'+money(wage)+(r.id==='truck'?' / 英里':' / 小时')+'</strong>':'<span>'+balance+'</span><strong>'+money(Math.abs(d.cash))+'</strong>'
+ const row=first&&r.base===0?'税前 · 约 '+(local?asMoney(round(wage*d.rate),'元'):asMoney(wage,r.unit)):alt
+ const hero=`<div class="ticket newTicket"><div class="vista">${scene9(r.art)}</div>
+ <div class="ticketText"><div class="role">${r.place} · ${r.name}</div><div class="pay" aria-live="polite">${pay}</div><div class="second">${row}</div><div class="hours">${d.headline}</div></div></div>`
+ let content=''
+ if(d.turn){
+ const t=d.turn
+ content=`<div class="reader"><p>${t.body}</p></div><div class="ask"><h1>${t.title}</h1><span class="dots" aria-label="第${d.step+1}步，共3步">${many(3,j=>'<i class="'+(j<d.step?'past':j===d.step?'now':'')+'"></i>')}</span></div>
+ <div class="options">${t.opts.map(([label,desc,v,s],k)=>btn('take'+k,`<span class="letter">${keys[k]}</span><span class="pickCopy"><span class="row"><b>${label}</b>${s||v?'<strong class="'+(v>0?'earn9':'')+'">'+(s||(v>0?'+':'−')+money(Math.abs(v)))+'</strong>':''}</span><span class="detail">${desc}</span></span>`,'choice')).join('')}</div>`
+ }else{
+ const o=d.outcome
+ const sibling={gold:'crew',crew:'gold',zig:'gold',havana:'zig',andes:'gold',rider:'truck',truck:'rider',clerk:'dev',dev:'clerk',pit:'factory',factory:'pit',nurse:'teacher',teacher:'nurse',electric:'plumber',plumber:'electric',tips:'rider'}[r.id]
+ const next=roles.find(x=>x.id===sibling)
+ content=`<div class="end"><h1>${o.title}</h1><p class="intro">${o.body}</p><blockquote>${o.insight}</blockquote>
+ <div class="endActions">${btn('open-'+next.id,'去'+next.place+'当'+next.name,'primary')}<div class="links">${btn('reroll9','重新玩这一局')+btn('copy9','发给朋友')+btn('draw9','随机重开')}</div></div><p role="status" id="note9"></p></div>`
+ }
+ stage.innerHTML=`<div class="meta9">${btn('jobs9',icon('back',15)+'选职业')}<span>${r.period}</span></div>${hero}<article class="chapter play">
+ ${!first?`<div class="paid">${btn('statement9',paidLabel,'text')}${btn('statement9','看账单')}</div>`:''}
+ ${content}<div class="afterOptions">${first?'<span>第 1 / 3 步</span>':btn('undo9',icon('back',15)+'上一步')}${btn('facts9','故事背景与数据')}</div></article>`
+ if(scroll)top9()
+}
+function notes9(d){
+ const {r}=d
+ openSheet(r.place+' · '+r.name,`<p>${r.period}。人物、选择、金额和结局根据公开资料改编，具体开支和到手收入是游戏估算。</p><p>${r.notes}</p><p>${d.rate?'人民币仅按游戏固定汇率近似换算，按当地货币记账。':'这局只用当地货币和食物份数，不做人民币换算。'}结余只扣这局列出的项目。重新玩带有随机结果的故事会重新抽取，返回上一步不会。</p>`+r.refs.split(' ').map(id=>'<p>'+link(sources9[id][1],sources9[id][0])+'</p>').join(''))
+}
+function statement9(d){
+ const f=x=>asMoney(x,d.r.unit)
+ openSheet('这局的钱花在哪了？',[[d.r.caption,d.r.base],...d.log,['结余',d.cash]].map(([l,v])=>'<div class="row"><span>'+l+'</span><b>'+f(v)+'</b></div>').join('')+'<p>只算本局发生的收支。</p>'+btn('facts9','故事背景与数据'))
+}
+async function send9(d){
+ const u=new URL(location.href);u.hash='job-'+d.r.id
+ const msg=d.r.place+' · '+d.r.name+'。'+d.outcome.title+' 换你怎么选？'
+ try{if(navigator.share){await navigator.share({title:'全球打工重开',text:msg,url:u.href});return}
+ await navigator.clipboard.writeText(msg+' '+u.href);if($('#note9'))$('#note9').textContent='已复制，朋友可以自己选一次。'}
+ catch(e){if(e.name==='AbortError')return;openSheet('复制链接发给朋友','<p id="fallback9" style="word-break:break-all"></p>');$('#fallback9').textContent=u.href}
+}
+function action9(key){
+ if(key==='close')return false
+ if(key==='jobs9'||key==='open9'){if(sheet.open)sheet.close();jobsNav();return true}
+ if(key==='old9'){classic9(true);return true}
+ if(key==='normal9'||key==='rare9'){route9(key==='normal9'?'#work':'#jobs',true);return true}
+ if(key==='draw9'){
+  let pool=roles.filter(r=>!shelf[r.id]?.a.length&&r!==chapter9?.r)
+  if(!pool.length)pool=roles.filter(r=>r!==chapter9?.r)
+  const target=pick9(Math.random(),pool)
+  shelf[target.id]={a:[],seed:Math.random()}
+  route9('#job-'+target.id);return true
+ }
+ if(key.startsWith('open-')&&roles.some(r=>r.id===key.slice(5))){route9('#job-'+key.slice(5));return true}
+ if(!screen9)return false
+ if(key==='map'||key==='journal'){if(screen9==='catalog')classic9(key==='journal');else if(key==='journal')action9('draw9');else jobsNav();return true}
+ if(key==='about') {openSheet('关于全球打工重开','<p>这里有 5 段特殊经历和 11 份工作。每局选三次，金额按故事里发生的收支计算。部分角色有随机结果，换一局可以试试别的运气。</p><p>故事取材于职业资料和历史报道。具体角色、班表和账单是模拟的，不能代表一座城市或一个国家。每局下方可以查看数据来源。</p><p>进度留在当前浏览器。分享故事只发送题目和网址。</p>'+btn('old9','回到曼谷、东京和苏黎世'));return true}
+ if(!chapter9)return false
+ const d=chapter9,r=d.r,state=shelf[r.id]
+ if(key==='statement9')statement9(d)
+ else if(key==='facts9')notes9(d)
+ else if(key==='reroll9'){shelf[r.id]={a:[],seed:Math.random()};play9(r,true)}
+ else if(key==='copy9')send9(d)
+ else if(key==='money'){inYuan=!inYuan;play9(r,false,false)}
+ else if(key==='undo9'){state.a.pop();play9(r)}
+ else if(key.startsWith('take')&&d.turn?.opts[Number(key.at(-1))]){state.a.push(Number(key.at(-1)));play9(r)}
+ else return false
+ return true
+}
+window.addEventListener('hashchange',()=>launch9(false))
+
+
+
 render(false,S.view==='story'&&!S.a.length)
+launch9(true)
 
 </script></body></html>
