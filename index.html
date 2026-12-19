@@ -432,6 +432,9 @@ body[data-screen="catalog"] :is(header,footer),.catalog9{width:min(920px,92%);ma
 #copy10{text-align:center;font-size:14px}
 .z11 .chapterNav{margin-bottom:10px}
 @media(min-width:850px){.z11 .faq11{margin-top:30px}.wage11 p{max-width:45em}}
+
+.shareHint{margin:8px auto 0;width:min(660px,91%);display:flex;align-items:center;justify-content:space-between;background:#f3e9cb;border-radius:10px;padding:6px 12px;font-size:14px;color:#563519;gap:6px}
+.shareHint button{font-weight:700;color:#154940;min-height:34px;flex-shrink:0;padding:0 5px}
 </style>
 </head>
 <body>
@@ -1091,6 +1094,31 @@ document.addEventListener('keydown',e=>{
 })
 
 
+// Share only the public game route. Do not propagate preview origins or tracking parameters.
+function publicGameURL(){return new URL('https://shaofengzou233-cell.github.io/world-shift/?v=12')}
+function copyEntry(){
+ const u=publicGameURL()
+ u.hash=location.hash||(screen9==='catalog'?'jobs':['bangkok','tokyo','zurich-new'][live.i])
+ return u
+}
+if(location.hostname.endsWith('.chatgpt.site')){
+ const note=document.createElement('div')
+ note.className='shareHint'
+ note.innerHTML='<span>微信里请发这个试玩链接</span><button type="button">复制链接</button>'
+ document.querySelector('header').after(note)
+ const copy=note.querySelector('button')
+ copy.onclick=async()=>{
+  const entry=copyEntry().href
+  try{
+   await navigator.clipboard.writeText(entry)
+   copy.textContent='已复制'
+   setTimeout(()=>copy.textContent='复制链接',2000)
+  }catch{
+   openSheet('长按复制试玩链接','<p style="overflow-wrap:anywhere;user-select:all;-webkit-user-select:all" id="entryURL"></p>')
+   $('#entryURL').textContent=entry
+  }
+ }
+}
 
 let savedCard='',cardName='',serial=0
 function svgAsImage(svg){
@@ -1500,7 +1528,7 @@ function holidayAction(action){
 }
 
 async function shareCity10(d){
- const u=new URL(location.href);u.hash=['bangkok','tokyo','zurich'][d.i]
+ const u=publicGameURL();u.hash=['bangkok','tokyo','zurich'][d.i]
  if(d.i===2)u.hash=storyURL11(d).hash
  const txt=d.i===2?summary11(d):['在曼谷做酒店前台，做满一年有 6 天年假，请一周就用完了。','在新宿便利店做满半年，出勤够八成，拿了 10 天年假。'][d.i]+' 这局每月'+(d.amount>=0?'能存 ':'还差 ')+d.m(Math.abs(d.amount))+'。换你怎么选？'
  try{
@@ -1629,7 +1657,7 @@ function moreJobs11(d,asItems=false){
 // A shared Zürich receipt is read-only. It never replaces the reader's local progress.
 let shared11=null
 function storyURL11(d,q='all'){
- const u=new URL(location.href);u.hash='z-'+d.a.join('')+'-'+q;return u
+ const u=publicGameURL();u.hash='z-'+d.a.join('')+'-'+q;return u
 }
 function readStory11(hash){
  const job=/^q-([a-z]+)-([0-2]{3,5})-([0-9.]+)-([01])$/.exec(hash)
@@ -1658,7 +1686,7 @@ function readStory11(hash){
 }
 async function sendTopic11(index){
  const d=chapter9||live,job=!!d.r,swiss=!job&&d.i===2
- const u=new URL(location.href)
+ const u=publicGameURL()
  const item=(job?moreJobs11(d,true):swiss?questions11(d):moreClassic(d,true))[index]
  const name=job?d.r.id:['bangkok','tokyo'][d.i]
  u.hash=swiss?storyURL11(d,index).hash:'q-'+name+'-'+d.a.join('')+'-'+(job?d.seed.toFixed(16):'0')+'-'+index
@@ -1871,7 +1899,7 @@ function statement9(d){
  openSheet('这局的钱花在哪了？',[[d.r.caption,d.r.base],...d.log,['结余',d.cash]].map(([l,v])=>'<div class="row"><span>'+l+'</span><b>'+f(v)+'</b></div>').join('')+'<p>只算本局发生的收支。</p>'+btn('facts9','故事背景与数据'))
 }
 async function send9(d){
- const u=new URL(location.href);u.hash='job-'+d.r.id
+ const u=publicGameURL();u.hash='job-'+d.r.id
  const msg=d.r.place+' · '+d.r.name+'。'+d.outcome.title+d.verdict+' 换你怎么选？'
  try{if(navigator.share){await navigator.share({title:'全球打工重开',text:msg,url:u.href});return}
  await navigator.clipboard.writeText(msg+' '+u.href);if($('#note9'))$('#note9').textContent='已复制，朋友可以自己选一次。'}
