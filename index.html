@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf6ec">
+<meta name="description" content="去曼谷、东京、苏黎世各打一个月的工。你每个月能存多少钱？一周能休几天？">
+<title>全球打工重开 · 你想在哪座城市生活？</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light}
+:root{--bg:#f8f5ea;--paper:#fffef9;--ink:#153b37;--light:#53665e;--soft:#e2e0d1;--line:#d3d6c7;--orange:#be4a26;--title:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif}
+body{margin:0;background:var(--bg);background-image:radial-gradient(ellipse at 22% 15%,#fffdf868,transparent 72%),radial-gradient(#5040310a .7px,transparent .9px);background-size:auto,5px 5px;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,a{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{cursor:pointer;background:none;border:0;padding:0;text-align:left;transition:box-shadow .14s,transform .14s,background-color .14s}
+button:active{transform:scale(.985)}button:focus-visible,a:focus-visible{outline:3px solid #db8e31;outline-offset:3px}button[hidden]{display:none!important}svg{flex-shrink:0}main:focus{outline:none}
+p,h1,h2,h3,blockquote{margin:0}strong,b{font-weight:700}a{text-decoration-color:#9caba0;text-underline-offset:4px}
+header,footer,.scene,.spread{width:min(1100px,91%);margin:auto}
+header,footer,nav,.row,.text,.minor,.primary,.links,.chapterNav,#logo,#currency,.legend,.sheetTitle,.stay{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{height:78px;border-bottom:1px solid var(--line)}
+#logo{font-size:21px;letter-spacing:.035em;font-weight:850;gap:9px}
+#logo svg{width:38px;height:38px}
+nav{gap:25px;font-size:14px;font-weight:600;color:#405954}
+nav button{padding:8px 0}
+#currency{color:var(--ink);padding:5px 13px;border-radius:99px;background:#ffffff75;border:1px solid #c7cdbd}
+footer{padding:17px 0 23px;color:var(--light);font-size:13px;border-top:1px solid var(--line)}
+footer button{font-weight:650}
+.scene{display:grid;grid-template-columns:44% minmax(0,1fr);gap:clamp(32px,5vw,76px);padding:36px 0 40px;min-height:min(calc(100svh - 143px),850px);align-items:center}
+.poster{border-radius:26px;overflow:hidden;position:relative;background:#213b38;isolation:isolate;height:clamp(620px,calc(100svh - 216px),735px);box-shadow:0 1px 0 #18353130,0 18px 32px -22px #37271866}
+.picture{position:absolute;inset:0;overflow:hidden}
+.painting{display:block;width:100%;height:100%}
+.poster .painting{position:absolute;inset:0}
+.picture:after,.mini:after{content:'';position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.89' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.35' d='M0 0h160v160H0z'/%3E%3C/svg%3E");background-size:130px;opacity:.47;mix-blend-mode:multiply}
+.placename{position:absolute;top:6.8%;left:8%;font-size:16px;font-weight:650;letter-spacing:.08em;line-height:1.3;color:#153636}
+.placename h2{font:900 clamp(54px,5.8vw,79px)/1.16 var(--title);letter-spacing:-.065em;margin:10px 0 12px}
+.placename .job{display:inline-block;background:#133830ed;color:#fffcde;border-radius:6px;letter-spacing:.11em;font-size:15px;padding:5px 11px}
+.night .placename,.night .stamp{color:#fffae5;text-shadow:0 2px 10px #251b3a70}
+.stamp{position:absolute;top:6%;right:7%;transform:rotate(12deg);border:2px solid;width:85px;aspect-ratio:1;border-radius:50%;color:var(--tone);display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:.87;line-height:1.35;font-family:Georgia,serif;font-size:11px;font-weight:bold}
+.stamp:before{content:'';position:absolute;inset:4px;border:1px dashed;border-radius:50%}.stamp div:nth-child(2){border-block:1px solid;margin-top:3px;padding:3px;font-size:14px}.stamp div:last-child{font-size:17px}
+.pocket{position:absolute;bottom:0;left:0;width:100%;color:#fffcef;padding:70px 8% 7%;background:linear-gradient(transparent,#102d31de 40%,#112e30 100%)}
+.pocket small{font-size:15px;color:#f6e8c7;letter-spacing:.08em}.pocket strong{font-size:clamp(32px,3.3vw,45px);font-weight:780;letter-spacing:-.03em;line-height:1.22;display:block;margin:6px 0 9px}.startJob strong{font-size:30px}
+.pocket p{font-size:15px;opacity:.87}
+.chapter{max-width:580px;min-width:0;width:100%;padding:3px 0}
+.chapterNav{color:var(--light);font-size:14px;margin-bottom:26px}
+.text,.minor{justify-content:center;font-weight:600}
+.dots{display:flex;gap:5px}.dots i{width:24px;height:4px;border-radius:9px;background:#dcded1}
+.dots .past{background:#88a59a}.dots .now{background:var(--tone)}
+.day{display:flex;align-items:center;gap:10px;color:var(--tone);font-size:14px;font-weight:750;letter-spacing:.1em}
+.day:before{content:'';display:inline-block;width:22px;height:2px;background:currentColor}
+h1{font:900 clamp(30px,2.7vw,38px)/1.32 var(--title);letter-spacing:-.03em;margin:9px 0 12px;text-wrap:balance}
+.intro,.summary,.saving{line-height:1.84;color:#344e48;font-size:17px;letter-spacing:.015em;text-wrap:pretty}
+.legend{margin:21px 1px 8px;font-size:13px;color:#6c7263;justify-content:flex-end;gap:4px}
+.legend span:before{content:'· ';margin-right:1px}
+.options,.endActions,.sheetList{display:grid;gap:12px}
+.choice{width:100%;display:flex;align-items:center;gap:16px;padding:17px 16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 0 #263a2910,0 8px 10px -8px #12281309}
+.letter{width:34px;height:34px;border-radius:50%;flex-shrink:0;background:#e6eee5;color:var(--ink);display:grid;place-items:center;font:700 17px Georgia,serif}
+.pickCopy{flex:1;min-width:0}.choice .row{font-size:18px;align-items:baseline;line-height:1.4}
+.row strong{font-size:17px;color:var(--tone);letter-spacing:-.015em;white-space:nowrap}
+.detail{display:block;color:var(--light);font-size:14px;line-height:1.55;margin-top:5px}.detail em{font-weight:600;font-style:normal;white-space:nowrap}
+.choice>svg{color:#8b9f91}
+.aside{display:flex;align-items:flex-start;gap:9px;color:#5f6b5e;line-height:1.72;font-size:14px;margin:20px 0 0}
+.aside svg{margin-top:2px;color:var(--tone)}
+.minor{font-size:14px;margin-top:16px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#b2b8aa}
+.calendar{margin:17px 0 5px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.calendar div{font-size:12px;background:#efdfcc;text-align:center;border-radius:9px;padding:6px 2px;color:#8e441e}
+.calendar .free{background:#dbe8df;color:#265a45}.calendar b{display:block;font-size:15px}
+.summary,.saving{margin-top:15px}.saving b{color:var(--tone)}
+blockquote{padding:18px 20px;border-left:3px solid var(--tone);background:#f0ecdc;line-height:1.8;font-size:18px;border-radius:0 14px 14px 0;font-weight:600;margin:24px 0}
+.primary{font-size:17px;font-weight:650;background:var(--ink);color:#fffdf6;padding:15px 20px;border-radius:13px;justify-content:center;gap:12px;width:100%;text-decoration:none}
+.links{font-size:14px;justify-content:space-around;gap:12px}.links .text{padding:8px 0}
+.spread{padding:50px 0 40px;text-align:center;min-height:calc(100svh - 143px)}.spread .day,.spread .minor{justify-content:center;margin:auto}.spread .day:before{display:none}
+.lives{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:32px auto}
+.dest{background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 3px 0 #22352219;display:flex;flex-direction:column}
+.mini{position:relative;width:100%;aspect-ratio:1.85;overflow:hidden}.mini svg{position:absolute;inset:0}
+.storyCard{display:flex;flex-direction:column;align-items:start;flex:1;padding:20px;gap:8px;width:100%}
+.storyCard span{font-size:14px;color:var(--light)}.storyCard h2{font:800 30px var(--title)}.storyCard p{font-size:15px;color:var(--light);margin-bottom:10px}.storyCard strong{margin-top:auto}.stay{align-self:stretch;margin-top:6px;border-top:1px solid var(--line);font-weight:650;padding-top:12px}
+dialog{background:#fffdf6;color:var(--ink);border:1px solid var(--line);width:min(92%,540px);max-height:88svh;overflow:auto;border-radius:23px;padding:0;box-shadow:0 16px 60px #0e22223d;overscroll-behavior:contain}
+dialog::backdrop{background:#12292796;backdrop-filter:blur(3px)}
+.sheetTitle{position:sticky;top:0;background:#fffdf6;z-index:1;padding:20px 24px 12px}
+.sheetTitle h2{font:800 24px/1.45 var(--title)}
+.close{font-size:24px;background:#eceee6;width:34px;height:34px;border-radius:50%;text-align:center;line-height:1}
+#sheetBody{padding:0 24px 24px;overflow-wrap:anywhere}
+#sheetBody p,details{margin:9px 0 15px;font-size:15px;line-height:1.8;color:#40584e}
+#sheetBody h3{font-size:17px;margin:18px 0 7px}
+#sheetBody .primary{margin:12px auto}
+#sheetBody .text{font-size:15px;margin:15px auto}
+summary{font-weight:700;color:var(--ink);cursor:pointer}
+details{border-top:1px solid var(--line);padding-top:12px}
+#sheetBody .row{padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}.sheetList{margin:10px 0}.sheetList .choice{gap:12px;padding:10px}.sheetList .mini{width:85px;flex-shrink:0;aspect-ratio:1.08;border-radius:9px}.sheetList .row{font-size:16px;border:none!important;padding:0!important}.sheetList .detail{font-size:13px}
+#snapshot{width:min(100%,345px);display:block;margin:8px auto 12px;border-radius:16px}
+@media(hover:hover){.dest:hover,.choice:hover{box-shadow:0 5px 0 #16433f20;border-color:#759484}.choice:hover .letter,.primary:hover{background:#245b53;color:white}.text:hover,nav button:hover,.minor:hover,footer button:hover{color:var(--orange)}}
+@media(min-width:861px) and (max-height:820px){
+ header{height:64px}.scene{padding:23px 0;min-height:calc(100svh - 122px)}.chapterNav{margin-bottom:15px}.poster{height:clamp(565px,calc(100svh - 166px),650px)}.choice{padding:14px}.intro{line-height:1.65}.aside{margin-top:16px}.legend{margin-top:14px}.pocket{padding-bottom:5%}.pocket strong{font-size:34px}.startJob strong{font-size:27px}footer{padding:15px 0}
+}
+@media(min-width:861px) and (max-width:1050px){.scene{grid-template-columns:41% 1fr;gap:30px}.choice{gap:10px;padding:14px 11px}.choice .row{font-size:16px}.choice .row strong{font-size:15px}.pocket strong{font-size:30px}.stamp{width:65px;font-size:9px}.stamp div:nth-child(2){font-size:11px}}
+@media(max-width:860px){
+ header,footer,.scene,.spread{width:min(91%,540px)}header{height:60px}#logo{font-size:17px;gap:5px;letter-spacing:0}#logo svg{width:29px;height:29px}nav{gap:15px;font-size:13px}#currency{padding:4px 8px;gap:5px}
+ .scene{display:block;min-height:0;padding:14px 0 20px}.poster{height:auto;display:block;border-radius:18px;box-shadow:0 4px 0 #12251e12}
+ .picture{position:relative;height:clamp(147px,41.5vw,220px)}.poster .painting{width:100%;height:auto;top:65%;transform:translateY(-48%)}
+ .placename{top:11%;left:6%;font-size:12px;letter-spacing:.03em}.placename h2{font-size:clamp(35px,9vw,52px);margin:3px 0 6px}.placename .job{font-size:12px;padding:3px 8px;border-radius:4px}
+ .stamp{width:56px;top:9%;right:5%;border-width:1.5px;font-size:8px}.stamp:before{inset:2px}.stamp div:nth-child(2){font-size:9px;margin:1px;padding:2px}.stamp div:last-child{font-size:10px}
+ .pocket{position:relative;display:flex;justify-content:space-between;gap:8px;padding:12px 5%;align-items:center;background:#143d3a}
+ .pocket small{font-size:12px;letter-spacing:.03em}.pocket div{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
+ .pocket strong,.startJob strong{font-size:20px;margin:0;line-height:1.3}.pocket p{font-size:12px;line-height:1.45;text-align:right;max-width:44%;text-wrap:balance}.startJob small{display:none}.startJob strong{font-size:16px}
+ .chapter{padding-top:19px}.chapterNav{margin-bottom:9px;font-size:13px}.chapterNav button{padding:3px 0}.chapter:not(.end) .chapterNav{float:right;margin:0;gap:12px}.chapterNav .text svg{width:14px}.chapterNav .text{gap:4px}.dots{gap:3px}.dots i{width:11px;height:3px}.day{font-size:13px;letter-spacing:.05em;gap:6px;min-height:26px}.day:before{width:14px}
+ h1{font-size:clamp(24px,6.3vw,32px);margin:5px 0 7px;clear:both}
+ .intro,.summary,.saving{font-size:15px;line-height:1.7;letter-spacing:0}
+ .options{gap:10px}.legend{font-size:12px;margin:10px 0 6px}.choice{padding:13px 12px;gap:10px;border-radius:13px}.choice>svg{display:none}.row strong{font-size:15px}.choice .row{font-size:16px;gap:6px;flex-wrap:wrap}.letter{width:28px;height:28px;font-size:15px}.detail{font-size:13px;margin-top:4px;line-height:1.55}
+ .aside{font-size:13px;gap:7px;margin-top:15px}.aside svg{width:16px}.minor{font-size:13px;margin-top:12px}.calendar{margin-top:12px;gap:5px}.calendar div{padding:4px 0;font-size:11px}.calendar b{font-size:14px}
+ .summary,.saving{margin-top:10px}blockquote{margin:16px 0;padding:13px 15px;font-size:16px}.links{font-size:13px}.primary{font-size:16px;padding:13px 15px}
+ .spread{padding:23px 0}.lives{grid-template-columns:1fr;gap:14px;margin:20px auto}.dest{flex-direction:row}.dest .mini{width:27%;flex-shrink:0;aspect-ratio:auto}.dest .mini svg{object-fit:cover}.storyCard{gap:4px;padding:12px 14px}.storyCard h2{font-size:23px}.storyCard p,.storyCard span{font-size:13px;margin-bottom:0}.storyCard strong,.stay{font-size:14px}.stay{padding-top:5px}
+ .sheetTitle{padding:16px 18px 7px}#sheetBody{padding:0 18px 15px}.sheetTitle h2{font-size:21px}#sheetBody p{font-size:14px}footer{font-size:12px}
+}
+@media(max-width:420px){#trips{display:none}.pocket div{gap:2px 6px}.pocket p{max-width:39%}.pocket strong{font-size:18px}.startJob strong{font-size:15px}}
+@media(max-width:360px){nav{gap:8px}#logo{font-size:15px}.pocket strong{font-size:16px}.choice .row,.row strong{font-size:14px}.choice{gap:8px;padding:10px}.letter{width:24px;height:24px}h1{font-size:22px}.detail{font-size:12.5px}.dots{display:none}.sheetList .mini{width:60px}}
+@media(prefers-reduced-motion:no-preference){.chapter,.choose{animation:appear .31s ease-out both}.poster .picture{animation:paint .4s ease-out}.choice{animation:appear .25s ease-out backwards}.choice:nth-child(2){animation-delay:.04s}.choice:nth-child(3){animation-delay:.08s}@keyframes appear{from{opacity:.45;translate:0 5px}}@keyframes paint{from{opacity:.85}}}
+
+.picture:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 58% 39% at 10% 6%,#fff4c583,transparent)}
+.night .picture:before{background:radial-gradient(ellipse 57% 45% at 10% 6%,#291f4daa,transparent)}
+.placename,.stamp{z-index:2}
+@media(max-width:860px){
+.picture{height:auto;aspect-ratio:1.82}.poster .painting{top:0;transform:translateY(-11.8%)}.picture:before{background:radial-gradient(ellipse 52% 84% at 15% 25%,#fff2c6c9,transparent)}.night .picture:before{background:radial-gradient(ellipse 52% 80% at 14% 24%,#302749de,transparent)}
+.placename{top:9%}.placename h2{margin:1px 0 4px}.stamp{opacity:.95}
+}
+.sheetList em{display:block;margin-top:5px;font-size:13px;color:#9b4026;font-weight:700;font-style:normal}
+
+@media(min-width:861px){.firstMap{visibility:hidden}}
+@media(max-width:860px){#trips{display:none}}
+@media(max-width:860px){body:has(.end) #trips,body:has(.spread) #trips{display:inline-block}}
+@media(max-width:420px){body:has(.end) #trips{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* The illustration sets the scene. The reader sees pay, hours and the consequence
+   of the last choice before reaching the next decision. */
+body:has(.reading) :is(header,footer,.reading){width:min(91.5%,720px)}
+body:has(.reading) header{height:68px}
+.reading{display:block;min-height:auto;padding:20px 0 24px}
+.ticket{--deep:#103d38;background:var(--deep);color:#fffdf6;position:relative;overflow:hidden;
+ box-shadow:0 3px 0 #143d3517;isolation:isolate;border-radius:20px}
+.city1{--deep:#342942}.city2{--deep:#103f4a}
+.vista{position:absolute;inset:0 0 0 auto;width:57%;z-index:-1;overflow:hidden}
+.vista:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--deep) 0%,transparent 32%)}
+.vista svg{position:absolute;inset:0}
+.ticketText{padding:22px 5%;line-height:1.4;text-shadow:0 1px 5px #061d21a6}
+.role{font-weight:650;font-size:19px;letter-spacing:.04em}
+.role span{opacity:.7}
+.pay{display:flex;align-items:baseline;gap:12px;font-size:18px;font-weight:600;margin:5px 0;line-height:1.35}
+.pay strong{font-size:36px;color:#ffe19b;letter-spacing:-.025em}
+.hours{font-weight:550;font-size:18px;letter-spacing:.015em}
+.reading .chapter{max-width:none;padding:0}
+.reading .end{margin-top:22px}
+.reading .end h1{font-size:28px}
+.reader{margin:22px 2px 0;font-size:18px;line-height:1.76;letter-spacing:.01em;color:#243d39}
+.reader p+p{margin-top:9px}
+.reader b{color:var(--tone);background:linear-gradient(transparent 72%,#f5d7967d 72%);font-weight:750}
+.ask,.afterOptions{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ask{margin:22px 1px 0}
+.ask h1{font-family:inherit;font-size:23px;line-height:1.45;font-weight:750;letter-spacing:.005em;margin:0}
+.ask .dots i{width:15px;height:4px}
+.costCaption{font-size:15px;color:#4d665f;margin:4px 1px 0}
+.play .options{margin-top:14px;gap:11px}
+.play .choice{align-items:start;gap:13px;padding:16px 19px;border-radius:14px;background:#fffefa}
+.play .letter{width:29px;height:29px;font:750 16px/1 system-ui;background:var(--ink);color:#fefcf2}
+.play .row{gap:5px 9px;font-size:18px;line-height:1.5;flex-wrap:wrap}
+.play .row strong{font-size:19px;font-weight:750}
+.play .row small{font-size:15px;font-weight:550}
+.play .detail{font-size:16px;line-height:1.6;color:#344a46;margin-top:4px}
+.infoLine{display:flex;align-items:center;gap:5px 9px;flex-wrap:wrap;color:#435852;margin-top:6px;font-size:14px;line-height:1.45}
+.part{padding:2px 7px;display:inline-block;background:#e8f1e7;color:#1e5448;border-radius:5px;font-weight:650}
+.debt{color:#922d16;background:#ffeadb}
+.afterOptions{margin-top:8px;color:#415a55;font-size:15px}
+.afterOptions button{padding:10px 2px;min-height:42px}
+.afterOptions button+button{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9eafa7}
+@media(hover:hover){.play .choice:hover{border-color:#557d6d;background:#fffdf4;box-shadow:0 3px 0 #17413821}.play .choice:hover .letter{background:var(--tone)}}
+@media(max-width:720px){
+ body:has(.reading) header{height:56px}
+ .reading{padding:12px 0}
+ .ticket{border-radius:15px}
+ .vista{width:48%}
+ .vista:after{background:linear-gradient(90deg,var(--deep),transparent 35%)}
+ .ticketText{padding:15px 4.6% 16px}
+ .role{font-size:16px;letter-spacing:.02em}
+ .pay{font-size:16px;gap:8px;margin:3px 0}
+ .pay strong{font-size:clamp(26px,7.6vw,33px)}
+ .hours{font-size:16px;letter-spacing:0}
+ .reader{margin:17px 1px 0;font-size:16px;line-height:1.7;letter-spacing:0}
+ .reader p+p{margin-top:7px}
+ .ask{margin:17px 0 0}.ask h1{font-size:20px;line-height:1.46;text-wrap:pretty}
+ .costCaption{font-size:14px}
+ .ask .dots{gap:4px}.ask .dots i{width:10px;height:3px}
+ .play .options{gap:10px;margin-top:11px}
+ .play .choice{padding:12px 13px;gap:10px}
+ .play .letter{width:25px;height:25px;font-size:14px}
+ .play .row{font-size:17px}.play .row strong{font-size:17px}.play .row small{font-size:14px}
+ .play .detail{font-size:15px;line-height:1.52;margin-top:4px}
+ .infoLine{font-size:14px;gap:5px 7px}
+ .reading .end{margin-top:17px}.reading .end h1{font-size:23px}.reading .end p{font-size:16px}
+}
+@media(max-width:375px){
+ .ticketText{padding:13px 12px}.hours{font-size:15px}
+ .pay{gap:6px}.pay strong{font-size:25px}.vista{width:44%}
+ .play .row,.play .row strong{font-size:16px}.play .choice{padding:11px 10px;gap:8px}
+ .ask h1{font-size:19px}.reader{margin-top:14px}.ask{margin-top:14px}
+ .play .letter{width:23px;height:23px;font-size:13px}
+}
+
+
+.ticketText{width:max-content;max-width:100%;padding-right:0;background:linear-gradient(90deg,var(--deep) 93%,transparent);position:relative}
+.ticketText:after{content:"";position:absolute;inset:0 -24px 0 92%;background:linear-gradient(90deg,var(--deep),transparent);z-index:-1}
+.pay strong small{font-size:.73em;font-weight:700}
+.reading .summary{margin:14px 0 20px}.reading .end blockquote{margin:18px 0}
+.reading .end .saving{margin-top:0}
+.reading .end h1{font-family:inherit;font-weight:750;letter-spacing:0}
+@media(max-width:720px){.reading .foreign .pay strong{font-size:clamp(22px,6.6vw,32px)}
+ .foreign .pay,.foreign .hours{font-size:15px}
+ .ticketText{background:var(--deep)}
+ .ticketText:after{inset:0 -32px 0 99%}
+ .ask h1{text-wrap:pretty}
+}
+@media(max-width:360px){
+ .foreign .hours{font-size:14px}
+ .play .row strong small{font-size:13px}
+ .play .row{gap:4px}
+ .reading .foreign+.play .row strong{font-size:15px}
+}
+
+
+/* Wage card and the last purchase */
+.ticketText{padding-block:18px}
+.role{font-weight:680}
+.pay{line-height:1.23;margin:5px 0 0}
+.second{color:#f6e2b1;font-size:16px;font-weight:520;line-height:1.4}
+.hours{margin-top:7px}
+.paid{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:2px 14px;padding:11px 2px 10px;border-bottom:1px dashed #aabbb2;font-size:16px;font-weight:580}
+.paid b{color:var(--tone);padding-left:4px;font-weight:760}
+.paid + .play .reader{margin-top:12px}
+.paid + .end{margin-top:11px}
+.homes .choice{align-items:center;padding:13px;gap:16px}
+.homePic{position:relative;width:128px;flex:none;align-self:stretch;min-height:105px;isolation:isolate;border-radius:9px;overflow:hidden}
+.roomArt{width:100%;height:100%;position:absolute;inset:0}
+.homePic .letter{position:absolute;top:5px;left:5px;background:#0e3735ed;box-shadow:0 0 0 1px #fff5df70;font-size:14px;width:24px;height:24px}
+.homes .infoLine{gap:12px;font-size:14px}
+.homes .detail{line-height:1.5}
+.homes .row b{font-weight:720}
+.homes .infoLine span+span{color:#53665e}
+.end .saving b{color:var(--tone);white-space:nowrap}
+.future{margin:18px 0 20px;padding:16px 18px;border-radius:14px;background:#f1ebdb}
+.future h2{font-size:18px;font-weight:710;line-height:1.5}
+.possibilities{display:flex;gap:6px;margin:12px 0}
+.idea{border-radius:22px;padding:7px 14px;text-align:center;background:#fffdf8;line-height:1.45;font-weight:630;font-size:15px}
+.idea[aria-pressed=true]{color:#fffef1;background:#17413b}
+.answer{line-height:1.72;font-size:16px}
+.answer b{color:var(--tone);white-space:nowrap}
+.arrival{position:absolute;inset:0;overflow:hidden;background:var(--deep);color:#fff2d6;z-index:5;pointer-events:none}
+.arrivalArt{position:absolute;inset:0 0 0 32%}
+.arrivalArt:after{position:absolute;content:'';inset:0;background:linear-gradient(90deg,var(--deep),transparent 38%)}
+.arrivalPlace{position:absolute;top:50%;left:6%;transform:translateY(-50%);text-shadow:0 1px 6px #16373895}
+.arrivalPlace b{font:900 clamp(32px,8vw,55px)/1.2 var(--title);display:block}
+.arrivalPlace span{display:inline-block;font-size:18px;margin-top:6px;letter-spacing:.08em}
+.routeLine{position:absolute;top:0;left:21%;color:white;filter:drop-shadow(1px 1px 2px #33201140);transform-origin:0 0}
+.arrival .stamp{color:#7e3322;background:#ffefc5ed;top:9%;right:4%;opacity:1;box-shadow:0 2px 0 #42222b30;width:68px}
+@media(max-width:720px){
+ .ticketText{padding-block:13px}
+ .hours{margin-top:5px}
+ .second{font-size:14px}
+ .pay{margin-top:3px}
+ .homes .choice{padding:9px 11px 9px 9px;gap:11px}
+ .homePic{width:24%;min-height:90px;max-width:110px}
+ .homePic .letter{font-size:12px;height:21px;width:21px;top:4px;left:4px}
+ .homes .row,.homes .row strong{font-size:16px}
+ .homes .row{gap:2px 4px;line-height:1.4}
+ .homes .row small{font-size:13px}
+ .homes .infoLine{gap:8px;font-size:13px;margin-top:4px}
+ .homes .detail{font-size:15px;margin-top:3px}
+ .paid{gap:4px 11px;font-size:15px}
+ .paid b{padding-left:0}
+ .future{padding:13px 12px}
+ .future h2{font-size:16px}.idea{font-size:14px;flex:auto;padding:8px 4px}
+ .routeLine{top:5%;left:25%;transform:scale(.77)}
+ .arrival .stamp{width:52px}
+ .arrivalPlace span{font-size:16px}
+}
+@media(max-width:420px){
+ .homePic{width:22%;height:86px;align-self:center;min-height:0}
+ .homes .row {font-size:16px;letter-spacing:-.025em}
+ .homes .row strong{font-size:16px}
+ .homes .row small{font-size:12px}
+}
+@media(max-width:365px){
+ .homePic{width:19%;height:75px}
+ .homes .choice{padding:8px;gap:8px}
+ .homes .row,.homes .row strong{font-size:15px}
+ .paid{font-size:14px}
+ .arrivalPlace b{font-size:30px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .arrival{animation:land 1.38s ease both}
+ .arrivalArt{animation:pan 1.42s ease-out both}
+ .arrival .stamp{animation:imprint .33s .52s cubic-bezier(.23,.8,.37,1.35) both}
+ .routeLine svg{animation:route .58s ease-out both}
+ .arrivalPlace b,.arrivalPlace span{animation:roll .38s ease-out both}
+ .arrivalPlace span{animation-delay:.21s}
+ .paid{animation:posted .42s ease-out}
+ .answer{animation:appear .2s ease-out}
+ @keyframes land{0%,76%{opacity:1}99%,100%{opacity:0}}
+ @keyframes pan{from{translate:12% 0}to{translate:0 0}}
+ @keyframes route{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes imprint{from{opacity:0;scale:2.3}to{opacity:1;scale:1}}
+ @keyframes roll{from{opacity:0;translate:0 14px}to{opacity:1;translate:0}}
+ @keyframes posted{from{opacity:.1;translate:0 -6px}to{opacity:1;translate:0}}
+}
+.paid .equiv{color:var(--light);font-size:14px;font-weight:500}
+</style>
+</head>
+<body>
+<header>
+ <button id="logo" data-do="map" aria-label="全球打工重开，换座城市"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="23" cy="24" r="20" fill="#16433f"/><g stroke="#fff8e3" stroke-width="1.6" transform="rotate(24 23 24)"><circle cx="23" cy="24" r="14"/><ellipse cx="23" cy="24" rx="6.6" ry="14"/><path d="M9 24h28M12 16q10 4 22 0M12 32q10-4 22 0"/></g><path d="m32 5 14-3-6 14-2-7z" fill="#e65a31"/></svg>全球打工重开</button>
+ <nav><button data-do="money" id="currency" title="切换显示货币"></button><button data-do="map" id="trips">换城市</button><button data-do="about">关于游戏</button></nav>
+</header>
+<main id="stage" tabindex="-1"></main>
+<footer><span id="foot"></span><button data-do="journal">我的进度</button></footer>
+<dialog id="sheet"><div class="sheetTitle"><h2 id="sheetTitle"></h2><button class="close" data-do="close" aria-label="关闭">×</button></div><div id="sheetBody"></div></dialog>
+<script>
+'use strict';
+
+// Travel illustrations. Drawn in layers so the same city can change with the time of day.
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+function cityArt(id,phase=0,shape='tall'){
+ const thai=id===0,jp=id===1,sw=id===2
+ let seed=1366+id*8332
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ const pick=a=>a[Math.floor(rand()*a.length)]
+ const night=phase===2
+ const colors=[
+ [['#ffd692','#ff9760','#ffdd98','#e08566','#ad5b54','#593f50','#192e39','#ffe49d'],['#ffe2bb','#ffc45e','#ffe29a','#dd8962','#ab5954','#69424a','#1c323b','#ffe094'],['#746ba3','#f6837f','#fcc09b','#a36386','#55496d','#35304f','#192539','#ffbe5b']],
+ [['#ffd3cd','#ffa4a0','#ffe3b6','#cf8998','#905d82','#513c6a','#222840','#ffdfa2'],['#b9dfed','#f8cdcb','#fff2d6','#be9db4','#907799','#484771','#242a41','#fff1be'],['#5b5b9b','#f196a6','#ffc5b2','#a36395','#68487f','#353566','#1a223e','#ffd782']],
+ [['#90d6df','#fae8b9','#fff6d5','#72b4bf','#438ca0','#29586a','#143941','#ffcb68'],['#b3e1ee','#ffeabd','#fffbe7','#98bed0','#638fab','#2d646e','#143945','#ffd57e'],['#ffb985','#f9c7a0','#ffeac6','#ae8da4','#736486','#49466e','#203448','#ffcf71']]
+ ][id][phase]
+ const [sky,air,cloud,far,mid,shade,dark,light]=colors
+ const path=(d,f,extra='')=>`<path d="${d}" fill="${f}" ${extra}/>`
+ const line=(d,f,w=2)=>path(d,'none',`stroke="${f}" stroke-width="${w}" stroke-linecap="round"`)
+ const rect=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`
+ const cir=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`
+ const g=(x,y,s,content,t='')=>`<g transform="translate(${x} ${y}) scale(${s}) ${t}">${content}</g>`
+ const bird=(x,y,s)=>g(x,y,s,line('M0 0Q11 1 17 10Q23 1 37-2',dark,3))
+ const windowColor=()=>rand()<(night?.72:.28)?pick([light,cloud,'#ff985c']):shade
+ const town=(base,tint,n,max)=>many(n,i=>{
+   let x=i*760/n-19,w=16+~~(rand()*46),h=18+~~(rand()*max)
+   return g(x,base-h,1,rect(0,0,w,h,tint)+rect(5,-6,10,6,tint)+line('M9 0v-18',tint)+rect(1,1,w*.17,h-1,'#fff1b639')+
+   many(Math.floor(h/15),z=>path('M7 '+(z*15+9)+'h'+(w-12),'none',`stroke="${night&&rand()<.4?light:cloud}" stroke-width="4" opacity=".44" stroke-dasharray="4 5"`)))
+ })
+ const palm=(x,y,s,rot)=>g(x,y,s,path('M-7 0Q-2-102 35-171Q12-108 8 0Z',dark)+g(35,-170,1,[-174,-133,-104,-48,-17,18,52,87,138].map((a,i)=>g(0,0,[1,1.3,.9,1.2,.95][i%5],path('M0 2Q60-58 116 4L96-3L97-13L91-4L74-9L68-20L69-8L51-10L43-19L46-10L30-9L25-14L24-8Z',dark),'rotate('+a+')')).join('')),'rotate('+rot+')')
+ const trees=(n,y,col,h)=>many(n,i=>{const H=rand()*h+14,X=i*800/n-18;return path(`M${X} ${y}l14-${H} 14 ${H}Z`,col)})
+ let svg=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset="1" stop-color="${air}"/></linearGradient><linearGradient id="lake" x2="0" y2="1"><stop stop-color="${sw?'#53b3bb':air}"/><stop offset="1" stop-color="${shade}"/></linearGradient><pattern id="waves" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8" stroke="#fff" stroke-opacity=".05"/></pattern></defs>`
+ svg+=rect(0,0,760,940,dark)+rect(0,0,760,425,'url(#sky)')
+ svg+=cir(jp?538:509,271,115,'#fff1c3')
+ svg+=many(14,i=>{
+    const x=rand()*880-110,y=rand()*245+82
+    return g(x,y,.25+rand()*.8,path('M0 10L18 5H54Q77-19 100-4Q125-46 170 0L210 1L259 10Z',cloud,'opacity=".70"'))
+ })
+ svg+=bird(322,224,.68)+bird(385,190,.9)+bird(359,252,.48)
+ if(sw){
+  svg+=path('M0 354L154 239 185 252 255 198 361 303 424 245 483 267 562 173 584 195 615 171 760 324V440H0Z',far)
+  svg+=path('M97 293L154 239 185 252 255 198 348 293 264 245 280 277 238 238 203 262 214 249 179 269 151 255Z M394 281 424 245 483 267 562 173 584 195 615 171 704 266 627 208 644 247 604 205 581 231 564 204 506 269 534 224 487 282 434 259Z','#fffbea')
+  svg+=path('M0 235Q140 278 278 368L326 328 394 354 529 284 578 303 760 206V440H0Z',mid)+trees(50,412,shade,48)
+  svg+=path('M0 331Q177 392 370 406L760 308V440H0Z',shade)
+  svg+=many(23,i=>{const h=15+rand()*37;return g(i*34-20,423-h,1,rect(0,0,46,h,pick(['#f6c59b',cloud,far]))+path('M-3 0 12-15H34L48 0Z',pick(['#ad4b39','#e5764e',shade]))+many(3,j=>rect(7+12*j,5,6,9,shade)))})
+  const church=rect(-24,0,48,139,cloud)+rect(-24,0,11,139,'#d59456')+path('M-32 0L-9-63 0-146 10-63 32 0Z',dark)+path('M-24-5L0-119 0-5Z','#2a807e')+cir(0,-151,4,'#ffc653')+line('M0-150v-18',dark)+cir(0,28,20,dark)+cir(0,28,17,'#ffc95d')+line('M0 15v13l10 6',dark,3)+rect(-14,61,9,27,shade,4)+rect(6,61,9,27,shade,4)
+  svg+=g(501,287,1,church)+g(410,344,.6,church)
+  svg+=path('M429 425v-40h100v40Z',cloud)+path('M406 385l28-36h89l27 36Z','#c55e37')
+  svg+=many(28,i=>cir(i*30,414,rand()*19+8,pick([shade,'#367671',dark])))
+ }else{
+  if(jp)svg+=path('M20 381Q194 319 284 230L308 229Q421 335 559 368Z',far)+path('M184 310L284 230 308 229 397 305 323 269 332 290 299 253 272 280 281 258Z',cloud)
+  svg+=town(416,far,36,100)+town(432,mid,30,95)
+  if(thai){
+   function wat(s,x,y){
+    return g(x,y,s,path('M-64 0v-16h10v-25h8v-15h12v-14h7v-22h7v-30h7v-17h6l7-56 7 56h6v17h7v30h7v22h7v14h12v15h8v25h10V0Z',shade)+
+      path('M-46-42h13v-13h11v-17h9v-21h8l5-60v131h-46Z','#d86e42')+
+      many(7,i=>rect(-48+6*i,-35-14*i,96-12*i,3,light))+line('M0-188v-32',shade)+cir(0,-218,3,shade))
+   }
+   svg+=wat(.92,509,415)+wat(.6,420,420)+wat(.55,605,420)
+   svg+=many(9,i=>g(-42+100*i,409,.7+rand()*.35,rect(0,-6,118,49,shade)+path('M-10 0Q33-16 51-47Q85-12 126-3L102 11H9Z','#b34232')+path('M-15-13Q-9 7 52-54Q94-2 123-14L106 1 51-34 5 3Z',light)+rect(12,12,8,20,light)+rect(26,12,9,20,light)))
+  }else{
+    svg+=g(529,415,1,`<g stroke="#ad3c43" stroke-width="6" fill="none"><path d="M-71 5Q-13-34-9-188H9Q10-31 71 5M0-191v-82M-44-33h88M-24-93h48M-19-136h38"/><path stroke-width="3" d="M-31-57L19-109-15-151M31-57L-19-109 15-151"/></g>`+rect(-24,-156,48,13,cloud)+rect(-29,-99,58,17,'#cf3543')+rect(-21,-96,42,6,light)+rect(-7,-212,14,33,cloud)+cir(0,-272,4,light))
+    svg+=town(454,shade,22,60)
+  }
+ }
+ svg+=rect(0,426,760,360,'url(#lake)')+rect(0,426,760,6,dark)
+ svg+=many(242,i=>rect(rand()*770-20,431+rand()*222,10+rand()*72,rand()*4+1,pick([cloud+'78',mid+'82',light+'8a',dark+'33'])))
+ if(thai){
+   const boat=path('M-14-18Q87 5 263-17L311-40Q281-3 239 3L8 7Z',dark)+path('M0-9Q125 6 270-15L244-5 19 3Z','#f29539')+path('M20-34L59-61 190-64 223-35Z','#ba4327')+path('M12-30L63-66 187-67 227-33Z',shade)+line('M16-31L60-63 187-65',light,4)+rect(44,-30,151,18,light)+many(6,j=>rect(53+j*24,-30,4,22,dark))+line('M307-38l3-33',dark,4)+path('M309-70L339-59L309-52Z','#e44432')
+   svg+=g(317,514,.93,boat)+g(64,460,.45,boat)
+   svg+=palm(56,594,1.03,-9)+palm(-11,602,.9,-33)+palm(766,615,1.22,-28)
+   svg+=path('M0 557Q227 577 760 553V800H0Z',dark)
+   svg+=g(139,647,1,rect(-12,0,419,172,'#ab5132')+rect(15,26,353,129,dark)+rect(8,-37,379,68,light)+path('M-50 0L-7-63H397L458 0Z','#de5730')+many(7,i=>path(`M${i*69-39} 0l${41-12*i}-62h24l${12*i-38} 62Z`,cloud))+line('M-52 0h511',dark,7)+many(6,i=>g(14+70*i,29,1,rect(0,0,40,50,'#dc4f33',17)+rect(6,12,28,22,light,10))))
+   svg+=line('M-12 479Q348 646 780 473',dark,3)+many(14,i=>{const x=i*60+6,y=484+83*Math.sin(x/760*Math.PI);return line(`M${x} ${y-14}v21`,dark,2)+cir(x,y+8,11,'#ffb33944')+cir(x,y+8,6,light)})
+ }else if(jp){
+   svg+=rect(0,429,760,380,dark)+rect(0,433,760,140,shade)
+   const car=rect(0,0,334,95,'#f9d9b0',7)+rect(0,62,334,18,'#dd4344')+many(8,i=>rect(8+i*41,14,33,35,i%3===0?light:dark,3))+many(2,i=>g(52+i*167,6,1,rect(0,0,53,86,'#e46749')+rect(4,9,45,36,dark,3)+line('M27 3v81','#954446')))
+   svg+=g(-142,435,.86,car)+g(149,435,.86,car)+g(442,435,.86,car)+g(735,435,.86,car)
+   svg+=rect(0,523,760,25,dark)+line('M0 526H760',light,3)
+   svg+=line('M-40 326Q462 473 825 236M-13 335Q403 493 821 252M0 309L831 399M0 383H760',dark,3)
+   svg+=many(2,i=>g(i===0?26:737,283,1,rect(0,-9,13,430,dark)+rect(-30,8,78,6,dark)+rect(-29,41,66,6,dark)+rect(-24,0,8,16,dark)+rect(27,0,8,16,dark)+rect(17,81,21,64,dark)))
+   svg+=g(-15,624,1,rect(0,0,795,171,light)+rect(0,-57,795,65,'#76babb')+rect(0,-45,795,36,cloud)+rect(0,-14,795,9,'#de5940')+many(7,i=>rect(i*114,2,9,169,dark)+rect(14+i*114,16,80,13,'#fff7d9')+rect(29+i*114,48,67,76,shade)))
+ }else{
+   const sail=path('M0 0V-76L-32-2ZM4-52L25 0H4Z',cloud)+path('M-47 2H33L21 9H-36Z',dark)
+   svg+=g(348,525,.99,sail)+g(199,487,.6,sail)+g(615,468,.41,sail)
+   svg+=trees(12,634,dark,55)+rect(0,607,760,211,dark)
+   svg+=g(246,570,1,rect(0,0,442,106,'#da532c',14)+rect(0,8,442,54,cloud,4)+many(10,j=>rect(11+j*43,16,34,36,shade,3))+rect(0,74,442,5,cloud)+line('M135 0l37-18-28-20h55',dark,6))
+   svg+=line('M0 533Q172 525 433 534T800 533',shade,3)
+   svg+=many(6,i=>g(i<3?i*56:720-(i-3)*30,663,.66+rand()*.74,path('M-7 0v-71l-47 12 30-59-28 5 34-65-20 9 26-71h-17L0-310 31-240H17L42-169 21-179 57-115 28-122 65-60 8-71V0Z',dark)))
+ }
+ svg+=many(50,i=>cir(rand()*790-15,738+rand()*90,rand()*39+17,dark))+rect(0,773,760,167,dark)
+ svg+=rect(0,0,760,940,'url(#waves)')
+ const suffix='-'+id+'-'+phase+'-'+shape
+ svg=svg.replace(/(id="|url\(#)(sky|lake|waves)/g,'$1$2'+suffix)
+ const vb=shape==='tall'?'0 0 760 940':shape==='mini'?'0 155 760 416':'0 120 760 435'
+ return `<svg class="painting" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" width="760" height="${shape==='tall'?940:435}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${svg}</svg>`
+}
+
+
+// Small, original room illustrations. Variants use the same perspective and daylight as the city cards.
+function roomArt(i,k){
+ const loft=i===1&&!k, pool=!i&&k===1, tower=!i&&k===2, swiss=i===2, shared=swiss&&!k
+ const [wall,side,floor,wood,light,accent]=[
+  ['#f7dfb1','#daa374','#c58154','#784b38','#a5d2c5','#438780'],
+  ['#f2ecd2','#bdcaba','#c3976b','#7c5441','#b7dcf4','#1b8e97'],
+  ['#d9a287','#977178','#81525a','#503947','#ec867b','#234356'],
+  ['#f8ddbb','#c98859','#c88754','#75412d','#c6e3e2','#446b64'],
+  ['#e3e4da','#adbbb5','#ce9f7b','#524a44','#ffd1bc','#527f82'],
+  ['#f7e8ca','#c2ab78','#d1b389','#81584b','#f4aba2','#939647'],
+  ['#fff2d7','#e0b276','#c08958','#643d27','#a0dbed','#327464'],
+  ['#b8d5d6','#81aaa4','#c5ac88','#574943','#dfecee','#326572']
+ ][i*3+k]
+ const box=(x,y,w,h,col,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${col}"/>`
+ const path=(d,col)=>`<path d="${d}" fill="${col}"/>`
+ const group=(x,y,s,g)=>`<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`
+ const plant=box(-1,-19,2,20,'#315c47')+path('M0 -7Q-13 -5 -12 -19Q-2 -18 0 -7M0 -12Q11 -13 10 -25Q0 -23 0 -12M0 -16Q-6 -25 1 -32Q6 -26 0 -16','#24634e')+path('M-7 -4H7L5 6H-5Z','#b75430')+box(-8,-5,16,3,'#ffb060')
+ const win=(x,y,w,h)=>{
+  let s=box(0,0,w,h,light)
+  if(swiss)s+=path(`M0 34L18 12L32 24L52 7L${w} 35V55H0Z`,'#7297a1')+path('M10 22L18 12L27 20L18 17ZM41 17L52 7L63 18L51 13Z','#fffef0')
+  else if(tower)s+='<circle cx="85" cy="27" r="13" fill="#ffce8e"/>'
+  s+=many(Math.floor(w/9),j=>{let b=7+(j*17%19)+(tower?8:0);return box(j*9,h-b,10,b,tower?['#a5546b','#593e5a','#554269'][j%3]:['#72a89a','#7f9690','#cf8860'][j%3])+many(3,l=>box(j*9+2,h-b+3+l*4,3,2,tower?'#ffb761':'#eedabc'))})
+  if(pool)s+=box(0,h-22,w,22,'#5ccbd1')+box(0,h-23,w,2,'#fff2db')+many(9,l=>box(l*19%70,h-19+l*2,8,1,'#e2ffef'))
+  s+=box(0,h-2,w,3,wood)+box(w/2,0,2.5,h,wood)+box(0,0,w,3,wood)+box(0,0,3,h,wood)+box(w-3,0,3,h,wood)
+  if(!loft&&!tower)s+=path(`M0 0H12L7 ${h*.65}L10 ${h}H0ZM${w} 0h-11l6 ${h*.68}l-3 ${h*.32}h8Z`,accent)
+  return group(x,y,1,s)
+ }
+ let art=box(0,0,140,120,wall)+path('M0 0L18 9V77L0 101Z',side)+path('M0 101L18 77H140V120H0Z',floor)+many(9,l=>path(`M${18+l*15} 77l${(l-3)*8} 43h1Z`,wood))
+ art+=win(tower?18:pool||shared?48:72,tower?0:loft?36:12,tower?122:pool||shared?90:59,tower?81:loft?38:60)
+ art+=path('M74 77H128L94 113H8Z','#ffe9ab73')
+ if(!tower&&!loft&&!shared){
+  art+=box(22,37,37,40,wood)+box(24,39,15,36,side)+box(41,39,16,36,side)+box(36,54,2,5,wood)+box(43,54,2,5,wood)
+  art+=box(22,14,34,12,'#fff8e7',2)+box(24,22,30,2,'#796c59')
+ }
+ if(shared||pool){
+  art+=box(6,25,35,27,wood)+box(8,26,31,23,side)+box(5,58,41,19,wood)+box(4,56,44,4,'#fff1d2')
+  art+=group(27,109,1.4,plant)+box(67,80,5,34,wood)+box(112,80,5,34,wood)+path('M54 92L66 74H116L128 92Z','#f6b36f')+box(54,91,74,4,wood)+group(91,82,.86,plant)
+  art+=box(49,88,16,26,accent,3)+box(117,88,16,26,accent,3)
+ }else{
+  const bed=box(0,0,17,40,wood,3)+box(0,23,93,21,wood,2)+box(0,15,96,22,'#fff6d9',5)+box(5,10,28,12,'#fffdf2',4)+path('M35 15H85Q101 15 102 37H28L30 21Z',accent)+box(37,15,6,22,'#fff2cb86')
+  if(loft){
+   art+=group(7,-7,1.04,bed)+box(0,33,122,6,wood)+box(15,32,6,74,wood)+box(55,38,5,40,wood)+box(30,63,40,6,wood)+box(91,30,4,78,wood)+box(113,30,4,78,wood)+many(6,l=>box(95,l*12+35,18,3,wood))+box(28,69,5,24,wood)+box(35,74,17,23,accent)
+  }else art+=group(4,65,.98,bed)
+  art+=box(108,79,28,29,wood)+box(110,82,23,11,side)+group(121,76,.91,plant)
+ }
+ art+=box(62,0,1.5,18,wood)+path('M53 24L59 15H66L74 24Z','#ce623b')+box(58,24,11,2,'#fffaaf')
+ return `<svg class="roomArt" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 140 120" preserveAspectRatio="xMidYMid slice">${art}</svg>`
+}
+
+
+const towns=[
+ {place:'曼谷',country:'泰国',name:'酒店前台',code:'BKK',unit:'泰铢',factor:18000/3680,shade:'#9b4026'},
+ {place:'东京',country:'日本',name:'便利店店员',code:'TYO',unit:'日元',factor:162.38/6.785,shade:'#953958'},
+ {place:'苏黎世',country:'瑞士',name:'便利店店员',code:'ZRH',unit:'瑞郎',factor:1/8.39,shade:'#16645e'}
+]
+const weekday=['周一','周二','周三','周四','周五','周六','周日']
+const n=x=>Math.round(x).toLocaleString('zh-CN')
+const price=(v,i,local,exact)=>local?n(exact??v*towns[i].factor)+' '+towns[i].unit:n(v)+' 元'
+const houseLists=[
+ [['夜市旁的单间',716,3500,'18㎡，空调、独卫，没厨房。骑摩托 25 分钟到酒店。','夜市旁的单间','https://www.renthub.in.th/วินเนอร์-อพาทเมนต์-ประชาสงเคราะห์14แยก14-กดเลื่อนขวาดูรูปภาพ'],
+ ['轻轨站旁的公寓',1431,7000,'28㎡，带阳台，泳池免费。轻轨坐 10 分钟，单程共 20 分钟。','带泳池的公寓'],
+ ['酒店旁的高层公寓',2249,11000,'35㎡，有健身房和无边泳池。步行 10 分钟到酒店。','能看夜景的公寓']],
+ [['新宿的小阁楼',2507,60000,'12.6㎡，楼上睡觉，楼下能做饭。步行 15 分钟到店。','新宿的小阁楼','https://suumo.jp/chintai/jnc_000083410856/'],
+ ['笹塚的翻新公寓',3133,74980,'19㎡，走到车站 4 分钟，坐电车 5 分钟。算上等车和走路，单程 25 分钟。','笹塚的翻新公寓','https://suumo.jp/chintai/jnc_000111381668/'],
+ ['调布的一居室',2131,51000,'20㎡，走到车站 7 分钟，坐电车 25 分钟。算上等车和走路，单程 50 分钟。','调布的一居室','https://suumo.jp/chintai/jnc_000109819662/']],
+ [['跟人合租',7048,840,'自己住一间，厨房和露台共用。包水电和网费，骑车 15 分钟到店。','有露台的合租房','https://wg27.wgzimmer.ch/wg-zimmer/zuerich/8046-zuerich-d8b3ca8a.html'],
+ ['一个人住',12325,1469,'29㎡，有厨房和浴缸。走到车站 3 分钟，坐公交 15 分钟，到店一共 25 分钟。','带浴缸的小公寓','https://www.immoscout24.ch/mieten/4003636398']]
+]
+const opt=(title,desc,cost,extra={})=>({title,desc,cost,...extra})
+// Each scene is derived from the choices. Undo never charges a second time.
+function playLife(i,a,local=false){
+ const city=towns[i],m=(v,exact)=>price(v,i,local,exact)
+ let cursor=0
+ const result={i,local,city,a,m,ledger:[],income:0,days:0,hours:0,home:null,commute:0,schedule:'',phase:0}
+ const salary=(net,days,hours,schedule,exact)=>Object.assign(result,{income:net,days,hours,schedule,exact})
+ const charge=(what,x,exact)=>result.ledger.push([what,x,exact])
+ const balance=()=>result.income-result.ledger.reduce((v,item)=>v+item[1],0)
+ const display=(step,title,story,choices,extra={})=>Object.assign(result,{step,title,story,choices,amount:balance(),...extra})
+ const next=()=>a[cursor++]
+ const housing=()=>houseLists[i].map(h=>opt(h[0],h[3],h[1],{exact:h[2],part:Math.round(100*h[1]/result.income)}))
+ function rent(r){
+  result.home=houseLists[i][r]; charge('房租',result.home[1],result.home[2])
+ }
+ const tokyoGift=[2507,2925,2090],giftJPY=[60000,70000,50000]
+ const tokyoNet=[7100,8380,5760],swissNet=[27900,23000,17790]
+ const rentOptions=()=>housing().map((h,k)=>{
+  if(i===1)h.info='另付礼金 '+m(tokyoGift[k],giftJPY[k])+'。'
+  return h
+ })
+ if(i===0){
+  salary(3680,6,48,'单休，每天工作 8 小时，另有 1 小时吃饭休息',18000)
+  result.total=4
+  const r=next()
+  if(r==null)return display('租房','这三套房，你租哪套？','你今年 24 岁，在一家四星级酒店做前台。酒店每天包一顿饭，不包住。',housing(),{housing:true})
+  rent(r)
+  const near=r===2,sky=r===1
+  const fares=sky?[159,205,613]:[159,613,744],baht=sky?[780,1000,3000]:[780,3000,3640]
+  const routes=sky?['坐公交','坐轻轨','租摩托车']:['坐公交','租摩托车','坐摩的']
+  const mins=sky?[40,20,20]:[50,25,25]
+  if(near)result.total=3
+  const ride=near?0:next()
+  if(ride==null)return display('通勤','明天上早班，你怎么去酒店？',sky?
+   '你租的公寓有冰箱和洗衣机，楼下的泳池免费。走到轻轨站只要 5 分钟。<p>坐轻轨比公交每月多花 '+m(46,220)+'，每天来回能省 <b>40 分钟</b>。':
+   '房间还带个小阳台。楼高 5 层，没有电梯，楼下能免费停一辆摩托车。<p>坐公交比租摩托车每月省 '+m(454,2220)+'，但<b>路上要多花 22 个小时</b>。',
+   routes.map((t,k)=>opt(t,[sky?'单程 40 分钟，早高峰容易堵车。':'单程 50 分钟，车上没有空调。',sky?'单程 20 分钟，算上了走路和等车。':'单程 25 分钟。含油费，休息日也能骑。',sky?'单程 20 分钟。含油费，休息日也能骑。':'单程 25 分钟，巷口上车，直达酒店。'][k],fares[k],{exact:baht[k]})),{costTitle:'车费'})
+  result.commute=near?10:mins[ride]
+  const rideName=near?'步行上班':routes[ride]
+  if(!near)charge(rideName,fares[ride],baht[ride])
+  result.route=rideName
+  result.phase=2
+  const ac=next()
+  const rideStory=near?'你走了 10 分钟就到家了。房租花掉了工资的 61%，以后每天都能多睡一会儿。':rideName==='租摩托车'?
+  '你租了辆二手踏板车，月租 '+m(511,2500)+'，油费约 '+m(102,500)+'。'+(sky?'下班去趟夜市，不用赶末班车了。':'<b>骑车一个月，花的钱只比房租少 '+m(103,500)+'。</b>'):
+  ride===0?'下班赶上堵车，坐了 '+result.commute+' 分钟公交才到家。算上吃饭休息，今天出门到回家一共 '+(sky?'10 小时 20 分钟':'10 小时 40 分钟')+'。':
+  sky?'下班坐轻轨到家才 20 分钟，你顺路在楼下买了袋冰菠萝。':'坐摩的 25 分钟就到家了。一个月车费，比你的房租还贵 '+m(28,140)+'。'
+  if(ac==null)return display('电费','晚上睡觉，空调开多久？',rideStory+'<p>晚上热得睡不着。你拿起空调遥控器，想起这里一度电要 <b>'+(local?'8 泰铢':'1.64 元')+'</b>。',[
+   opt('只吹风扇','开一整晚，窗户留条缝。',16),
+   opt('空调开两小时','睡前开，定时关。',59),
+   opt('空调开一整晚','开满 8 小时，睡到闹钟响。',236)
+  ],{costTitle:'电费'})
+  charge(ac===0?'风扇用电':'空调用电',[16,59,236][ac])
+  result.phase=1
+  const food=next()
+  if(food==null)return display('吃饭','酒店管午饭，早晚两顿怎么吃？',[
+  '风扇吹了一夜，枕头还是湿的。这样每月能省下 '+m(220)+'。',
+  '空调两小时后自动关了。半夜你还是热醒了，起来把风扇打开。',
+  '这一觉睡到了闹钟响。一个月光开空调就要花掉将近两天的工资。'
+  ][ac]+'<p>'+(r===0?'房东不让用燃气灶。':'')+'同事带你去吃路边摊，<b>两顿加起来约 '+m(460/30)+'</b>，比你一小时的工资还少。',[
+   opt('跟同事吃路边摊','早上吃烤肉配糯米饭，晚上吃打抛猪肉饭。',460),
+   opt('放假就下馆子','平时吃路边摊，休息日去商场吃火锅。',760),
+   opt('经常点外卖','下班晚了就点外卖，偶尔出去吃顿海鲜。',1200)
+  ],{costTitle:'饭钱'})
+  charge('吃饭',[460,760,1200][food]);charge('其他水电、话费和日用品',159)
+  result.storyEnd=['夜市老板已经记住了你的口味。还没等你开口，他就问，今天也加个煎蛋吗？','休息日，你和同事在火锅店坐到打烊。明天又该轮早班了。','今天你没去找吃的。外卖送到楼下，你正好洗完澡。'][food]
+  const commute=near?'走路':rideName==='租摩托车'?'骑摩托车':rideName
+  result.life=commute+'上班，单程 '+result.commute+' 分钟。'+['回家只吹风扇。','空调开两小时就关。','晚上开着空调睡到天亮。'][ac]
+  result.recap='你每周工作 48 小时，住'+['夜市旁 18㎡ 的单间','带泳池的 28㎡ 公寓','酒店旁 35㎡ 的公寓'][r]+'，'+commute+'上班。'+['每天吃路边摊','休息日下馆子','下班经常点外卖'][food]+'，'+['晚上只吹风扇。','晚上只开两小时空调。','开着空调睡到天亮。'][ac]
+  result.fact='做满一年，带薪年假至少 6 个工作日。你每周只休一天，连休一周刚好要请 6 天假。'
+ }
+ if(i===1){
+  const work=next()
+  result.total=4
+  if(work==null)return display('排班','你愿意上夜班吗？','新宿的罗森在排班。每月同样上 20 天班，<b>夜班比白班多拿 '+m(1280)+'</b>。',[
+   opt('白班 · 上五休二','早 8 点到下午 5 点，休息 1 小时。',7100),
+   opt('夜班 · 上五休二','晚 10 点到早 8 点，中间休息 2 小时。',8380),
+   opt('白班 · 上四休三','早 8 点到下午 5 点，月薪比上五天少  '+m(1340)+'。',5760)
+  ],{job:true})
+  const night=work===1
+  salary(tokyoNet[work],work===2?4:5,work===2?32:40,night?'每周上 5 天夜班，早上 8 点下班':work===2?'每周上 4 天白班，休 3 天':'每周上 5 天白班，休 2 天')
+  result.phase=night?2:1
+  const r=next(),saved=Math.round(70*(work===2?16:20)/60)
+  if(r==null)return display('租房',night?'下夜班后，走路还是坐电车？':'这三套房，你租哪套？',(night?'每月上 20 个夜班。':'白班每月上 '+(work===2?16:20)+' 天。')+'店里每天最多报销 '+m(42,1000)+' 车费，足够从调布坐电车往返新宿。<p>住调布比住新宿每月省 '+m(376,9000)+'，<b>每天来回多花 70 分钟</b>。入住还得交一次礼金，退房时不退。',rentOptions(),{housing:true})
+  rent(r)
+  result.commute=[15,25,50][r]
+  result.route=r===0?'步行上班':'搭电车上班'
+  result.phase=night?1:0
+  const food=next()
+  if(food==null)return display('吃饭','平时吃饭，你怎么安排？',[
+   '床在阁楼上，下了楼梯就能做饭。比住调布每月多花 '+m(376,9000)+'，但能省下 '+saved+' 个小时。',
+   '你租了笹塚的公寓。电车只坐 5 分钟，算上走路和等车，每天来回要 50 分钟。',
+   '你租了调布的一居室，比住新宿每月省下 '+m(376,9000)+'。每天往返 100 分钟，车费店里报销。'
+  ][r]+'<p>店里一份鸡肉鸡蛋便当卖 '+m(20,473)+'，按白天的时薪算，<b>干 22 分钟就够买一份</b>。',[
+   opt('在店里买便当','饭团、便当换着吃，偶尔出去吃碗拉面。',1800),
+   opt('去超市买半价便当',night?'上夜班前去买。去晚了，便当可能就卖完了。':'下班先回家，等晚上超市打折再出门。',1250),
+   opt('自己带饭','休息日买好一周的菜，分好份放冰箱。',950)
+  ],{costTitle:'三餐'})
+  charge('吃饭',[1800,1250,950][food])
+  charge('水电燃气、手机和网络',600)
+  result.phase=2
+  const fun=next()
+  if(fun==null)return display('休息日','每月留多少钱出去玩？',['你经常在店里买便当，一个月三餐花了 '+m(1800)+'。','你常去超市买半价便当，比在店里买每月省 '+m(550)+'。','你自己带饭，比在店里买便当每月省 '+m(850)+'。'][food]+'水电燃气、话费和网费一共 '+m(600)+'，也交完了。<p>同事约你去新宿看电影。平时一张票 '+m(92,2200)+'，<b>周三只要 '+m(58,1400)+'</b>。',[
+   opt('在家休息','打游戏、追剧，天气好就去公园。',200),
+   opt('跟同事出去玩','周三看电影，偶尔去居酒屋、唱卡拉 OK。',900),
+   opt('听演唱会、去海边','看喜欢的乐队演出，再坐电车去镰仓玩一天。',2000)
+  ],{costTitle:'娱乐'})
+  charge('娱乐和社交',[200,900,2000][fun])
+  result.storyEnd=['你在家里打通了搁置很久的游戏。窗外，末班电车刚刚开过。','电影散场，你和同事在居酒屋多坐了一会儿。下次聚会，大家还是约在周三。','在镰仓，你坐在海边，等一列电车从夕阳里开过去。'][fun]
+  result.life=(night?'每月上 20 个夜班，':'下午 5 点下班，')+(r===0?'走 15 分钟就到家。':'回家要 '+result.commute+' 分钟。')+['下班带一盒便当。','常去超市买半价便当。','每天自己带便当。'][food]
+  result.fact='工作满半年，出勤率达到八成，你能拿到首批 10 天带薪年假。节假日便利店也开门，可能还要上班。'
+ }
+ if(i===2){
+  result.total=4
+  const work=next()
+  if(work==null)return display('签合同','你想每周上几天班？','加油站便利店的合同上有一栏叫“工作比例”。填 60%，每周只上三天班，<b>也有第 13 薪</b>。',[
+   opt('上五休二','全职，每周 42 小时。',27900),
+   opt('上四休三','每周约 34 小时，基本工资按 80% 发。',23000),
+   opt('上三休四','每周约 25 小时，基本工资按 60% 发。',17790)
+  ],{job:true})
+  salary(swissNet[work],5-work,[42,33.6,25.2][work],'每周工作 '+[42,33.6,25.2][work]+' 小时，休 '+(2+work)+' 天')
+  charge('基本医保',3380,402.90)
+  const r=next()
+  if(r==null)return display('租房','一个人住，还是跟人合租？','每月到手 '+m(result.income)+'。医保自己交，不管一周上几天班，保费都一样。<p>如果一个人住，交完医保和房租，<b>每月还剩 '+m(balance()-12325)+'</b>。',rentOptions(),{housing:true,calendar:true})
+  rent(r)
+  result.commute=r===0?15:25;result.route=r===0?'骑车上班':'坐公交上班'
+  result.phase=1
+  const food=next()
+  if(food==null)return display('吃饭','平时自己做饭，还是出去吃？',(r===0?'你跟人合租，房租包水电和网费。比一个人住每月省 '+m(5277,629)+'。':'你一个人住，每月房租 '+m(12325,1469)+'，占到手工资的 '+Math.round(12325/result.income*100)+'%。')+'<p>附近店里一张芝士披萨卖 '+m(143,17)+'，够在超市买<b>14 公斤意大利面</b>。'+(balance()<3100?'照你现在的预算，天天做饭也还差 <b>'+m(3100-balance())+'</b>。':''),[
+   opt(r===0?'和室友轮流做饭':'自己做饭','在超市买鸡蛋、牛奶、肉和蔬菜。',3100),
+   opt('每周出去吃一次','平时自己做，休息日去吃披萨、喝咖啡。',4200),
+   opt('经常下馆子','下班在外面吃，偶尔约朋友吃顿奶酪火锅。',6500)
+  ],{costTitle:'三餐'})
+  charge('吃饭',[3100,4200,6500][food])
+  const fun=next()
+  if(fun==null)return display('休息日','每周能休 '+(2+work)+' 天，你想怎么玩？',['你自己做饭，一个月花了 '+m(3100)+'，比经常下馆子省了  '+m(3400)+'。','你每周出去吃一次，比天天自己做饭每月多花 '+m(1100)+'。','你经常在外面吃饭，一个月伙食费 '+m(6500)+'。'][food]+(balance()<0?'这个月已经超支 '+m(-balance())+'。':'')+'<p>朋友约你坐火车去看雪山。你们四个人都没满 25 岁，合买青年日票，<b>每人 '+m(168,20)+' 就能坐一天车</b>。',[
+   opt('骑车去湖边','自己带三明治，偶尔在湖边喝杯咖啡。',300),
+   opt('跟朋友拼票坐火车','每周出去一天，去卢塞恩、伯尔尼，午饭自己带。',1000),
+   opt('去山里住一晚','坐缆车看雪山，泡温泉，第二天再回家。',3500)
+  ],{costTitle:'出游'})
+  charge('娱乐和出游',[300,1000,3500][fun])
+  result.storyEnd=['你在湖边铺开外套，拿出自己做的三明治。游客正在岸边拍照，对你来说，今天只是个普通的'+weekday[result.days]+'。','四个人带着午餐挤进一排座位。车窗外的湖水一路跟着你们，直到雪山露出来。','山间旅馆的灯亮了，你裹着浴巾从温泉出来。明天早上不用设闹钟。'][fun]
+  result.life='每周上 '+result.days+' 天班，'+result.route+'约 '+result.commute+' 分钟。'+(r===0?'水电和网络都包在房租里。':'下班回家，你给自己放一缸热水。')
+  result.fact='你有四周多的带薪年假。轮班不保证每个周末都能休，但按这份协议，一年里至少有 10 次连休安排在周末。'
+ }
+ result.amount=balance();result.end=true
+ return result
+}
+
+
+const $=s=>document.querySelector(s),stage=$('#stage'),sheet=$('#sheet')
+const sym={arrow:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',next:'m9 6 6 6-6 6',money:'M3 8h17l-4-4M21 16H4l4 4',pin:'M12 22S4 15 4 10a8 8 0 1 1 16 0c0 5-8 12-8 12ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',share:'M12 16V2m-5 5 5-5 5 5M4 13v8h16v-8',book:'M4 5a2 2 0 0 1 2-2h14v18H6a2 2 0 1 1 0-4h14M4 5v14M9 7h6M9 11h4',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',repeat:'M3 10a9 9 0 1 1 2 8M3 3v7h7',info:'M12 21a9 9 0 1 1 0-18 9 9 0 1 1 0 18M12 11v5M12 7.5v.2'}
+const icon=(name,size=18)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${sym[name]}"/></svg>`
+const btn=(a,label,cl='text')=>`<button class="${cl}" data-do="${a}">${label}</button>`
+const link=(url,label)=>`<a href="${url}" rel="noopener noreferrer" target="_blank">${label} ↗</a>`
+const keys=['A','B','C','D']
+const storage='worldshift.three.months.6'
+const fresh=()=>({i:0,a:[],done:[],local:false,view:'story',fav:null,drafts:[[],[],[]]})
+let S=fresh(),saveable=true,live=null
+const allowed=(i,a)=>Number.isInteger(i)&&towns[i]&&Array.isArray(a)&&a.length<=4&&a.every((x,k)=>Number.isInteger(x)&&x>=0&&playLife(i,a.slice(0,k)).choices?.[x])
+try{
+ const o=JSON.parse(localStorage.getItem(storage))
+ if(o&&allowed(o.i,o.a)&&Array.isArray(o.done)&&o.done.every(d=>allowed(d.i,d.a)&&playLife(d.i,d.a).end)&&o.drafts.length===3&&o.drafts.every((a,i)=>allowed(i,a))&&['story','decide','final'].includes(o.view)&&(o.view==='story'||(o.done.length===3&&Number.isInteger(o.fav)&&towns[o.fav])))S=o
+}catch{}
+function save(){
+ try{localStorage.setItem(storage,JSON.stringify(S))}catch{saveable=false}
+}
+const completed=(id)=>S.done.find(e=>e.i===id)
+const record=d=>playLife(d.i,d.a,S.local)
+function otherLife(d){return [...S.done].reverse().find(x=>x.i!==d.i)}
+const opening=[
+ '24 岁，在酒店上班。每周上六天班，酒店管饭不管住。',
+ '在新宿的便利店上夜班，一个月能多挣多少钱？',
+ '一周只上三天班，工资够自己租一套房吗？'
+]
+function compare(d){
+ const prev=otherLife(d)
+ if(!prev)return d.fact
+ const p=record(prev),a=p.city.place,b=d.city.place
+ const commute=(p.commute*p.days-d.commute*d.days)*2*52/12/60
+ if(d.i===2&&d.days===3&&completed(0))return '你每周上三天班，有四周多的带薪年假。如果每周都只在周一到周三上班，三天年假加上前后两个长周末，就能连休 11 天。'
+ const gap=d.amount-p.amount,earn=d.income-p.income
+ const say=(x)=>x===0?'刚好一样':(x>0?'多':'少')+d.m(Math.abs(x))
+ if(earn>0&&d.amount>=0&&p.amount>=0&&gap<earn*.5)return '在'+b+'，你每月比在'+a+'多挣 '+d.m(earn)+'。到了月底，'+(gap>0?'只多存了 '+d.m(gap):gap<0?'反而少存了 '+d.m(-gap):'剩下的钱刚好一样')+'。'
+ if(Math.abs(d.hours-p.hours)>6)return '换到'+b+'以后，你每周'+(d.hours<p.hours?'少':'多')+'上 '+Number(Math.abs(d.hours-p.hours).toFixed(1))+' 个小时的班。月底剩下的钱'+say(gap)+'。'
+ if(Math.abs(commute)>8)return '跟在'+a+'时比，你在'+b+'每月通勤'+(commute>0?'少':'多')+'花了约 '+Math.round(Math.abs(commute))+' 个小时。'
+ return '在'+a+'，你每月花 '+d.m(p.home[1])+' 住进'+p.home[4]+'。到了'+b+'，你选的'+d.home[4]+'每月要 '+d.m(d.home[1])+'。'
+}
+function calendar(d){
+ return `<div class="calendar" aria-label="这周的排班">${weekday.map((x,k)=>`<div class="${k>=d.days?'free':''}">${x}<b>${k>=d.days?'休':'班'}</b></div>`).join('')}</div>`
+}
+const otherMoney=(d,x,exact)=>price(x,d.i,!d.local,exact)
+const fullBaht=d=>d.i===0?18000-d.ledger.reduce((s,[,v,l])=>s+(l??Math.round(v*d.city.factor)),0):undefined
+function hours(d){
+ if(!d.i)return '单休 · 每天 8 小时'
+ if(d.job)return d.i===1?'深夜时薪 '+d.m(67,1600):'全职每周 42 小时 · 13 薪'
+ if(d.i===1)return ['上五休二 · 白班','上五休二 · 夜班','上四休三 · 白班'][d.a[0]]
+ return ['上五休二','上四休三','上三休四'][d.a[0]]+' · 每周 '+d.hours+' 小时'
+}
+function paid(d){
+ if(!d.ledger.length)return ''
+ const last=d.ledger.at(-1)
+ const list=d.i===0&&d.end||d.i===1&&d.step==='休息日'?d.ledger.slice(-2):[last]
+ return '<div class="paid" role="status">'+list.map(([what,v,l])=>{
+ const label=({'吃饭':'饭钱','其他水电、话费和日用品':'水电、话费等','娱乐和社交':'娱乐','娱乐和出游':'出游','水电燃气、手机和网络':'水电、通信等','租摩托车':'租车和油费','空调用电':'空调电费','坐公交':'公交','坐摩的':'摩的','坐轻轨':'轻轨'})[what]||what
+ const hint=list.length>1?'':what==='房租'&&d.i===0?'约 '+Math.round(v*26/d.income)+' 天的工资':'≈ '+otherMoney(d,v,l)
+ return `<span>${label} <b>−${d.m(v,l)}</b></span>${hint?'<span class="equiv">'+hint+'</span>':''}`
+ }).join('')+'</div>'
+}
+function ticket(d,final=false){
+ const {city:c,i,job}=d
+ const label=job?(i===2?'全职到手':'白班时薪'):!d.ledger.length?'每月到手':d.amount<0?'还差':d.end?'每月能存':'还剩'
+ const value=job?(i===2?27900:54):Math.abs(d.amount)
+ const exact=job?(i===2?undefined:1280):d.i?undefined:Math.abs(fullBaht(d))
+ const amount=d.m(value,exact)
+ return `<aside class="ticket city${i}${d.local?' foreign':''}">
+ <div class="vista">${cityArt(i,d.phase,'mini')}</div>
+ <div class="ticketText"><div class="role">${c.place} <span>·</span> ${c.name}</div>
+ <div class="pay" aria-live="polite">${label} <strong>${amount.replace(/ ([^ ]+)$/, ' <small>$1</small>')}</strong></div>
+ <div class="second">≈ ${otherMoney(d,value,exact)}</div>
+ <div class="hours">${hours(d)}</div></div>
+ </aside>${final?'':paid(d)}`
+}
+function arrival(d){
+ const c=d.city
+ return `<div class="arrival" aria-hidden="true"><div class="arrivalArt">${cityArt(d.i,0,'arrival')}</div>
+ <div class="routeLine"><svg width="195" height="55" viewBox="0 0 195 55" fill="none" stroke="currentColor"><path stroke-dasharray="4 4" d="M0 50 Q48 -29 168 30"/><path class="plane" transform="translate(158 16) rotate(16)" fill="currentColor" d="M0 9h9L4 0h4l10 9h7q8 2 0 4h-7L8 22H4l5-9H0l-3 3h-2l1-5-1-5h2Z"/></svg></div>
+ <div class="stamp"><div>✦　${c.code}　✦</div><div>${c.country}</div><div>✈</div></div>
+ <div class="arrivalPlace"><b>${c.place}</b><span>${c.name}</span></div></div>`
+}
+function story(d){
+ const prev=d.a.length?btn('back',icon('back',16)+'上一步'):btn('map',icon('pin',15)+'换城市','text firstMap')
+ const positions=many(d.total,i=>`<i class="${i<d.a.length?'past':i===d.a.length?'now':''}"></i>`)
+ const choice=d.choices.map((c,k)=>{
+  const amt=d.m(c.cost,c.exact)
+  const tag=`<span class="letter">${keys[k]}</span>`
+  const picture=d.housing?`<span class="homePic">${roomArt(d.i,k)}${tag}</span>`:tag
+  const more=d.housing?`<span class="infoLine"><span class="part">占工资 ${c.part}%</span><span>${otherMoney(d,c.cost,c.exact)}</span></span>`:''
+  return btn('pick'+k,`${picture}<span class="pickCopy"><span class="row"><b>${c.title}</b><strong>${amt}<small> / 月</small></strong></span><span class="detail">${c.desc}</span>${more}</span>`,'choice')
+ }).join('')
+ const [intro,insight]=d.story.split('<p>')
+ const ch=d.i===2&&d.calendar&&d.days===3&&completed(0)?'<p>在曼谷，你一年要上 <b>312 天</b>班，在苏黎世只上 <b>156 天</b>。这还没扣年假。</p>':''
+ return `<article class="chapter play">
+ <div class="reader">${ch}<p>${intro}</p>${insight?'<p>'+insight+'</p>':''}</div>
+ <div class="ask"><h1>${d.title}</h1><span class="dots" aria-label="第${d.a.length+1}步，共${d.total}步">${positions}</span></div>
+ ${d.job?`<div class="costCaption">月薪已扣税和社保${d.i===2?'，医保费另交':''}</div>`:''}
+ <div class="options${d.housing?' homes':''}">${choice}</div>
+ <div class="afterOptions">${prev}${d.housing?btn('photos','房源说明') : ''}</div></article>`
+}
+function bkkFuture(d){
+ const m=d.m, money=d.amount, saved=3*money
+ const bank=fullBaht(d)*3
+ const old=d.local?'85 万泰铢':'17.4 万元',mrt=d.local?'355 万泰铢':'72.6 万元'
+ const home='丁登区一套 32㎡ 的公寓挂牌 '+old+'。另一套离地铁站 400 米，只大了 2.67㎡，却要 '+mrt+'。'
+ const age=cost=>24+Math.round(cost/money/12)
+ const compareHomes=money>0&&age(725778)<=90?'照这样存钱，你大约 <b>'+age(173778)+' 岁</b>能买第一套，第二套得等到 <b>'+age(725778)+' 岁</b>。':'两套房的价格差了四倍多。'
+ const bike=d.route==='租摩托车'
+ const savedBike=saved>=4000?'还剩 '+m(saved-4000,bank-Math.round(4000*d.city.factor))+'。':'还差 '+m(4000-saved,Math.round(4000*d.city.factor)-bank)+'。'
+ const scooter='假如花 '+m(4000)+' 买辆二手踏板车，'+savedBike+(bike?'不再租车，每月能省 '+m(511,2500)+' 租金，油钱和维修费自己出。':'买了车还要自己付油钱和维修费。')
+ if(money<=0)return '<blockquote>'+home+'</blockquote>'
+ const upgrade=d.a[0]===0?'换到轻轨站旁，房租每月多 '+m(715,3500)+'，但小区有免费泳池。假设车费不变，每个月'+(money>=715?'还能存 '+m(money-715,fullBaht(d)-3500):'会超支 '+m(715-money,3500-fullBaht(d)))+'。':'夜市单间的月租只要 '+m(716,3500)+'。如果搬过去，一个月能省 '+m(d.home[1]-716,d.home[2]-3500)+' 房租。'
+ const topics=[['买二手摩托',scooter],['搬家',upgrade],['攒钱买房',home+compareHomes]]
+ return `<section class="future"><h2>攒了三个月，有 ${m(saved,bank)}，你想怎么用？</h2><div class="possibilities">${topics.map(([title],k)=>btn('plan'+k,title,'idea')).join('')}</div>${topics.map(([,body],k)=>`<p class="answer" id="plan${k}" hidden>${body}</p>`).join('')}</section>`
+}
+function month(d){
+ const nextTown=towns.findIndex((c,i)=>!completed(i))
+ const nextText=nextTown<0?'你最想留在哪座城市？':'去'+towns[nextTown].place+'当'+towns[nextTown].name
+ const m=d.m
+ const yearly=d.amount*12
+ const yearText=d.i===0&&!d.local&&yearly>=10000?+(yearly/10000).toFixed(1)+' 万元':m(yearly,d.i?undefined:fullBaht(d)*12)
+ const annual=d.amount>0?'照这样过一年，能存约 <b>'+yearText+'</b>。':''
+ const result=d.amount<0?'这个月超支了，哪笔钱能省下来？':d.amount===0?'这个月刚好花完了工资。':'你存下了工资的 '+Math.round(100*d.amount/d.income)+'%。'
+ const copy=d.i===0?d.recap:'你租了'+d.home[4]+'，'+d.life
+ return `<article class="chapter end">
+ <div class="chapterNav">${btn('back',icon('back',16)+'上一步')}${btn('bill',icon('book',17)+'查看账单')}</div>
+ <h1>${result}</h1><p class="saving">${copy}${annual}</p>
+ ${d.i===0?bkkFuture(d):'<blockquote>'+compare(d)+'</blockquote>'}
+ <div class="endActions">${btn(nextTown<0?'decide':'go'+nextTown,nextText,'primary')}
+ <div class="links">${btn('again','重新选一次')+btn('extra','一年能休几天？')}</div></div></article>`
+}
+function choose(){
+ return `<section class="choose"><div class="day">三个月，三种生活</div><h1>这一次，你想留在哪儿？</h1>
+ <p class="intro">三座城市都住过了。你更在意每个月能存多少钱，还是每周能休几天？</p>
+ <div class="lives">${S.done.map(l=>{
+ const d=record(l)
+ return btn('fav'+l.i,`<div class="mini">${cityArt(d.i,0,'mini')}</div><div class="storyCard"><span>${d.city.name}　·　每周休 ${7-d.days} 天</span><h2>${d.city.place}</h2><p>${d.home[4]}。${d.life}</p><strong>${d.amount<0?'每月还差':'每月还剩'} ${price(Math.abs(d.amount),d.i,false)}</strong><div class="stay">留在${d.city.place} ${icon('arrow')}</div></div>`,'dest')
+ }).join('')}</div>${btn('return',icon('back',16)+'回到刚才那一局','minor')}</section>`
+}
+function goodbye(d){
+ const other=S.done.map(record).filter(l=>l.i!==d.i).sort((a,b)=>b.hours-a.hours)[0]
+ const tokyo=d.i===2?record(completed(1)):other
+ const gap=(tokyo.hours-d.hours)*52
+ const end=[
+ '夜市的灯亮了。卖烤肉的老板远远地朝你招了招手，问你要不要照旧。你笑着点点头。',
+ d.a[0]===1?'清晨的电车开进站台。别人赶着去上班，你买了个饭团，迎着人群走回家。':'下午五点，你解开围裙。新宿的招牌刚亮起来，同事问你，今晚要不要一起去吃拉面？',
+ weekday[d.days-1]+'晚上，你关掉收银机，'+(d.a[1]===0?'骑着自行车回家。':'坐上了回家的公交车。')+'明天是'+weekday[d.days]+'。接下来的 '+(7-d.days)+' 天，你都不用上班。'
+ ][d.i]
+ return `<article class="chapter end"><div class="chapterNav">${btn('decide',icon('back',16)+'回看三种生活')}</div><div class="day">写给 24 岁的你</div><h1>你决定留在${d.city.place}。</h1>
+ <p class="intro">${end}</p>
+ <blockquote>${gap>0?'照这样的班表过一年，你会比在'+tokyo.city.place+'少上约 '+n(gap)+' 个小时的班。相当于 '+n(gap/8)+' 个八小时工作日。':'你选了'+d.home[4]+'。每周工作 '+d.hours+' 小时，接下来你想怎么安排那 '+(7-d.days)+' 天假？'}</blockquote>
+ <div class="endActions">${btn('share',icon('share')+'保存明信片','primary')}
+ <div class="links">${btn('random',icon('repeat',15)+'随机重开')+btn(d.i===0?'map':d.i===1?'go2':'go1',d.i===0?'换工作':'换个城市当店员')}</div></div></article>`
+}
+function render(scroll=true,intro=false){
+ let d=playLife(S.i,S.a,S.local)
+ if(S.view==='story'&&d.end&&!completed(d.i))S.done.push({i:d.i,a:[...d.a]})
+ if(S.view==='final')d=record(completed(S.fav))
+ live=d
+ const decide=S.view==='decide',ending=S.view==='final'
+ $('#currency').innerHTML=(decide?'人民币':S.local?d.city.unit:'人民币')+icon('money',15)
+ $('#currency').hidden=decide
+ $('#currency').setAttribute('aria-label','切换到'+(S.local?'人民币':d.city.unit))
+ $('#trips').textContent='换城市'
+ stage.className=decide?'spread':'scene reading'+(intro?' arriving':'')
+ stage.style.setProperty('--tone',d.city.shade)
+ const html=decide?choose():ticket(d,ending)+(ending?goodbye(d):d.end?month(d):story(d))
+ stage.innerHTML=html.replace(/([0-9][0-9.,]*) (元|泰铢|日元|瑞郎|分钟|小时|天|公斤|个月|个小时)/g,'$1&nbsp;$2')
+ if(intro&&!decide&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const hero=stage.querySelector('.ticket')
+  hero.insertAdjacentHTML('beforeend',arrival(d))
+  const overlay=hero.querySelector('.arrival')
+  overlay.addEventListener('animationend',e=>{if(e.target===overlay)overlay.remove()})
+ }
+ if(!decide&&stage.querySelector('.future'))showPlan(S.plan??2)
+ $('#foot').textContent=S.done.length===0?'进度自动保存在本机':S.done.map(x=>towns[x.i].place).join('　·　')+(ending?'　/　已完成':'')
+ document.title=(decide?'三种生活':d.city.place+' · '+d.city.name)+'｜全球打工重开'
+ save()
+ if(scroll){stage.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
+}
+
+
+
+function openSheet(title,contents){
+ $('#sheetTitle').textContent=title
+ $('#sheetBody').innerHTML=contents
+ sheet.setAttribute('aria-labelledby','sheetTitle')
+ if(!sheet.open)sheet.showModal()
+ sheet.scrollTop=0
+}
+function start(i,route=[]){
+ if(S.view==='story'&&!live.end)S.drafts[S.i]=S.a.slice()
+ S.i=i;S.view='story';S.a=route.slice();S.drafts[i]=[]
+ render(true,!route.length)
+}
+function travel(journal=false){
+ let items=towns.map((c,i)=>{
+  const done=completed(i),draft=i===S.i&&!live.end?S.a:S.drafts[i]
+  const summary=done?record(done):null
+  const message=journal&&done?summary.home[4]+'，每周休 '+(7-summary.days)+' 天。'+(summary.amount<0?'每月还差 ':'每月还剩 ')+summary.m(Math.abs(summary.amount)):opening[i]
+  return btn(journal&&done?'recall'+i:'visit'+i,`<div class="mini">${cityArt(i,0,'mini')}</div><span class="pickCopy"><span class="row"><b>${c.place} · ${c.name}</b></span><span class="detail">${message}</span><em>${journal&&done?'回看这个月':draft.length?'接着上次玩':done?'再玩一次':'开始'} →</em></span>`,'choice')
+ }).join('')
+ const saved=saveable?'进度只保存在当前浏览器里。':'当前浏览器只能在本次打开期间保留进度。'
+ openSheet(journal?'我的进度':'接下来想去哪里？',`<p>${journal?'你已经在 '+S.done.length+' 座城市过完了一个月。'+saved:'进度会保留，随时可以回来接着玩。'}</p><div class="sheetList">${items}</div>${S.done.length===3?btn('decide','回看我的三种生活','primary'):''}${btn('random',icon('repeat')+'随机换一座城市')}`)
+}
+function about(){
+ openSheet('关于全球打工重开',`<p>如果明天换个地方上班，你会住在哪儿，和谁吃饭，一周能有几天留给自己？</p>
+ <p>每一局，你都是 24 岁，在当地过一个普通的月份。看到喜欢的生活就选，想反悔随时可以回上一步。玩完三座城市，你可以选出最想住的城市。</p>
+ <details><summary>钱是怎么算的？</summary>
+ <p>到手工资已经扣了预计税费和个人社保。瑞士的基本医保另外付，先按未领补贴计算。第 13 薪不会分摊到每月。</p>
+ <p>先从到手工资里扣掉房租、吃饭、交通等这局提到的开销。年结余按普通月份乘 12，不含第 13 薪。没选的项目不会自动加进账单。可退的押金、入住礼金和一次性采购不算进普通月份。余额只代表付完所列项目后手里的钱。</p>
+ <p>三局的岗位、工时和生活选择都不同。曼谷没有单列娱乐，苏黎世没算手机费和日用品。你可以在月底点开账单，看看哪几笔算进去了。</p>
+ <p>切换币种只改变显示。沿用试玩时的固定换算，1 泰铢约 0.204 元，100 日元约 4.18 元，1 瑞郎约 8.39 元。先按人民币整数记账，换回本币可能有少量舍入差异。</p></details>
+ <details><summary>哪些数据来自现实？</summary><p>以下链接是制作时参考的招聘、房源、交通、价格和劳动规则。人物与故事是虚构的。班次组合、税后金额、从家到店的时间、每月伙食娱乐等是游戏估算。部分住处按公开房源设计，标价会变，房源也可能下架。</p>
+ <h3>曼谷</h3><p>二手踏板车按约 4,000 元模拟。房价参考两套历史挂牌，攒房款的年龄从 24 岁算起，假定每月存款和挂牌价不变，不含贷款、税费或收益。租车按基础款月租 2,500 泰铢，油钱估算为 500 泰铢。<br>这份工作的税前工资按 18,875 泰铢设定，个人社保扣 875 泰铢，未另扣个税。按每周 6 天、每天 8 小时、每月 26 趟往返估算。房屋和租车押金不算月支出。除夜市单间外的两个住处为情境设定。夜市单间的水费每吨 17 泰铢，月最低 119 泰铢。空调按平均每小时 0.6 度电。</p><p>
+ ${link(houseLists[0][0][5],'丁登区单间')} · ${link('https://www.hoteljob.in.th/position/129574/','酒店前台招聘参考')} · ${link('https://www.bsrbikeshop.com/motorbike-rentals','租车行')} · ${link('https://kpmg.com/th/en/insights/2026/01/th-tax-news-flash-issue-157.html','泰国社保')} · ${link('https://www.mol.go.th/wp-content/uploads/sites/2/1998/01/Labour_Protection_Act_BE2541.pdf#page=16','休假规定')} · ${link('https://propertyhub.in.th/en/listings/condo-32-sq-m-din-daeng-bangkok-for-850-000---6526316','32㎡ 挂牌房源')} · ${link('https://propertyhub.in.th/en/listings/owner-sale-ideo-sutthisanratchada-1br-34-67-sq-m-24th-floor-fully-furnished-400m-from-mrt-sutthisan---4315670','地铁旁的公寓')}</p>
+ <h3>东京</h3><p>普通时薪 1,280 日元，深夜时薪 1,600 日元。夜班在店 10 小时，其中 6 小时计深夜工资，2 小时计普通工资，剩余为休息。不同班次按每月 16 或 20 班估算，通勤按店里报销上限以内计算。笹塚和调布租金含挂牌管理费。</p><p>
+ ${link('https://crew.lawson.co.jp/jobfind-pc/job/Kanto/127269','罗森新宿门店')} · ${link('https://www.keio.co.jp/global/routes/stations/shinjuku/','京王线票价')} · ${link('https://www.lawson.co.jp/sp/recommend/original/detail/1531932_2168.html','便当')} · ${link('https://www.tohotheater.jp/theater/076/price.html','电影票')} · ${link('https://www.hellowork.mhlw.go.jp/enterprise/laborlaw.html','休假规定')} · ${houseLists[1].map(h=>link(h[5],h[0])).join(' · ')}</p>
+ <h3>苏黎世</h3><p>采用 2026 年加油站便利店行业协议中苏黎世州无职业培训证书新员工档，全职月薪 3,910 瑞郎，年发 13 薪。全职每周 42 小时，兼职按比例计算。具体排班是这周的示例，连休长短取决于排班和请假审批。</p>
+ <p>到手工资参考单身无子女的预扣税和个人缴费估算。医保按 19 至 25 岁的家庭医生方案，每月 402.90 瑞郎，不含意外险，年自付额 300 瑞郎。个人实际保费受所选方案与补贴影响。</p><p>
+ ${link('https://www.gav-service.ch/gav/705020/version/7/vertrag/13828?date=01.01.2026','行业协议')} · ${link('https://www.coop-pronto.ch/de/standorte/zuerich-wehntalerstrasse','门店')} · ${link('https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/steuern-finanzen/steuern/quellensteuer/quellensteuertarif/2026/p208840_QuellensteuerTarif_A_ohne_KS_ENT1.pdf','预扣税')} · ${link('https://www.kkwaedenswil.ch/home/kk/files/Pr%C3%A4mien_2026_KVG_Hausarztversicherung__RS__Kanton_Z%C3%BCrich_Region_1.pdf','医保')} · ${link('https://svazurich.ch/ihr-anliegen/privatpersonen/praemienverbilligung/praemienverbilligung_2026/online-rechner.html','保费补贴')} · ${link('https://www.sbb.ch/en/offers/friends-day-pass-youth','青年通票')} · ${link('https://budgetberatung.ch/fileadmin/budgetberatung.ch/Downloads/DE/RL_BB_mit_WZ/25_26_BB_Einzelperson_mW.pdf','个人预算')} · ${link('https://www.coop.ch/de/lebensmittel/vorraete/grundnahrungsmittel/teigwaren/spaghetti/prix-garantie-spaghetti/p/7362486','意面')} · ${link('https://www.ubereats.com/ch-de/store/la-puro-pizza/tOiLpTqoRNyuQHxhWoR9Ig','披萨')} · ${houseLists[2].map(h=>link(h[5],h[0])).join(' · ')}</p></details>
+ <details><summary>我的选择存在什么地方？</summary><p>${saveable?'这个版本只在本机浏览器里记住你的进度。':'浏览器未允许保存进度，关闭后可能会重来。'}生成的图片只包含三座城市、工作、休息天数、住房和你最后的选择。只有你决定发出去时，朋友才会看到。</p>${btn('clear','清除这版游戏的进度')}</details>`)
+}
+function bill(){
+ const d=live
+ const gross=d.i===0?d.m(3859,18875):d.i===1?d.m([8558,10162,6846][d.a[0]],[204800,243200,163840][d.a[0]]):d.m([32800,26200,19700][d.a[0]],[3910,3128,2346][d.a[0]])
+ openSheet(d.city.place+'的月账单',`<p>${d.schedule}。税前月薪 ${gross}。${d.i===0?'扣掉个人社保 '+d.m(179,875)+'，到手 '+d.m(3680,18000)+'。':''}${d.i===2?'第 13 薪另发。':''}</p><div class="row"><b>每月到手</b><b>${d.m(d.income,d.exact)}</b></div>${d.ledger.map(([what,amt,exact])=>`<div class="row"><span>${what}</span><span>− ${d.m(amt,exact)}</span></div>`).join('')}<div class="row"><b>${d.amount<0?'还差':'还剩'}</b><b>${d.m(Math.abs(d.amount),d.i===0?Math.abs(fullBaht(d)):undefined)}</b></div>
+ <p>${['房租不含押金。水电、话费和日用品按月估算。','通勤车费在报销额度内。押金和礼金只在入住时交。','这里只扣了上面列出的开销，手机费和日用品还没算。'][d.i]}</p>${btn('extra','看排班和年假')+btn('about','数据来源')}`)
+}
+function more(){
+ const d=live
+ const msg=['每天工作 8 小时，另有 1 小时吃饭休息。每月上 26 天班，共 208 小时，平均每小时到手 '+(d.local?'约 87 泰铢':'约 17.7 元')+'。','每班按 8 小时计薪。白班在店 9 小时，夜班在店 10 小时。','按这份合同，轮班也有周末连休。出勤碰上协议规定的公共假期可以补休。'][d.i]
+ openSheet('你的排班和年假','<h3>这周的排班举例</h3>'+calendar(d)+'<p>'+msg+'</p><p>'+d.fact+'</p>'+btn('about','数据来源'))
+}
+function housingNotes(){
+ const i=live.i,m=live.m
+ const detail=[
+ '夜市单间参考了曼谷丁登区的 Winner Apartment。带空调和家具的房间月租 3,500 泰铢，最短租半年。水费每吨 17 泰铢，每月最低收 119 泰铢。另两套公寓是游戏设定。',
+ '礼金只在签约时交一次，退房时拿不回来。三套房的礼金分别是 '+m(2507,60000)+'、'+m(2925,70000)+'、'+m(2090,50000)+'。',
+ '合租房的水电、网络已包括在租金里。通勤时间按游戏里的门店位置估算。'
+ ][i]
+ openSheet('房源说明','<p>小图是按这局的房间画的示意图。房源可能已下架。</p><p>'+detail+'</p>'+houseLists[i].filter(h=>h[5]).map(h=>'<p>'+link(h[5],h[0]+'的原始房源')+'</p>').join(''))
+}
+function resetPrompt(){
+ openSheet('从头再玩一次？','<p>这会清除本机浏览器里这三座城市的选择和结局。</p>'+btn('erase','清除进度，回曼谷','primary')+btn('close','保留进度'))
+}
+function showPlan(k){
+ S.plan=k
+ stage.querySelectorAll('.idea').forEach((el,i)=>{
+  el.setAttribute('aria-pressed',String(i===k))
+  el.setAttribute('aria-controls','plan'+i)
+  $('#plan'+i).hidden=i!==k
+ })
+}
+function navigate(action){
+ const k=Number(action.slice(-1))
+ if(action.startsWith('plan')){showPlan(k);save();return}
+ if(action==='close'){sheet.close();return}
+ if(action==='map'||action==='journal')return travel(action==='journal')
+ if(action==='about')return about()
+ if(action==='clear')return resetPrompt()
+ if(action==='bill')return bill()
+ if(action==='extra')return more()
+ if(action==='photos')return housingNotes()
+ if(action==='share')return showShare()
+ if(action==='download')return downloadCard()
+ if(action==='native')return sendCard()
+ if(sheet.open)sheet.close()
+ if(action==='money'){S.local=!S.local;render(false);return}
+ if(action==='erase'){S=fresh();render(true,true);return}
+ if(action==='back'){S.a.pop();render();return}
+ if(action==='again')return start(live.i)
+ if(action==='random'){
+  const possibles=[0,1,2].filter(i=>i!==live.i&&!completed(i))
+  const list=possibles.length?possibles:[0,1,2].filter(i=>i!==live.i)
+  return start(list[Math.floor(Math.random()*list.length)])
+ }
+ if(action==='decide'){S.view='decide';S.fav=S.fav??S.i;render();return}
+ if(action==='return'){S.view='story';render();return}
+ if(action.startsWith('go'))return start(k)
+ if(action.startsWith('visit'))return start(k,k===S.i&&S.view==='story'&&!live.end?S.a:S.drafts[k])
+ if(action.startsWith('recall'))return start(k,completed(k).a)
+ if(action.startsWith('fav')){S.view='final';S.fav=k;render();return}
+ if(action.startsWith('pick')&&live.choices?.[k]){
+  S.a.push(k)
+  if(playLife(S.i,S.a).end){
+   S.done=S.done.filter(x=>x.i!==S.i)
+   S.drafts[S.i]=[]
+  }
+  render()
+ }
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-do]')
+ if(el)navigate(el.dataset.do)
+})
+sheet.addEventListener('click',e=>{
+ if(e.target!==sheet)return
+ const r=sheet.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()
+})
+document.addEventListener('keydown',e=>{
+ if(sheet.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat||S.view!=='story'||!live.choices)return
+ const k=keys.indexOf(e.key.toUpperCase())
+ if(k>=0&&live.choices[k])navigate('pick'+k)
+})
+
+
+
+let savedCard='',cardName='',serial=0
+function svgAsImage(svg){
+ return new Promise((resolve,reject)=>{
+ const pic=new Image()
+ pic.onload=()=>resolve(pic)
+ pic.onerror=()=>reject(new Error('image'))
+ pic.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+ })
+}
+async function shareImage(chosen,records){
+ const cv=document.createElement('canvas'),ctx=cv.getContext('2d')
+ cv.width=1080;cv.height=1512
+ const ink='#123d38',warm='#f9f3e4',rust='#ac4428'
+ function box(x,y,w,h,r,color){
+ ctx.fillStyle=color;ctx.beginPath()
+ if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)
+ ctx.fill()
+ }
+ function print(s,x,y,size,weight=700,color=ink,width=940,font='system-ui,sans-serif'){
+ ctx.font=weight+' '+size+'px '+font;ctx.fillStyle=color;ctx.fillText(s,x,y,width)
+ }
+ const illustrations=await Promise.all(records.map(d=>svgAsImage(cityArt(d.i,0,'mini'))))
+ box(0,0,1080,1512,0,warm)
+ print('全球打工重开',72,106,40,750,ink)
+ print('三座城市   /   三个月',715,103,28,500,ink,295)
+ print('我想留在'+towns[chosen].place+'。',68,251,88,900,ink,950,'"Songti SC",serif')
+ records.forEach((r,k)=>{
+  const d=record(r),y=330+k*332,pick=chosen===r.i
+  box(62,y,956,302,27,pick?ink:'#fffefa')
+  ctx.save()
+  box(80,y+18,391,266,19,ink);ctx.clip()
+  ctx.drawImage(illustrations[k],1,y+13,507,286)
+  ctx.restore()
+  const dark=pick?warm:ink
+  print(d.city.place,506,y+87,56,800,dark)
+  print(d.city.name,806,y+84,29,550,dark,190)
+  print('每周工作 '+d.hours+' 小时，休 '+(7-d.days)+' 天',509,y+162,33,650,pick?'#ffdb8f':rust,465)
+  print(d.home[4],509,y+221,32,500,dark)
+  print('单程通勤约 '+d.commute+' 分钟',509,y+266,27,500,dark)
+ })
+ print('如果是你，会选哪一种生活？',72,1426,46,750)
+ return cv.toDataURL('image/png')
+}
+async function showShare(){
+ const request=++serial
+ openSheet('我的三次人生','<p>正在把这三个月画在一张明信片上…</p>')
+ try{
+ const image=await shareImage(S.fav,S.done.slice())
+ if(serial!==request||!sheet.open||$('#sheetTitle').textContent!=='我的三次人生')return
+ savedCard=image;cardName='我想留在'+towns[S.fav].place+'.png'
+ $('#sheetBody').innerHTML=`<img id="snapshot" src="${image}" alt="三座城市的生活明信片"><p>图片没有工资和余额。可以直接长按图片保存。</p>${btn('download',icon('share')+'保存明信片','primary')}${navigator.share&&navigator.canShare?btn('native','发给朋友'):''}<p id="shareNote" role="status"></p>`
+ }catch{if(sheet.open)$('#sheetBody').textContent='这次没能生成图片，可以先截屏保存你的结局。'}
+}
+function downloadCard(){
+ const a=document.createElement('a')
+ a.href=savedCard;a.download=cardName;document.body.append(a);a.click();a.remove()
+}
+async function sendCard(){
+ try{
+ const buf=Uint8Array.from(atob(savedCard.split(',')[1]),x=>x.charCodeAt(0))
+ const data={files:[new File([buf],cardName,{type:'image/png'})],title:'我的三次人生'}
+ if(!navigator.canShare(data))throw new Error('files')
+ await navigator.share(data)
+ }catch(e){if(e.name!=='AbortError'&&$('#shareNote'))$('#shareNote').textContent='这个浏览器无法直接发图，可以先保存到相册。'}
+}
+
+
+render(false,S.view==='story'&&!S.a.length)
+
+</script></body></html>
