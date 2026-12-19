@@ -403,6 +403,35 @@ body[data-screen="catalog"] :is(header,footer),.catalog9{width:min(920px,92%);ma
 .gift10{display:block;font-size:14px;color:#9c391e;margin-top:4px}
 .reader .hint10 p{font-size:15px;margin:3px 0 0}
 @media(max-width:365px){.vs10,.sheet10{padding:11px}.pair10 button{font-size:14px}.total10{gap:3px 6px}}
+.summary11,.trade11,.wage11 p,.answer11{font-size:16px;line-height:1.68;color:#294840}
+.annual11{padding:17px 19px;margin:14px 0;border-radius:16px;background:#133f3c;color:#fffdf3;position:relative;overflow:hidden;isolation:isolate}
+.annual11:after{content:"13";position:absolute;font:900 152px/1 system-ui;right:-9px;bottom:-9px;z-index:-1;color:#ffffff0b;letter-spacing:-12px}
+.annual11 span{font-size:16px;font-weight:650}
+.reading .annual11 h1{font-size:clamp(30px,8vw,42px);color:#ffda83;margin:3px 0 8px;line-height:1.25}
+.annual11 small{font-size:14px;display:block;color:#f8f8e8;line-height:1.6}
+.trade11 b,.answer11 b,.wage11 p b{color:#a34321}
+.z11 p.fine11,.fine11{font-size:13px;color:#586d63;margin-top:8px;line-height:1.65}
+.wage11{border-block:1px solid #d5d6c8;margin:18px 0;padding:16px 0}
+.wage11 h2,.faq11 h2{font-size:19px;line-height:1.45;margin:0 0 9px;font-family:inherit}
+.bar11{font-size:13px;display:grid;grid-template-columns:8em 1fr 3.5em;align-items:center;gap:7px;margin-top:8px}
+.bar11 i{height:9px;background:linear-gradient(90deg,#2a6961 var(--percent),#e0e7de var(--percent));border-radius:10px}
+.bar11:first-of-type i{background:linear-gradient(90deg,#c35728 var(--percent),#eee6d6 var(--percent))}
+.bar11 b{text-align:right}
+.src11{font-size:13px;display:block;margin:9px 0 0;color:#43695e;line-height:1.8}
+.faq11{margin:23px 0 10px}
+.faq11 details,#sheetBody .faq11 details{background:var(--paper);border:1px solid var(--line);padding:0 14px;border-radius:13px;margin:0 0 9px}
+.faq11 summary{display:flex;gap:7px;justify-content:space-between;align-items:center;font-size:16px;line-height:1.5;padding:13px 0;list-style:none}
+.faq11 summary::-webkit-details-marker{display:none}
+.faq11 summary:after{content:'＋';color:var(--tone,#25594e);font-size:20px;line-height:1}
+.faq11 [open] summary:after{content:'−'}
+.faq11 summary small{display:block;font-size:14px;margin-top:3px;color:#556762;font-weight:450}
+.faq11 details[open]{padding-bottom:13px}
+.answer11{border-top:1px dashed #d9ddce;padding-top:11px;font-size:15px}
+.answer11 p,.change11{margin-top:10px}
+.send11{display:flex;align-items:center;gap:6px;font-weight:650;font-size:14px;padding:12px 0 2px;color:#8a3b1c}
+#copy10{text-align:center;font-size:14px}
+.z11 .chapterNav{margin-bottom:10px}
+@media(min-width:850px){.z11 .faq11{margin-top:30px}.wage11 p{max-width:45em}}
 </style>
 </head>
 <body>
@@ -693,17 +722,24 @@ function playLife(i,a,local=false){
   result.fact='工作满半年，出勤率达到八成，你能拿到首批 10 天带薪年假。节假日便利店也开门，可能还要上班。'
  }
  if(i===2){
-  result.total=4
-  const work=next()
-  if(work==null)return display('签合同','你想每周上几天班？','这家加油站便利店招店员。你今年 24 岁，全职有 <b>22 天带薪年假</b>。每周只上三天，照样能休 <b>4.4 周</b>，还有第 13 薪。',[
+  result.total=6
+  const initial=next(),work=a[5]??initial
+  result.work=work
+  if(work==null)return display('签合同','你想每周上几天班？','你今年 24 岁，刚被一家加油站便利店录用。上班要收银、补货，有时还要做热狗和咖啡。<p>全职一年有 22 天带薪年假。就算一周只上三天，按排班折算也能休 <b>4.4 周</b>，还有 <b>第 13 薪</b>。',[
    opt('上五休二','全职，每周 42 小时。',27900),
-   opt('上四休三','每周约 34 小时，基本工资按 80% 发。',23000),
-   opt('上三休四','每周约 25 小时，基本工资按 60% 发。',17790)
+   opt('上四休三','每周 33.6 小时，基本工资拿八成。',23000),
+   opt('上三休四','每周 25.2 小时，基本工资拿六成。',17790)
   ],{job:true})
   salary(swissNet[work],5-work,[42,33.6,25.2][work],'每周工作 '+[42,33.6,25.2][work]+' 小时，休 '+(2+work)+' 天')
-  charge('基本医保',3380,402.90)
+  const plan=next()
+  if(plan==null)return display('选医保','医保，你选哪一档？','合同签好了。公司和你一起交养老保险。万一生病上不了班，符合条件时至少能拿到 <b>八成工资</b>。<p>看病的保险还得自己买。两份医保保的项目一样。每月少交 <b>'+m(1011,120.6)+'</b>，看病时就得自己多掏点钱。',[
+   opt('看病少掏钱','每年先自付 '+m(2517,300)+'，超出的部分通常再付 10%。',3380,{exact:402.9}),
+   opt('月费低一些','每年先自付 '+m(20975,2500)+'，超出的部分通常再付 10%。',2369,{exact:282.3})
+  ],{insurance:true})
+  result.plan=plan
+  charge('基本医保',plan?2369:3380,plan?282.3:402.9)
   const r=next()
-  if(r==null)return display('租房','一个人住，还是跟人合租？','每月到手 '+m(result.income)+'。医保自己交，不管一周上几天班，保费都一样。<p>如果一个人住，交完医保和房租，<b>每月还剩 '+m(balance()-12325)+'</b>。',rentOptions(),{housing:true,calendar:true})
+  if(r==null)return display('租房','合租还是自己住？',(plan?'你选了月费低的那档。':'你选了看病时先少掏钱的那档。')+'在瑞士，26 到 30 岁的人里，约 <b>六成</b>选最高自付额。到了 80 岁以上，选这档的不到 <b>5%</b>。<p>医保明年还能换。你看中的两套房，月租差 '+m(5277,629)+'。',rentOptions(),{housing:true,calendar:true})
   rent(r)
   result.commute=r===0?15:25;result.route=r===0?'骑车上班':'坐公交上班'
   result.phase=1
@@ -721,6 +757,13 @@ function playLife(i,a,local=false){
    opt('去山里住一晚','坐缆车看雪山，泡温泉，第二天再回家。',3500)
   ],{costTitle:'出游'})
   charge('娱乐和出游',[300,1000,3500][fun])
+  const decision=next()
+  if(decision==null){
+   const spending=result.income-balance()
+   const pen=w=>m(credit11(w)*8.39,credit11(w))
+   return display('改合同','要换个班表吗？','月底，你和同事聊起养老。上三天班，基本工资有全职的六成，<b>职业养老金每年攒下的钱却只有全职的约六分之一</b>。<p>你们都另有基础养老保险。下面只比较 25 至 34 岁按法定最低方案新增的职业养老储蓄。',swissNet.map((income,w)=>opt(['上五休二','上四休三','上三休四'][w],(w===initial?'你现在的合同。':'')+'一年排 '+(5-w)*52+' 天班，职业养老金每年攒 '+pen(w)+'。',income-spending)),{review:true})
+  }
+  result.annual=balance()*12+result.income
   result.storyEnd=['你在湖边铺开外套，拿出自己做的三明治。游客正在岸边拍照，对你来说，今天只是个普通的'+weekday[result.days]+'。','四个人带着午餐挤进一排座位。车窗外的湖水一路跟着你们，直到雪山露出来。','山间旅馆的灯亮了，你裹着浴巾从温泉出来。明天早上不用设闹钟。'][fun]
   result.life='每周上 '+result.days+' 天班，'+result.route+'约 '+result.commute+' 分钟。'+(r===0?'水电和网络都包在房租里。':'下班回家，你给自己放一缸热水。')
   result.fact='你每年有 4.4 周带薪年假。轮班不保证每个周末都能休，但按这份协议，一年里至少有 10 次连休安排在周末。'
@@ -739,28 +782,33 @@ const keys=['A','B','C','D']
 const storage='worldshift.three.months.6'
 const fresh=()=>({i:0,a:[],done:[],local:false,view:'story',fav:null,drafts:[[],[],[]]})
 let S=fresh(),saveable=true,live=null
-const allowed=(i,a)=>Number.isInteger(i)&&towns[i]&&Array.isArray(a)&&a.length<=4&&a.every((x,k)=>Number.isInteger(x)&&x>=0&&playLife(i,a.slice(0,k)).choices?.[x])
+const allowed=(i,a)=>Number.isInteger(i)&&towns[i]&&Array.isArray(a)&&a.length<=(i===2?6:4)&&a.every((x,k)=>Number.isInteger(x)&&x>=0&&playLife(i,a.slice(0,k)).choices?.[x])
 try{
  const o=JSON.parse(localStorage.getItem(storage))
+ // Keep old runs. V10 only offered the lower deductible, and had no contract review.
+ if(o&&o.schema!==11){
+  const migrate=(i,a)=>i===2&&a.length?[a[0],0,...a.slice(1),...(a.length===4?[a[0]]:[])]:a
+  o.a=migrate(o.i,o.a);o.drafts=o.drafts.map((a,i)=>migrate(i,a));o.done.forEach(x=>x.a=migrate(x.i,x.a))
+ }
  if(o&&allowed(o.i,o.a)&&Array.isArray(o.done)&&o.done.every(d=>allowed(d.i,d.a)&&playLife(d.i,d.a).end)&&o.drafts.length===3&&o.drafts.every((a,i)=>allowed(i,a))&&['story','decide','final'].includes(o.view)&&(o.view==='story'||(o.done.length===3&&Number.isInteger(o.fav)&&towns[o.fav])))S=o
 }catch{}
 function save(){
- try{localStorage.setItem(storage,JSON.stringify(S))}catch{saveable=false}
+ try{S.schema=11;localStorage.setItem(storage,JSON.stringify(S))}catch{saveable=false}
 }
 const completed=(id)=>S.done.find(e=>e.i===id)
 const record=d=>playLife(d.i,d.a,S.local)
 function otherLife(d){return [...S.done].reverse().find(x=>x.i!==d.i)}
 const opening=[
- '24 岁，在酒店上班。每周上六天班，酒店管饭不管住。',
+ '24 岁，在酒店上班。单休，酒店管饭不管住。',
  '在新宿的便利店上夜班，一个月能多挣多少钱？',
- '上三休四也有 13 薪。请 3 天年假，能连休 11 天吗？'
+ '上三休四也有第 13 薪。每月能存多少？'
 ]
 function compare(d){
  const prev=otherLife(d)
  if(!prev)return d.fact
  const p=record(prev),a=p.city.place,b=d.city.place
  const commute=(p.commute*p.days-d.commute*d.days)*2*52/12/60
- if(d.i===2&&d.days===3&&completed(0))return '曼谷每周上六天班，你在苏黎世只上三天。按 52 周算，排班从 312 天减到 156 天，年假和节假日还没扣。'
+ 
  const gap=d.amount-p.amount,earn=d.income-p.income
  const say=(x)=>x===0?'刚好一样':(x>0?'多':'少')+d.m(Math.abs(x))
  if(earn>0&&d.amount>=0&&p.amount>=0&&gap<earn*.5)return '在'+b+'，你每月比在'+a+'多挣 '+d.m(earn)+'。到了月底，'+(gap>0?'只多存了 '+d.m(gap):gap<0?'反而少存了 '+d.m(-gap):'剩下的钱刚好一样')+'。'
@@ -777,7 +825,7 @@ function hours(d){
  if(!d.i)return '单休 · 每天 8 小时'
  if(d.job)return d.i===1?'深夜时薪 '+d.m(67,1600):'全职每周 42 小时 · 13 薪'
  if(d.i===1)return ['上五休二 · 白班','上五休二 · 夜班','上四休三 · 白班'][d.a[0]]
- return ['上五休二','上四休三','上三休四'][d.a[0]]+' · 每周 '+d.hours+' 小时'
+ return ['上五休二','上四休三','上三休四'][d.work]+' · 每周 '+d.hours+' 小时'
 }
 function paid(d){
  if(!d.ledger.length)return ''
@@ -811,24 +859,24 @@ function arrival(d){
  <div class="arrivalPlace"><b>${c.place}</b><span>${c.name}</span></div></div>`
 }
 function story(d){
- if(d.a.length===1&&leave10(d)==null)return holiday10(d)
  const prev=d.a.length?btn('back',icon('back',16)+'上一步'):btn('map',icon('pin',15)+'换城市','text firstMap')
- const positions=many(d.total+1,i=>`<i class="${i<d.a.length+(d.a.length?1:0)?'past':i===d.a.length+(d.a.length?1:0)?'now':''}"></i>`)
+ const positions=dots10(d.a.length,d.total)
  const choice=d.choices.map((c,k)=>{
-  const amt=d.m(c.cost,c.exact)
+  const amt=(d.review?(c.cost<0?'每月差 ':'每月存 '):'')+d.m(Math.abs(c.cost),c.exact)
   const tag=`<span class="letter">${keys[k]}</span>`
   const picture=d.housing?`<span class="homePic">${roomArt(d.i,k)}${tag}</span>`:tag
   const more=d.housing?`<span class="infoLine"><span class="part">占工资 ${c.part}%</span><span>${otherMoney(d,c.cost,c.exact)}</span></span>`:''
-  return btn('pick'+k,`${picture}<span class="pickCopy"><span class="row"><b>${c.title}</b><strong>${amt}<small> / 月</small></strong></span><span class="detail">${c.desc}</span>${more}${c.info?'<span class="gift10">'+c.info+'不退。</span>':''}</span>`,'choice')
+  return btn('pick'+k,`${picture}<span class="pickCopy"><span class="row"><b>${c.title}</b><strong>${amt}${d.review?'':'<small> / 月</small>'}</strong></span><span class="detail">${c.desc}</span>${more}${c.info?'<span class="gift10">'+c.info+'不退。</span>':''}</span>`,'choice')
  }).join('')
  const [intro,insight]=d.story.split('<p>')
- const ch=d.a.length===1?recap10(d):''
+ const ch=d.a.length===1&&d.i!==2?recap10(d):''
  return `<article class="chapter play">
  <div class="reader">${ch}<p>${intro}</p>${insight?'<p>'+insight+'</p>':''}</div>
- <div class="ask"><h1>${d.title}</h1><span class="dots" aria-label="第${d.a.length?d.a.length+2:1}步，共${d.total+1}步">${positions}</span></div>
+ <div class="ask"><h1>${d.title}</h1>${positions}</div>
  ${d.job?`<div class="costCaption">月薪已扣税和社保${d.i===2?'，医保费另交':''}</div>`:''}
+ ${d.review?'<div class="costCaption">房租和生活费都不变。排班按 52 周算，未扣年假和节假日。</div>':''}
  <div class="options${d.housing?' homes':''}">${choice}</div>
- <div class="afterOptions">${prev}${d.housing?btn('photos','房源说明') : ''}</div></article>`
+ <div class="afterOptions">${prev}${d.housing?btn('photos','房源说明') : d.i===2?btn('about','数据来源'):''}</div></article>`
 }
 function bkkFuture(d){
  const m=d.m, money=d.amount, saved=3*money
@@ -846,6 +894,7 @@ function bkkFuture(d){
  return `<section class="future"><h2>攒了三个月，有 ${m(saved,bank)}，你想怎么用？</h2><div class="possibilities">${topics.map(([title],k)=>btn('plan'+k,title,'idea')).join('')}</div>${topics.map(([,body],k)=>`<p class="answer" id="plan${k}" hidden>${body}</p>`).join('')}</section>`
 }
 function month(d){
+ if(d.i===2)return zurichEnd(d)
  const nextTown=towns.findIndex((c,i)=>!completed(i))
  const nextText=nextTown<0?'你最想留在哪座城市？':'去'+towns[nextTown].place+'当'+towns[nextTown].name
  const m=d.m
@@ -858,7 +907,7 @@ function month(d){
  <div class="chapterNav">${btn('back',icon('back',16)+'上一步')}${btn('bill',icon('book',17)+'查看账单')}</div>
  <h1>${result}</h1><div class="benefit10">${line10(d)}<p>${d.i===2?'这份合同每年至少有 10 次连休排在周末。遇到州定假日要上班，另补一天带薪休息。':d.i===1?'你每周上 '+d.days+' 天，休一整周要用 '+d.days+' 天年假。便利店节假日照常排班。':'酒店单休，休一整周就用完了这 6 天。每年至少 13 天传统节假日另算。'}</p></div><p class="saving">${copy}${annual}</p>
  ${year10(d)}${d.i===0?bkkFuture(d):'<blockquote>'+(otherLife(d)?compare(d):shiftFact(d))+'</blockquote>'}
- <div class="endActions">${btn(nextTown<0?'decide':'go'+nextTown,nextText,'primary')}
+ ${moreClassic(d)}<div class="endActions">${btn(nextTown<0?'decide':'go'+nextTown,nextText,'primary')}
  <div class="links">${btn('again','重新选一次')+btn('extra','看排班')+btn('shareCity','发给朋友')}</div><div id="copy10" role="status"></div></div></article>`
 }
 function choose(){
@@ -876,7 +925,7 @@ function goodbye(d){
  const end=[
  '夜市的灯亮了。卖烤肉的老板远远地朝你招了招手，问你要不要照旧。你笑着点点头。',
  d.a[0]===1?'清晨的电车开进站台。别人赶着去上班，你买了个饭团，迎着人群走回家。':'下午五点，你解开围裙。新宿的招牌刚亮起来，同事问你，今晚要不要一起去吃拉面？',
- weekday[d.days-1]+'晚上，你关掉收银机，'+(d.a[1]===0?'骑着自行车回家。':'坐上了回家的公交车。')+'明天是'+weekday[d.days]+'。接下来的 '+(7-d.days)+' 天，你都不用上班。'
+ weekday[d.days-1]+'晚上，你关掉收银机，'+(d.a[2]===0?'骑着自行车回家。':'坐上了回家的公交车。')+'明天是'+weekday[d.days]+'。接下来的 '+(7-d.days)+' 天，你都不用上班。'
  ][d.i]
  return `<article class="chapter end"><div class="chapterNav">${btn('decide',icon('back',16)+'回看三种生活')}</div><div class="day">写给 24 岁的你</div><h1>你决定留在${d.city.place}。</h1>
  <p class="intro">${end}</p>
@@ -896,7 +945,7 @@ function render(scroll=true,intro=false){
  $('#trips').textContent='换城市'
  stage.className=decide?'spread':'scene reading'+(intro?' arriving':'')
  stage.style.setProperty('--tone',d.city.shade)
- const html=decide?choose():ticket(d,ending)+(ending?goodbye(d):d.end?month(d):story(d))
+ const html=decide?choose():ticket(d,ending||d.end&&d.i===2)+(ending?goodbye(d):d.end?month(d):story(d))
  stage.innerHTML=html.replace(/([0-9][0-9.,]*) (元|泰铢|日元|瑞郎|分钟|小时|天|公斤|个月|个小时)/g,'$1&nbsp;$2')
  if(intro&&!decide&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const hero=stage.querySelector('.ticket')
@@ -941,7 +990,7 @@ function about(){
  <p>原版三城里，你都是 24 岁，在当地过一个普通的月份。看到喜欢的生活就选，想反悔随时可以回上一步。玩完三座城市，你可以选出最想住的城市。</p>
  <details><summary>钱是怎么算的？</summary>
  <p>到手工资已经扣了预计税费和个人社保。瑞士的基本医保另外付，先按未领补贴计算。第 13 薪不会分摊到每月。</p>
- <p>先从到手工资里扣掉房租、吃饭、交通等这局提到的开销。年结余按普通月份乘 12，不含第 13 薪。没选的项目不会自动加进账单。可退的押金、入住礼金和一次性采购不算进普通月份。余额只代表付完所列项目后手里的钱。</p>
+ <p>先从到手工资里扣掉房租、吃饭、交通等这局提到的开销。苏黎世全年结余按普通月份乘 12，再加一个月估算到手工资作第 13 薪，未另算奖金月份税差。没选的项目不会自动加进账单。可退的押金、入住礼金和一次性采购不算进普通月份。余额只代表付完所列项目后手里的钱。</p>
  <p>三局的岗位、工时和生活选择都不同。曼谷没有单列娱乐，苏黎世没算手机费和日用品。你可以在月底点开账单，看看哪几笔算进去了。</p>
  <p>切换币种只改变显示。沿用试玩时的固定换算，1 泰铢约 0.204 元，100 日元约 4.18 元，1 瑞郎约 8.39 元。先按人民币整数记账，换回本币可能有少量舍入差异。</p></details>
  <details><summary>哪些数据来自现实？</summary><p>以下链接是制作时参考的招聘、房源、交通、价格和劳动规则。人物与故事是虚构的。班次组合、税后金额、从家到店的时间、每月伙食娱乐等是游戏估算。部分住处按公开房源设计，标价会变，房源也可能下架。</p>
@@ -949,15 +998,15 @@ function about(){
  ${link(houseLists[0][0][5],'丁登区单间')} · ${link('https://www.hoteljob.in.th/position/129574/','酒店前台招聘参考')} · ${link('https://www.bsrbikeshop.com/motorbike-rentals','租车行')} · ${link('https://kpmg.com/th/en/insights/2026/01/th-tax-news-flash-issue-157.html','泰国社保')} · ${link('https://www.mol.go.th/wp-content/uploads/sites/2/1998/01/Labour_Protection_Act_BE2541.pdf#page=16','休假规定')} · ${link('https://propertyhub.in.th/en/listings/condo-32-sq-m-din-daeng-bangkok-for-850-000---6526316','32㎡ 挂牌房源')} · ${link('https://propertyhub.in.th/en/listings/owner-sale-ideo-sutthisanratchada-1br-34-67-sq-m-24th-floor-fully-furnished-400m-from-mrt-sutthisan---4315670','地铁旁的公寓')}</p>
  <h3>东京</h3><p>普通时薪 1,280 日元，深夜时薪 1,600 日元。夜班在店 10 小时，其中 6 小时计深夜工资，2 小时计普通工资，剩余为休息。不同班次按每月 16 或 20 班估算，通勤按店里报销上限以内计算。笹塚和调布租金含挂牌管理费。</p><p>
  ${link('https://crew.lawson.co.jp/jobfind-pc/job/Kanto/127269','罗森新宿门店')} · ${link('https://www.keio.co.jp/global/routes/stations/shinjuku/','京王线票价')} · ${link('https://www.lawson.co.jp/sp/recommend/original/detail/1531932_2168.html','便当')} · ${link('https://www.tohotheater.jp/theater/076/price.html','电影票')} · ${link('https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/joken_kankyou_rule.html','休假规定')} · ${houseLists[1].map(h=>link(h[5],h[0])).join(' · ')}</p>
- <h3>苏黎世</h3><p>采用 2026 年加油站便利店行业协议中苏黎世州无职业培训证书新员工档，全职月薪 3,910 瑞郎，年发 13 薪。全职每周 42 小时，兼职按比例计算。24 岁全职全年 22 天带薪年假，按每周 5 天折合 4.4 周。兼职以平均工时折算。排假按固定班表示范，未扣法定假日。60% 及以上工时每年有 10 次周末连休，协议允许例外。具体排班是这周的示例，连休长短取决于排班和请假审批。</p>
- <p>到手工资参考单身无子女的预扣税和个人缴费估算。医保按 19 至 25 岁的家庭医生方案，每月 402.90 瑞郎，不含意外险，年自付额 300 瑞郎。个人实际保费受所选方案与补贴影响。</p><p>
+ <h3>苏黎世</h3><p>采用 2026 年加油站便利店行业协议中苏黎世州无职业培训证书新员工档，全职月薪 3,910 瑞郎，年发 13 薪。全职每周 42 小时，兼职按比例计算。24 岁全职全年 22 天带薪年假，按每周 5 天折合 4.4 周。兼职以平均工时折算。排班按固定班表示范，未扣法定假日。60% 及以上工时每年有 10 次周末连休，协议允许例外。具体排班是这周的示例，连休长短取决于排班和请假审批。</p>
+ <p>到手工资参考单身无子女的预扣税和个人缴费估算。医保按 19 至 25 岁的家庭医生方案，不含意外险，月费 402.90 或 282.30 瑞郎，年度自付额分别为 300 或 2,500 瑞郎。按试玩版人民币整数记账，显示有舍入差异。个人实际保费受所选方案与补贴影响。疾病收入保障按行业协议的适用条件计算。${source11("ages pen base sick")}</p><p>
  ${link('https://www.gav-service.ch/gav/705020/version/7/vertrag/13828?date=01.01.2026','行业协议')} · ${link('https://www.coop-pronto.ch/de/standorte/zuerich-wehntalerstrasse','门店')} · ${link('https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/steuern-finanzen/steuern/quellensteuer/quellensteuertarif/2026/p208840_QuellensteuerTarif_A_ohne_KS_ENT1.pdf','预扣税')} · ${link('https://www.kkwaedenswil.ch/home/kk/files/Pr%C3%A4mien_2026_KVG_Hausarztversicherung__RS__Kanton_Z%C3%BCrich_Region_1.pdf','医保')} · ${link('https://svazurich.ch/ihr-anliegen/privatpersonen/praemienverbilligung/praemienverbilligung_2026/online-rechner.html','保费补贴')} · ${link('https://www.sbb.ch/en/offers/friends-day-pass-youth','青年通票')} · ${link('https://budgetberatung.ch/fileadmin/budgetberatung.ch/Downloads/DE/RL_BB_mit_WZ/25_26_BB_Einzelperson_mW.pdf','个人预算')} · ${link('https://www.coop.ch/de/lebensmittel/vorraete/grundnahrungsmittel/teigwaren/spaghetti/prix-garantie-spaghetti/p/7362486','意面')} · ${link('https://www.ubereats.com/ch-de/store/la-puro-pizza/tOiLpTqoRNyuQHxhWoR9Ig','披萨')} · ${houseLists[2].map(h=>link(h[5],h[0])).join(' · ')}</p></details>
- <details><summary>我的选择存在什么地方？</summary><p>${saveable?'这个版本只在本机浏览器里记住你的进度。':'浏览器未允许保存进度，关闭后可能会重来。'}生成的图片只包含三座城市、工作、休息天数、住房和你最后的选择。只有你决定发出去时，朋友才会看到。</p>${btn('clear','清除这版游戏的进度')}</details>`)
+ <details><summary>我的选择存在什么地方？</summary><p>${saveable?'这个版本只在本机浏览器里记住你的进度。':'浏览器未允许保存进度，关闭后可能会重来。'}生成的图片只包含三座城市、工作、休息天数、住房和你最后的选择。分享苏黎世账单或单条问题时，链接里包含本局选项，方便朋友看到相同的结果。只有你决定发出去时，朋友才会看到。</p>${btn('clear','清除这版游戏的进度')}</details>`)
 }
 function bill(){
  const d=live
- const gross=d.i===0?d.m(3859,18875):d.i===1?d.m([8558,10162,6846][d.a[0]],[204800,243200,163840][d.a[0]]):d.m([32800,26200,19700][d.a[0]],[3910,3128,2346][d.a[0]])
- openSheet(d.city.place+'的月账单',`<p>${d.schedule}。税前月薪 ${gross}。${d.i===0?'扣掉个人社保 '+d.m(179,875)+'，到手 '+d.m(3680,18000)+'。':''}${d.i===2?'第 13 薪另发。':''}</p><div class="row"><b>每月到手</b><b>${d.m(d.income,d.exact)}</b></div>${d.ledger.map(([what,amt,exact])=>`<div class="row"><span>${what}</span><span>− ${d.m(amt,exact)}</span></div>`).join('')}<div class="row"><b>${d.amount<0?'还差':'还剩'}</b><b>${d.m(Math.abs(d.amount),d.i===0?Math.abs(fullBaht(d)):undefined)}</b></div>
+ const gross=d.i===0?d.m(3859,18875):d.i===1?d.m([8558,10162,6846][d.a[0]],[204800,243200,163840][d.a[0]]):d.m([32805,26244,19683][d.work],[3910,3128,2346][d.work])
+ openSheet(d.city.place+'的月账单',`<p>${d.schedule}。税前月薪 ${gross}。${d.i===0?'扣掉个人社保 '+d.m(179,875)+'，到手 '+d.m(3680,18000)+'。':''}${d.i===2?'第 13 薪另发，已算入全年结余。':''}</p><div class="row"><b>每月到手</b><b>${d.m(d.income,d.exact)}</b></div>${d.ledger.map(([what,amt,exact])=>`<div class="row"><span>${what}</span><span>− ${d.m(amt,exact)}</span></div>`).join('')}<div class="row"><b>${d.amount<0?'还差':'还剩'}</b><b>${d.m(Math.abs(d.amount),d.i===0?Math.abs(fullBaht(d)):undefined)}</b></div>
  <p>${['房租不含押金。水电、话费和日用品按月估算。','通勤车费在报销额度内。押金和礼金只在入住时交。','这里只扣了上面列出的开销，手机费和日用品还没算。'][d.i]}</p>${btn('extra','看排班和年假')+btn('about','数据来源')}`)
 }
 function more(){
@@ -970,7 +1019,7 @@ function housingNotes(){
  const detail=[
  '夜市单间参考了曼谷丁登区的 Winner Apartment。带空调和家具的房间月租 3,500 泰铢，最短租半年。水费每吨 17 泰铢，每月最低收 119 泰铢。另两套公寓是游戏设定。',
  '礼金只在签约时交一次，退房时拿不回来。三套房的礼金分别是 '+m(2507,60000)+'、'+m(2925,70000)+'、'+m(2090,50000)+'。',
- '合租房的水电、网络已包括在租金里。通勤时间按游戏里的门店位置估算。'
+ '合租房的水电、网络已包括在租金里。医保选择比例取自瑞士联邦公共卫生局 2024 年全瑞士统计。通勤时间按游戏里的门店位置估算。'
  ][i]
  openSheet('房源说明','<p>小图是按这局的房间画的示意图。房源可能已下架。</p><p>'+detail+'</p>'+houseLists[i].filter(h=>h[5]).map(h=>'<p>'+link(h[5],h[0]+'的原始房源')+'</p>').join(''))
 }
@@ -986,7 +1035,7 @@ function showPlan(k){
  })
 }
 function navigate(action){
- if(action9(action)||holidayAction(action))return
+ if(handle11(action)||action9(action)||holidayAction(action))return
  const k=Number(action.slice(-1))
  if(action.startsWith('plan')){showPlan(k);save();return}
  if(action==='close'){sheet.close();return}
@@ -1385,7 +1434,7 @@ function episode10(r,a,seed){
  }
  const out=lock?future:base,details=lock?alternate:initial,loser=lock?route:other
  const gap=lock?diff:-diff
- out.a=a;out.step=5;out.turn=null;out.outcome=details.outcome;out.last='已选 · '+label(lock?other:route)
+ out.actual=[...(lock?other:route),b];out.a=a;out.step=5;out.turn=null;out.outcome=details.outcome;out.last='已选 · '+label(lock?other:route)
  out.headline=food?'两个人能吃 '+out.meals+' 顿':'这局结束 · '+out.extra
  out.verdict='你选了「'+label(lock?other:route)+'」。跟「'+label(loser)+'」比，'+(gap?'手里'+(gap>0?'多':'少')+'了 '+f(gap):'手里的钱一样多')+(food?'，'+((lock?1:-1)*(future.meals-base.meals)>0?'多':'少')+' 4 顿饭':'')+'。'
  out.outcome.insight=details.outcome.insight
@@ -1394,7 +1443,7 @@ function episode10(r,a,seed){
   const sent=path=>path[2]?Math.max(0,90+take(path)-(path[1]?82:55)-30):60
   const chosen=lock?other:route
   out.verdict='拿日薪能挣 132 美元，分账能拿 '+f(pick9(seed,[0,156,435,960])/3)+'。你选了'+(chosen[0]?'分账':'日薪')+'，给家里寄了 '+f(sent(chosen))+'。'
-  out.outcome.body='同一批矿石，换个选法，你能寄回家 '+f(sent(loser))+'。'
+  out.outcome.body=z?'你只给自己留 30 美元。换个选法，这次能寄回家 '+f(sent(loser))+'。':'两边都寄 60 美元学费。换个选法，你手里会'+(gap>0?'少':'多')+' '+f(gap)+'。'
   out.outcome.insight='三个人至少得分到 396 美元，才抵得过 22 天的日薪。要是没挖到金子，矿队不发保底工资。'
  }
  if(id==='rider')out.outcome.insight='专跑饭点，一个月多占 88 小时。多挣的钱摊到每小时，只有 '+f(round(Math.abs(gap)/88))+'。'
@@ -1407,40 +1456,9 @@ function episode10(r,a,seed){
 }
 
 // A paid shift replaces work, never a weekly rest day. Dates below are a sample roster.
-let preview10=1,trial10=null
-const leaveKey=d=>d.i+'-'+d.a[0]
-const leave10=d=>S.breaks?.[leaveKey(d)]
-function allowance(d){
- const days=d.days,swiss=+(days*4.4).toFixed(1)
- return [6,10,swiss][d.i]
-}
+let trial10=null
 function line10(d){
  return ['做满一年，至少 6 天带薪年假','满半年且出勤够八成，首批年假 10 天','每年 4.4 周带薪年假 · 另有第 13 薪'][d.i]
-}
-function breakStats(d,k){
- const used=k?d.days:1,run=used+(7-d.days)*(k?2:1)
- return {used,run,left:+(allowance(d)-used).toFixed(1)}
-}
-function holiday10(d){
- const {used,run,left}=breakStats(d,preview10),days=d.days
- const roster=Array.from({length:14},(_,x)=>{
-  const pos=x%7,on=pos<days,paid=on&&x>=7&&pos<used
-  return '<span class="'+(paid?'vac10':on?'work10':'off10')+'">'+(paid?'假':on?'班':'休')+'</span>'
- }).join('')
- const other=days===3?'同样休一整周，曼谷的前台要用掉全部 6 天年假。':''
- const lead=[
- '酒店每周只让你休一天。做满一年后，按法定最低标准，你有 <b>6 天带薪年假</b>。苏黎世那份便利店合同有 <b>4.4 周</b>。',
- '你在便利店做满半年，出勤率够八成，拿到 <b>10 天带薪年假</b>。'+(days===4?'你每周上 32 小时，少上一天也能拿满这 10 天。':'隔壁班的同事每周上四天、共 32 小时，也拿到 10 天。'),
- '按这份合同，全职一年有 <b>22 天带薪年假</b>。'+(days<5?'你每周上 '+days+' 天，折合约 <b>'+allowance(d)+' 个班</b>，一样能休 4.4 周。':'兼职同事一周只上三天，按比例算，也能休 4.4 周。')
- ][d.i]
- return `<article class="chapter play"><div class="reader"><p>${lead}</p></div>
- <div class="ask"><h1>下周想连休几天？</h1>${dots10(1,d.total+1)}</div>
- <div class="pair10">${[0,1].map(k=>'<button data-do="tryLeave'+k+'" aria-pressed="'+(k===preview10)+'">'+(k?'请整周 · '+days+' 天':'只请周一')+'</button>').join('')}</div>
- <div class="sheet10"><div class="days10">${weekday.map(w=>'<small>'+w+'</small>').join('')}${roster}</div>
- <div class="total10" aria-live="polite"><b>请 ${used} 天，连休 ${run} 天</b><span>年假还剩 ${left} 天</span></div></div>
- <p class="aside10">${other}按这两周的班表算，请假获批后工资照发。${d.i===1&&d.a[0]===1?'夜班按开班日算，最后一班到次日早上。':''}</p>
- ${btn('confirmLeave','就这么休，接着过这个月'+icon('arrow'),'primary')}
- <div class="afterOptions">${btn('back',icon('back',16)+'上一步')}${btn('about','数据来源')}</div></article>`
 }
 function dots10(at,total){
  return '<span class="dots" aria-label="第'+(at+1)+'步，共'+total+'步">'+many(total,j=>'<i class="'+(j<at?'past':j===at?'now':'')+'"></i>')+'</span>'
@@ -1452,9 +1470,7 @@ function shiftFact(d){
  return '按 52 周算，曼谷前台一年排班 <b>312 天</b>，你排 <b>'+year+' 天</b>。这还没扣年假和节假日。'
 }
 function recap10(d){
- const k=leave10(d),{run,used}=breakStats(d,k)
- const line=k==null?line10(d):'请了 '+used+' 天年假，连休 '+run+' 天'
- return '<div class="hint10"><b>'+line+'</b><p>'+shiftFact(d)+'</p></div>'
+ return '<div class="hint10"><b>'+line10(d)+'</b><p>'+shiftFact(d)+'</p></div>'
 }
 function year10(d){
  const alt=trial10??(d.i===0?(d.a[0]===0?1:0):d.a[0]===2?0:2)
@@ -1476,26 +1492,203 @@ function year10(d){
 }
 function holidayAction(action){
  if(screen9||S.view!=='story')return false
- const k=+action.slice(-1),key=leaveKey(live)
+ const k=+action.slice(-1)
  if(action.startsWith('trial')){trial10=k;stage.querySelector('.vs10').outerHTML=year10(live);return true}
- if(action.startsWith('tryLeave')){preview10=k;render(false);return true}
  if(action==='shareCity'){shareCity10(live);return true}
- if(action==='confirmLeave'){S.breaks??={};S.breaks[key]=preview10;render();return true}
- if(action==='back'&&S.a.length===1&&leave10(live)!=null){
-  preview10=leave10(live);delete S.breaks[key];render();return true
- }
- if(action.startsWith('pick')&&!S.a.length){preview10=1;S.breaks??={};delete S.breaks[S.i+'-'+k]}
  if(action!=='money')trial10=null
  return false
 }
 
 async function shareCity10(d){
  const u=new URL(location.href);u.hash=['bangkok','tokyo','zurich'][d.i]
- const txt=['我在曼谷做酒店前台，做满一年有 6 天年假，请一周就用完了。','我在新宿便利店做满半年，出勤够八成，拿了 10 天年假。','在苏黎世便利店，我每周上 '+d.days+' 天班，带薪年假有 4.4 周。'][d.i]+' 这局每月'+(d.amount>=0?'能存 ':'还差 ')+d.m(Math.abs(d.amount))+'。换你怎么选？'
+ if(d.i===2)u.hash=storyURL11(d).hash
+ const txt=d.i===2?summary11(d):['在曼谷做酒店前台，做满一年有 6 天年假，请一周就用完了。','在新宿便利店做满半年，出勤够八成，拿了 10 天年假。'][d.i]+' 这局每月'+(d.amount>=0?'能存 ':'还差 ')+d.m(Math.abs(d.amount))+'。换你怎么选？'
  try{
   if(navigator.share){await navigator.share({text:txt,title:'全球打工重开',url:u.href});return}
   await navigator.clipboard.writeText(txt+' '+u.href);$('#copy10').textContent='已复制，发给朋友试试。'
  }catch(e){if(e.name!=='AbortError'){openSheet('复制这段话发给朋友','<p id="msg10" style="overflow-wrap:anywhere"></p>');$('#msg10').textContent=txt+' '+u.href}}
+}
+
+// Zürich. All CHF inputs use the same fixed display conversion as the original game.
+const ref11={
+ pay:['全国工资调查','https://dam-api.bfs.admin.ch/hub/api/dam/assets/36195850/master#page=1'],
+ norm:['工资折算方法','https://dam-api.bfs.admin.ch/hub/api/dam/assets/36450345/master#page=14'],
+ prop:['苏黎世市成交数据','https://data.stadt-zuerich.ch/dataset/bau_hae_preis_stockwerkeigentum_stadtquartier_od5157'],
+ prem:['苏黎世保费表','https://www.kkwaedenswil.ch/home/kk/files/Pr%C3%A4mien_2026_KVG_Hausarztversicherung__RS__Kanton_Z%C3%BCrich_Region_1.pdf#page=1'],
+ ages:['各年龄段的医保选择','https://www.bag.admin.ch/dam/de/sd-web/f8HESC8Hplkf/EFIND2024_d_Franchise_Verteilung_nach_Altersklasse_und_Geschlecht.pdf#page=1'],
+ med:['医保自付规则','https://www.bag.admin.ch/en/health-insurance-premiums-and-co-payment'],
+ accident:['退休后意外险','https://www.ch.ch/en/retirement/preparing-for-retirement/'],
+ sick:['便利店行业协议','https://www.gav-service.ch/gav/705020/version/7/vertrag/13828?date=01.01.2026'],
+ pen:['兼职养老金','https://faq.bsv.admin.ch/de/berufliche-vorsorge/ich-arbeite-teilzeit-bin-ich-der-beruflichen-vorsorge-versichert'],
+ base:['职业养老储蓄规则','https://www.bsv.admin.ch/de/altersvorsorge-beruflichen-vorsorge'],
+ first:['基本养老保险','https://www.ch.ch/en/work/old-age-pension/oasi/oasi-contributions/'],
+ work:['失业保险','https://www.arbeit.swiss/en/jobseekers/insurance-benefits'],
+ days:['领取天数','https://www.arbeit.swiss/api/media/fileservice/sdweb-docs-prod-arbeitswiss-files/files/2026/07/23/c96c36f1-6fa8-4c7d-b828-c982666dffba.pdf#page=15'],
+ rate:['每日津贴算法','https://www.arbeit.swiss/api/media/fileservice/sdweb-docs-prod-arbeitswiss-files/files/2026/06/03/cd4b3cd5-7d5c-4b32-ba68-65eba4075d8a.pdf#page=183'],
+ hair:['火车站理发店','https://coiffeur-saleh.ch/standorte/shopville-zurich-hb/'],
+ teeth:['JK 洗牙','https://www.jkdental.ch/angebot'],
+ clean:['Batmaid 家政','https://batmaid.ch/de/plans-overview']
+}
+function source11(ids){return '<small class="src11">'+ids.split(' ').map(id=>link(ref11[id][1],ref11[id][0])).join(' · ')+'</small>'}
+function credit11(w){return Math.max(3780,[3910,3128,2346][w]*13-26460)*.07}
+function summary11(d){
+ return '我在苏黎世便利店每周上 '+d.days+' 天班，'+(d.a[2]?'自己住':'跟人合租')+'，算上第 13 薪，这局一年'+(d.annual>=0?'能存 ':'还差 ')+d.m(Math.abs(d.annual))+'。换你怎么选？'
+}
+function qa11(items,d,preview=false){
+ return '<section class="faq11"><h2>你还想知道什么？</h2>'+items.map(([title,sub,answer,refs],i)=>`<details data-q="${i}"><summary><span>${title}<small>${sub}</small></span></summary><div class="answer11">${answer}</div>${refs?source11(refs):''}${preview?'':btn('part11-'+i,icon('share',15)+'把这条发给朋友','send11')}</details>`).join('')+'</section>'
+}
+function cost11(d,bill){
+ const pay=p=>Math.min(bill,p)+Math.min(700,Math.max(0,bill-p)*.1)
+ const own=pay(d.plan?2500:300),other=pay(d.plan?300:2500)
+ const diff=(d.plan?-1:1)*120.6*12+own-other
+ const f=v=>d.m(v*8.39,v)
+ const remain=d.amount-own*8.39
+ return '<b>这笔账你自己付 '+f(own)+'。</b>换另一档要付 '+f(other)+'。扣完这笔钱，这个月'+(remain<0?'还差 ':'还剩 ')+f(Math.abs(remain)/8.39)+'。<p>如果这就是全年的医疗账单，连同 12 个月的保费一起算，你选的方案全年'+(diff>0?'多花 ':'少花 ')+f(Math.abs(diff))+'。</p>'
+}
+function house11(d,meters){
+ const c=17646*meters,years=c*8.39/d.annual
+ return '按每平方米 17,646 瑞郎粗算，'+meters+' 平方米约 <b>'+d.m(c*8.39,c)+'</b>。'+(d.annual>0?'照这局的速度，要攒约 <b>'+Number(years.toFixed(1))+' 年</b>才够全款。':'按这局的开支，一年下来没钱攒首付。')
+}
+function toggle11(type,opts,at){
+ return '<div class="pair10">'+opts.map(([v,l],k)=>'<button aria-pressed="'+(at===k)+'" data-do="'+type+'-'+v+'">'+l+'</button>').join('')+'</div>'
+}
+function questions11(d){
+ const f=v=>d.m(v*8.39,v)
+ const perDay=d.work===0?140:[0,3128,2346][d.work]*13/12*.8/21.7
+ const gross=perDay*21.7,cost=(d.income-d.amount)/8.39
+ const hr=(d.income/8.39)/(d.hours*52/12)
+ const hours=v=>Number((v/hr).toFixed(1))+' 小时'
+ return [
+ ['如果生了一场大病，我要付多少钱？','你选的这档，每年先自付 '+f(d.plan?2500:300)+'。','假设今年第一次看病，符合报销条件的门诊账单一共多少？'+toggle11('sick11',[[1000,'1 千瑞郎'],[10000,'1 万瑞郎'],[50000,'5 万瑞郎']],1)+'<div class="change11" aria-live="polite">'+cost11(d,10000)+'</div><p>超过年度自付额的部分，通常再付 10%，这部分一年最多 700 瑞郎。没算住院日费、特殊药品或不报销的项目。</p><p>如果病到无法上班，这份行业协议另有收入保障。符合条件时，900 天内最多 730 天可拿到至少八成工资。本次只算医疗费。</p>','med prem sick'],
+ ['到了 60 岁，我还能选便宜的医保吗？','年纪大了，保险公司能拒绝我吗？','能选。基本医保不会因为你过了 50 岁或得过病就单独给你加价。同地区、同公司、同方案和意外险配置下，26 岁起按同一成人档收费。<p>按这张 2026 年价目表，你选的方案现在每月约 '+f(d.plan?282.3:402.9)+'，换成 26 岁以上成人档约 '+f(d.plan?423.2:543.8)+'。退休后若不再有单位提供的意外险，含意外险的报价约 '+f(d.plan?450.2:578.5)+'。</p><p>想调低明年的自付额，通常要在 11 月 30 日前让保险公司收到书面通知。这里没扣保费补贴，未来价格会变。</p>','ages med prem accident'],
+ ['在苏黎世买套小公寓，要攒几年？','用 2025 年全市 720 笔公寓交易算一算。',toggle11('area11',[[30,'30㎡'],[50,'50㎡'],[80,'80㎡']],0)+'<div class="change11" aria-live="polite">'+house11(d,30)+'</div><p>这里用的是全市成交单价中位数，具体小户型的单价会不同。假设工资、房价和开销不变，没算贷款、税费和投资收益。</p>','prop'],
+ ['干了三年突然被辞退，房租还交得起吗？','假设你 27 岁，连续缴费，正在找下一份工作。','符合领取条件，通常在两年领取期内最多领 <b>400 个工作日</b>。按本局工资，平均每月扣款前约 <b>'+f(gross)+'</b>。你的房租是 '+d.m(d.home[1],d.home[2])+'，这局所有月开支加起来约 '+f(cost)+'。<p>假设仍按原工时求职，没有子女抚养义务或伤残津贴，最近两年连续参保，工资不变。第 13 薪按月分摊，'+(d.work===0?'落在日津贴保底区间，按每天 140 瑞郎算。':'按参保工资的 80% 算。')+'每月平均 21.7 个给付日，实际还受等待期、扣款及求职要求影响。</p>','work rate days'],
+ ['每周只上三天班，老了有养老金吗？','这份工作上三天也超过职业养老参保门槛。','有。基本养老保险由你和雇主共同缴费。这份合同即使只上三天，年薪也有 30,498 瑞郎，超过 2026 年职业养老门槛 22,680 瑞郎。<p>按 25 至 34 岁的法定最低方案，每年新增职业养老储蓄，上五天约 <b>'+f(credit11(0))+'</b>，上四天约 '+f(credit11(1))+'，上三天约 <b>'+f(credit11(2))+'</b>。</p><p>满 24 岁后次年开始积累。计算时先从含第 13 薪的年薪里扣除 26,460 瑞郎，再按 7% 计。雇主方案可能更好。这只算本年新增的职业养老储蓄，不能据此推算退休后能领多少钱。</p>','pen base first'],
+ ['洗一次牙，要上多久的班？','理发、洗牙、请人打扫，哪样最舍不得？','按你每小时到手约 '+f(hr)+' 算，不摊第 13 薪。<p>苏黎世火车站男士快剪 42 瑞郎，得干 <b>'+hours(42)+'</b>。家政平台标准方案一小时 37.90 瑞郎，得干 '+hours(37.9)+'。</p><p>JK 诊所一小时成人洁牙 195 瑞郎，约 '+f(195)+'。你得上 <b>'+hours(195)+'</b>的班。</p>这些都是具体商家的报价，没算进你的月账单。','hair teeth clean']
+ ]
+}
+function zurichEnd(d){
+ const m=d.m,w=d.work,ref=w===0?2:0,off=Math.abs(ref-w)*52
+ const gap=Math.abs([27900,23000,17790][ref]-d.income)*13
+ const choice=d.a[0]===w?'':'按最后选的班表重算，其他开支不变。'
+ const recap=(d.a[2]?'你一个人住 29㎡ 的公寓':'你跟人合租，骑车上班')+'，'+['自己做饭','每周出去吃一次','经常下馆子'][d.a[3]]+'，'+['周末骑车去湖边。','每周都跟朋友坐火车出去玩。','还去山里住了一晚。'][d.a[4]]
+ const next=towns.findIndex((c,i)=>!completed(i))
+ return `<article class="chapter end z11">
+ <div class="chapterNav">${btn('back',icon('back',16)+'改班表')}${btn('bill',icon('book',16)+'这个月的钱花在哪了？')}</div>
+ <p class="summary11">${choice}${recap}</p>
+ <div class="annual11"><span>算上第 13 薪，一年预计${d.annual<0?'还差':'能存'}</span>
+ <h1>${m(Math.abs(d.annual))}</h1>
+ <small>每月${d.amount<0?'差':'剩'} ${m(Math.abs(d.amount))} × 12 ＋ 第 13 薪 ${m(d.income)}</small></div>
+ <div class="trade11">要是改成每周上 ${5-ref} 天班，一年${w===0?'多':'少'}休 <b>${off} 天</b>，${w===0?'少':'多'}拿 <b>${m(gap)}</b>。${w===0?'每多休一天，少拿':'每多上一天班，多拿'} <b>${m(gap/off)}</b>。</div>
+ <p class="fine11">全年按这份排班和本局开销估算。第 13 薪按普通月到手算，没扣手机费、日用品等未列开销。排班天数未扣年假和节假日。</p>
+ <section class="wage11"><h2>这份工资在瑞士算高吗？</h2>
+ <p>把第 13 薪摊进去，统一折算到每周 40 小时，你的税前月薪约 <b>4,034 瑞郎</b>。2024 年瑞士有 10% 的雇员月薪不到 4,635 瑞郎，你这份工资还要低。</p>
+ ${[['你的折算月薪',4034],['最低一成的上限',4635],['全国中位数',7024]].map(([l,v])=>'<div class="bar11"><span>'+l+'</span><i style="--percent:'+v/7024*100+'%"></i><b>'+n(v)+'</b></div>').join('')}
+ <p class="fine11">单位为瑞郎／月。拿 2026 年的合同跟 2024 年全国数据比较，无法得出你今年的准确排名。</p>${source11('pay norm sick')}</section>
+ ${btn('shareCity',icon('share',17)+'把这局发给朋友','primary')}<div id="copy10" role="status"></div>
+ ${qa11(questions11(d),d)}
+ <div class="endActions">${btn('open-factory','去柏林的工厂，每周上 35 小时'+icon('arrow'),'primary')}
+ <div class="links">${btn('again','再玩一次')+btn('jobs9','换个职业')+btn(next<0?'decide':'go'+next,next<0?'对比三个城市':'去'+towns[next].place)}</div></div></article>`
+}
+function moreClassic(d,asItems=false){
+ const make=asItems?(items=>items):qa11
+ const m=d.m
+ if(!d.i)return make([
+  ['租辆摩托，真能花掉一间房的租金？','把油费也算进去。','本局二手车月租 '+m(511,2500)+'，油费约 '+m(102,500)+'。两笔加起来，只比夜市旁的单间少 '+m(103,500)+'。你选的住处到酒店，来回通勤一个月约 '+n(d.commute*52/60)+' 小时。'],
+  ['做前台，一周到底要在酒店待多久？','每天还有一小时吃饭休息。','六天班，计薪 48 小时，在酒店共 54 小时。再算上你来回的路，每周约 <b>'+Number((54+d.commute/5).toFixed(1))+' 小时</b>花在上班这件事上。']
+ ])
+ const gift=[2507,2925,2090][d.a[1]],first=d.amount-gift
+ return make([
+  ['刚搬进来，第一个月够花吗？','有一笔钱，退租时拿不回来。','你这套房签约时另交礼金 '+m(gift,[60000,70000,50000][d.a[1]])+'。普通月结余扣掉礼金，头一个月'+(first<0?'还差 ':'还剩 ')+m(Math.abs(first))+'。还没算押金和搬家费。'],
+  ['多上夜班，真的更划算吗？','把在店休息的时间也算上。','同样上 20 个班，白班每月在店 180 小时，夜班 200 小时。按本局到手工资，平均每个在店小时，白班约 '+m(7100/180)+'，夜班约 '+m(8380/200)+'。']
+ ])
+}
+function moreJobs11(d,asItems=false){
+ const [x,y,z,b]=d.actual
+ const h=[4.5,5.5,5,6.5][x*2+y]*22
+ const book={
+ gold:[['没挖到黄金，这趟要赔多少钱？','如果选了分账，谁来付伙食费？','矿队一分钱也没分到的话，开工前的 90 美元扣掉你选的吃住和交通，只剩 '+(y?8:35)+' 美元。要寄 60 美元学费，还差 '+(y?52:25)+' 美元。'],['换成固定工资，要干几天才够交学费？','每天能拿 6 美元。','学费 60 美元，光这笔钱就得干 10 天。加上你选的生活开销，要干 '+Math.ceil(((y?82:55)+60)/6)+' 天才够。']],
+ zig:[['房租没涨，怎么多花了 416 ZiG？','比较 9 月 26 日和 27 日两天。','按央行当天中间价，单间租金从 560 涨到约 976 ZiG，占这份 1,400 ZiG 工资的比例从 <b>40% 变成约 70%</b>。这是按美元定价的模拟租约。'],['如果工资也用美元发呢？','还是昨天那 100 美元。','按第二天的中间价，100 美元值约 2,439 ZiG。扣掉同一间房的月租，还剩约 1,463 ZiG。按本币领工资只剩 424 ZiG。']],
+ havana:[['一个月工资能买多少鸡蛋？','按哈瓦那 2024 年底的一个报价。','一盒 30 枚约 3,200 比索。这局工资 5,800，比买两盒还差 600 比索。价格取自 elTOQUE 年底报道，和停电当天不一定一样。'],['买大包装一定省吗？','买十顿鸡肉，最后只留住一顿。','整袋 1,200 比索。全吃完每顿 120，分掉一半后自家每顿 240。如果只能留一顿，摊下来是原来的十倍。']],
+ crew:[['真有人拿到那 60 美元吗？','这次熟人只付了四分之一。','在这个虚构故事里，两条路线都没拿到尾款。选择立刻回镇，扣路费净得 7 美元。留一晚等钱，反而倒贴 3 美元。'],['最开始为什么有人愿意去？','和能找到的另一份零工比。','货站一周只排三天，挣 36 美元。对方许诺一天给 60，招人时又没说要打架。这个差价是故事设定。']],
+ andes:[['矿石要值多少钱，才抵得过搬货？','旅馆一天结 32 索尔。','24 天搬货是 768 索尔。矿石要先付 40 索尔估价费，所以至少值 <b>808 索尔</b>才能打平。'],['现实里也有人这么领工资吗？','矿工要先为矿主干活。','国际劳工组织记录过当地的 cachorreo 做法。矿工给矿主工作后，才轮到为自己采矿。24 天、整袋收购与估价是这局为了比较而设定的。']],
+ rider:[['把等单也算上，时薪还剩多少？','不含小费和最后一单。','你在线 176 小时，有 '+h+' 小时在送单。按本局行程报酬摊开，每小时约 <b>'+round(h*21.44/176)+' 美元</b>。纽约允许不同计薪方式，标准办法还有平台整体报酬要求。'],['房租贵 430 美元，能省多少时间？','从单程 50 分钟搬到 10 分钟。','每月跑 22 天，路上少花约 29 小时。多付的房租相当于每省一小时花 14.66 美元。']],
+ pit:[['公司都包住宿了，城里还留房吗？','休班那几天的房租可能更贵。','这轮在珀斯住 '+(x?7:14)+' 晚。短租加仓储共 '+(x?890:1660)+' 澳元，整租 1,450 澳元。'+(x?'短租省 560。':'整租反而省 210。')],['干 14 天，工时比普通上班族少吗？','把一个月按 4 周算。','14 个 12 小时班，共 168 小时。每周工作 40 小时的同事，四周一共 160 小时，反而少 8 小时。']],
+ clerk:[['比新宿便利店员多挣多少钱？','两份工作都按这个月到手算。','文员到手 235,000 日元，便利店白班按本局换算约 170,000 日元。相差约 65,000 日元。'],['每周居家两天，少坐多少趟车？','按你选的住处算。','每月去公司 12 天，比到店 20 天少往返 8 趟。单程 '+(x?50:15)+' 分钟，一个月省下约 '+(x?'13 小时 20 分钟':'4 小时')+'。']],
+ factory:[['两天调休，到底值多少钱？','如果能错开周末回家。','领加班费多拿 230 欧元。若用调休换来 68 欧元的票，比周末买票省 90 欧元。这样算，放弃 140 欧元能换两天假。'],['和曼谷前台比，一年少上多久的班？','按固定排班，先不扣年假。','每周 35 小时对 48 小时，按 52 周算相差 676 小时，相当于 84.5 个八小时工作日。这里比较的是两份具体工作。']],
+ dev:[['住得远，真的省下 7,500 卢比吗？','和美国客户开会的那几晚也算上。',y?'留在公司开会，住远了每月打车还要多付 1,920 卢比。最终省下 5,580 卢比，代价是多通勤 32 小时。':'你在家开会，两边宽带费用一样。每月省 7,500 卢比，代价是多通勤 32 小时。'],['一个月有几天用在路上？','按每天工作八小时折算。','你一个月通勤 '+(x?40:8)+' 小时，约等于 '+(x?5:1)+' 个工作日。']],
+ truck:[['18 晚睡车上，平均一晚多拿多少？','先扣掉两条线不同的吃饭成本。','里程收入税前相差 1,364 美元。按本局预留两成税费，再扣掉长途多花的 '+(y?350:80)+' 美元饭钱，每晚约多拿 '+Math.round((1091-(y?350:80))/18)+' 美元。'],['等货的时候也在挣钱吗？','按里程拿工资，车没动就没有里程。','这条线一个月等装卸 '+(x?26:42)+' 小时，本局没有另付等候费。换车队时，这条合同值得先问。']],
+ nurse:[['周日班比夜班多拿一倍吗？','翻倍的是额外津贴。','这档 NHS 工资下，符合条件的普通工作日夜间每小时加 30%，周日加 60%。同样的底薪，算上津贴分别是 1.3 倍和 1.6 倍。'],['离医院近，房租贵得值吗？','把省下的公交票也算上。','房租贵 230 英镑，少买一张 84 英镑的月票，实际每月多花 146 英镑。三个周日班多拿的约 172 英镑够补这笔差额。']],
+ tips:[['没人给小费，只能拿 2.13 美元吗？','美国联邦最低工资怎么补？','按本局适用的联邦规则，一个工作周里小费加直接工资达不到每小时 7.25 美元，雇主需要补差额。假设 40 小时都没小费，至少要补 204.80 美元。'],['这桌小费抵得上多久的底薪？','客人花了 400 美元，给 20% 小费。','80 美元相当于约 37.6 小时的现金底薪。这个比较没有把通常收到的小费算进时薪。']],
+ electric:[['去郊区多拿 420 加元，真的赚了吗？','路费和税费都得算。','按本局预留 24% 税费，补贴净增约 319 加元，出行多花 390 加元。每月反而少剩约 71 加元，还多了 30 小时通勤。'],['要用几个月才值得买工具？','买二手花 475 加元。','每月租 95 加元，第五个月打平。继续用到第六个月，买断能少付 95 加元，还没算维修。']],
+ plumber:[['客户付的钱都归水管工吗？','这局你是公司雇员。','你拿的是每小时 38 加元的工资和额外出车补贴。客户给公司的账单还有设备、材料等项目，这局没有把那些钱算进你的工资。'],['跟同城电工比，谁的工资高？','用两份多伦多地区时薪中位数算。','水管工每小时 38 加元，电工 35.91 加元。同样 160 小时，税前差 334.40 加元。']],
+ teacher:[['学生三点半走，老师几点下班？','每个上课日还有两小时的活。',x?'三点半出校门，但每天晚上在家再备课两小时。20 天一共 40 小时，相当于五个八小时工作日。':'五点半出校门，20 天算下来一共留校 40 小时，相当于五个八小时工作日。'],['趁学校放假去旅行贵吗？','用你的工资算一算。','去海边三晚加车票 470 英镑，占月到手工资约 21%。留在家里徒步花 62 英镑，能省 408 英镑。']]
+ }
+ return asItems?book[d.r.id]:qa11(book[d.r.id])
+}
+// A shared Zürich receipt is read-only. It never replaces the reader's local progress.
+let shared11=null
+function storyURL11(d,q='all'){
+ const u=new URL(location.href);u.hash='z-'+d.a.join('')+'-'+q;return u
+}
+function readStory11(hash){
+ const job=/^q-([a-z]+)-([0-2]{3,5})-([0-9.]+)-([01])$/.exec(hash)
+ if(job){
+  const r=roles.find(x=>x.id===job[1]),a=Array.from(job[2],Number),seed=Number(job[3]),i=['bangkok','tokyo'].indexOf(job[1])
+  if(!(seed>=0&&seed<1))return false
+  try{
+   if(!r&&!allowed(i,a))return false
+   const d=r?episode10(r,a,seed):playLife(i,a)
+   if(r?!d.outcome:!d.end)return false
+   const item=(r?moreJobs11(d,true):moreClassic(d,true))[+job[4]]
+   const topic=qa11([item],null,true).replace('<details ','<details open ').replace('你还想知道什么？','朋友分享的问题')
+   openSheet(r?r.place+' · '+r.name:d.city.place+' · '+d.city.name,topic+btn('reader11-'+job[1],'换我来试一次','primary')+btn('close','关闭'))
+   return true
+  }catch{return false}
+ }
+ const match=/^z-([0-2][01][01][0-2][0-2][0-2])-(all|[0-5])$/.exec(hash)
+ if(!match)return false
+ const d=playLife(2,Array.from(match[1],Number))
+ shared11=d
+ const pos=match[2]
+ const qs=questions11(d)
+ const topic=pos==='all'?'':qa11([qs[+pos]],null,true).replace('<details ','<details open ').replace('你还想知道什么？','朋友想让你看看这道题')
+ openSheet('苏黎世 · 朋友的账单','<p>'+summary11(d)+'</p>'+topic+btn('fresh11','我也去苏黎世试试','primary')+btn('close','先看看别的工作'))
+ return true
+}
+async function sendTopic11(index){
+ const d=chapter9||live,job=!!d.r,swiss=!job&&d.i===2
+ const u=new URL(location.href)
+ const item=(job?moreJobs11(d,true):swiss?questions11(d):moreClassic(d,true))[index]
+ const name=job?d.r.id:['bangkok','tokyo'][d.i]
+ u.hash=swiss?storyURL11(d,index).hash:'q-'+name+'-'+d.a.join('')+'-'+(job?d.seed.toFixed(16):'0')+'-'+index
+ const text=(job?d.r.place+' · '+d.r.name:d.city.place+' · '+d.city.name)+'。'+item[0]+' '+item[1]
+ try{
+  if(navigator.share){await navigator.share({text,url:u.href});return}
+  await navigator.clipboard.writeText(text+' '+u.href)
+  const el=stage.querySelector('[data-do="part11-'+index+'"]')
+  if(el)el.textContent='已复制这条问题的链接'
+ }catch(e){if(e.name!=='AbortError'){openSheet('复制链接发给朋友','<p style="overflow-wrap:anywhere" id="url11"></p>');$('#url11').textContent=text+' '+u.href}}
+}
+function handle11(key){
+ if(key.startsWith('reader11-')){
+  if(sheet.open)sheet.close()
+  const id=key.slice(9)
+  if(roles.some(r=>r.id===id))route9('#job-'+id)
+  else route9('#'+id)
+  return true
+ }
+ if(key==='fresh11'){if(sheet.open)sheet.close();route9('#zurich-new');return true}
+ if(key.startsWith('part11-')){sendTopic11(+key.split('-')[1]);return true}
+ if(key.startsWith('sick11-')||key.startsWith('area11-')){
+  const host=sheet.open?sheet:stage,d=sheet.open?shared11:live
+  const node=host.querySelector('[data-do="'+key+'"]')
+  const parent=node.parentElement
+  for(const child of parent.children)child.setAttribute('aria-pressed',String(child===node))
+  parent.nextElementSibling.innerHTML=(key.startsWith('sick')?cost11:house11)(d,+key.split('-')[1])
+  return true
+ }
+ return false
 }
 
 function scene9(type){
@@ -1576,6 +1769,13 @@ function header9(page){
 function top9(){stage.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
 function launch9(motion=false){
  const hash=location.hash.slice(1)
+ if(readStory11(hash))return
+ if(hash==='zurich-new'){
+  history.replaceState(null,'',location.pathname+location.search)
+  if(sheet.open)sheet.close()
+  document.body.dataset.screen='';screen9='';chapter9=null
+  start(2);return
+ }
  if(['zurich','tokyo','bangkok'].includes(hash)){
   const i=['bangkok','tokyo','zurich'].indexOf(hash)
   history.replaceState(null,'',location.pathname+location.search)
@@ -1611,7 +1811,7 @@ function catalog(){
  }).join('')
  stage.innerHTML=`<div class="choose9"><h1>这次做什么工作？</h1>${btn('draw9',icon('repeat',16)+'随机抽一个','draw9')}</div>
  <div class="fil9">${[['rare','特殊经历'],['normal','各地工作'],['old','原版三城']].map(([id,s])=>btn(id+'9',s,filter9===id?'selected9':'')).join('')}</div>
- <button class="jump10" data-do="swiss10"><b>苏黎世 · 便利店店员</b><span>上三休四，还有 4.4 周带薪年假？ →</span></button>
+ <button class="jump10" data-do="swiss10"><b>苏黎世 · 便利店店员</b><span>一周上三天，养老还能攒多少？ →</span></button>
  <div class="grid9">${buttons}</div>
  <div class="end9">${btn(filter9==='rare'?'normal9':'rare9',filter9==='rare'?'再看看另外 11 份工作':'去看看 5 段特殊经历','minor')}</div>`
  top9()
@@ -1654,7 +1854,7 @@ function play9(r,motion=false,scroll=true){
  const o=d.outcome
  const sibling={gold:'crew',crew:'gold',zig:'gold',havana:'zig',andes:'gold',rider:'truck',truck:'rider',clerk:'dev',dev:'clerk',pit:'factory',factory:'pit',nurse:'teacher',teacher:'nurse',electric:'plumber',plumber:'electric',tips:'rider'}[r.id]
  const next=roles.find(x=>x.id===sibling)
- content=`<div class="end"><h1>${o.title}</h1><div class="hint10"><b>${d.verdict}</b></div><p class="intro">${o.body}</p><blockquote>${o.insight}</blockquote>
+ content=`<div class="end"><h1>${o.title}</h1><div class="hint10"><b>${d.verdict}</b></div><p class="intro">${o.body}</p><blockquote>${o.insight}</blockquote>${moreJobs11(d)}
  <div class="endActions">${btn('open-'+next.id,'去'+next.place+'当'+next.name,'primary')}<div class="links">${btn('reroll9','重新玩这一局')+btn('copy9','发给朋友')+btn('draw9','随机重开')}</div></div><p role="status" id="note9"></p></div>`
  }
  stage.innerHTML=`<div class="meta9">${btn('jobs9',icon('back',15)+'选职业')}<span>${r.period}</span></div>${hero}<article class="chapter play">
@@ -1680,7 +1880,7 @@ async function send9(d){
 function action9(key){
  if(key==='close')return false
  if(key==='jobs9'||key==='open9'){if(sheet.open)sheet.close();jobsNav();return true}
- if(key==='swiss10'){route9('#zurich');return true}
+ if(key==='swiss10'){route9('#zurich-new');return true}
  if(key==='old9'){classic9(true);return true}
  if(key==='normal9'||key==='rare9'){route9(key==='normal9'?'#work':'#jobs',true);return true}
  if(key==='draw9'){
@@ -1693,7 +1893,7 @@ function action9(key){
  if(key.startsWith('open-')&&roles.some(r=>r.id===key.slice(5))){route9('#job-'+key.slice(5));return true}
  if(!screen9)return false
  if(key==='map'||key==='journal'){if(screen9==='catalog')classic9(key==='journal');else if(key==='journal')action9('draw9');else jobsNav();return true}
- if(key==='about') {openSheet('关于全球打工重开','<p>这里有 5 段特殊经历和 11 份工作。每局选五次，最后能比较两种选法，再决定要不要改主意。金额按故事里发生的收支计算。部分角色有随机结果，换一局可以试试别的运气。</p><p>故事取材于职业资料和历史报道。具体角色、班表和账单是模拟的，不能代表一座城市或一个国家。每局下方可以查看数据来源。</p><p>进度留在当前浏览器。分享故事只发送题目和网址。</p>'+btn('old9','回到曼谷、东京和苏黎世'));return true}
+ if(key==='about') {openSheet('关于全球打工重开','<p>这里有 5 段特殊经历和 11 份工作。每局选五次，最后能比较两种选法，再决定要不要改主意。金额按故事里发生的收支计算。部分角色有随机结果，换一局可以试试别的运气。</p><p>故事取材于职业资料和历史报道。具体角色、班表和账单是模拟的，不能代表一座城市或一个国家。每局下方可以查看数据来源。</p><p>进度留在当前浏览器。分享单条问题时，链接里会带上这一局的选项和随机结果，方便朋友看到同一份答案。</p>'+btn('old9','回到曼谷、东京和苏黎世'));return true}
  if(!chapter9)return false
  const d=chapter9,r=d.r,state=shelf[r.id]
  if(key==='statement9')statement9(d)
