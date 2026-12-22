@@ -93,14 +93,15 @@ article{width:min(570px,100%);background:var(--card);max-height:89vh;overflow:au
 <section id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden><article><div class="spread"><h2 id="modalTitle"></h2><button class="round" data-go="close" aria-label="关闭">×</button></div><div id="content"></div></article></section>
 <script>
 'use strict'
-const refs={"de": ["https://www.igmetall-bbs.de/fileadmin/user/Dokumente/2025/Quartal_01/TBME24_Ergebnisbroschuere.pdf#page=6", "柏林地区金属工会"], "union": ["https://www.igmetall.de/tarif/tarifrunden/metall-und-elektro/jetzt-gibts-das-tarifliche-zusatzgeld-t-zug", "德国金属工会奖金换假规则"], "au": ["https://au.seek.com/Dump-Truck-Operator-%2B-FIFO-jobs/in-All-Perth-WA", "SEEK · 西澳矿卡招聘"], "au2": ["https://careers.mineralresources.com.au/jobs/heavy-vehicle-fitter-fifo-onslow-wa-australia-2b441af2-2c2e-42ea-861b-ad8d3f9083cb", "西澳矿区招聘与营地待遇"], "super": ["https://www.ato.gov.au/rates/key-superannuation-rates-and-thresholds/?anchor=Superguarantee", "澳洲税务局退休金规则"], "zold": ["https://www.rbz.co.zw/documents/Exchange_Rates/2024/September/RATES_26_SEPTEMBER_2024.pdf#page=1", "津巴布韦央行 · 9月26日"], "zim": ["https://www.rbz.co.zw/documents/Exchange_Rates/2024/September/RATES_27_SEPTEMBER_2024.pdf#page=1", "津巴布韦央行 · 9月27日"], "power": ["https://www.cbsnews.com/news/cuba-blackout-electricity-not-fully-restored-major-power-outage/", "CBS · 2024年10月停电"], "cuba": ["https://eltoque.com/cuba-2024-comer-menos-pagar-mas", "elTOQUE · 2024 古巴食品价格"], "gstudy": ["https://www.lidsen.com/journals/rpse/rpse-02-04-026", "津巴布韦中部省小型金矿调查"], "film": ["https://www.bilibili.com/video/BV17E896RE5G/", "影视飓风 · 非洲淘金"], "pe": ["https://www.ilo.org/es/resource/noticias/cachorreo-el-sistema-con-que-se-explota-laboralmente-los-mineros-en-la", "国际劳工组织 · 秘鲁金矿"], "gang": ["https://www.crisisgroup.org/sites/default/files/294-all-that-glitters-zimbabwe-.pdf#page=19", "国际危机组织 · 矿区冲突"], "ny": ["https://www.nyc.gov/mayors-office/news/2025/04/mayor-adams-full-minimum-pay-rate-app-based-restaurant-delivery-workers-now-in", "纽约市政府 · 2025年外卖报酬"], "nyfaq": ["https://www.nyc.gov/site/dca/workers/workersrights/food-delivery-worker-laws-faqs.page", "纽约市政府计薪问答"], "tip": ["https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa", "美国劳工部 · 小费工资"], "truck": ["https://www.bls.gov/ooh/transportation-and-material-moving/heavy-and-tractor-trailer-truck-drivers.htm", "美国劳工统计局 · 重型卡车司机"], "fmcsa": ["https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations", "美国货运驾驶时限"], "jp": ["https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/chingin/q11.html", "日本厚生劳动省固定加班费问答"], "office": ["https://haken.en-japan.com/shinjukuku/ippanjimu/zaitaku/", "エン派遣 · 新宿办公室招聘"], "tech": ["https://in.indeed.com/career/junior-software-engineer/salaries/Bengaluru--Karnataka", "Indeed · 班加罗尔初级软件工程师"], "clock": ["https://www.timeanddate.com/worldclock/converted.html?p1=179&p2=438", "纽约和班加罗尔时差"], "nhs": ["https://www.nhsemployers.org/articles/pay-scales-202526", "NHS · 2025/26 薪级表"], "night": ["https://www.nhsemployers.org/articles/unsocial-hours-payments", "NHS · 夜间和周日补贴"], "leave": ["https://www.nhsemployers.org/publications/tchandbook", "NHS 年假手册"], "teach": ["https://getintoteaching.education.gov.uk/life-as-a-teacher/pay-and-benefits/teacher-pay", "英国教育部 · 教师薪资"], "teacher": ["https://assets.publishing.service.gov.uk/media/687a6260312ee8a5f0806bb5/School_teachers__pay_and_conditions_document_2025_and_guidance_on_school_teachers__pay_and_conditions.pdf#page=50", "英格兰教师工作条件"], "wire": ["https://www.jobbank.gc.ca/marketreport/wages-occupation/20684/geo9219", "加拿大 Job Bank · 多伦多电工"], "electric": ["https://www.skilledtradesontario.ca/wp-content/uploads/2024/09/Apprenticeship-Programs-Chart-EN-09.06.24.pdf#page=4", "安大略省学徒培训时数"], "pipe": ["https://www.jobbank.gc.ca/marketreport/wages-occupation/4747/22437", "加拿大 Job Bank · 多伦多水管工"], "plumber": ["https://www.skilledtradesontario.ca/trade-information/plumber/", "安大略省水管工资料"], "pay": ["https://dam-api.bfs.admin.ch/hub/api/dam/assets/36195847/master#page=1", "瑞士联邦统计局 · 工资分布"], "norm": ["https://dam-api.bfs.admin.ch/hub/api/dam/assets/36450345/master#page=14", "工资折算方法"], "prop": ["https://data.stadt-zuerich.ch/dataset/bau_hae_preis_stockwerkeigentum_stadtquartier_od5157", "苏黎世市成交数据"], "prem": ["https://www.kkwaedenswil.ch/home/kk/files/Pr%C3%A4mien_2026_KVG_Hausarztversicherung__RS__Kanton_Z%C3%BCrich_Region_1.pdf#page=1", "苏黎世保费表"], "ages": ["https://www.bag.admin.ch/dam/de/sd-web/f8HESC8Hplkf/EFIND2024_d_Franchise_Verteilung_nach_Altersklasse_und_Geschlecht.pdf#page=1", "各年龄段的医保选择"], "med": ["https://www.bag.admin.ch/en/health-insurance-premiums-and-co-payment", "医保自付规则"], "accident": ["https://www.ch.ch/en/retirement/preparing-for-retirement/", "退休后意外险"], "sick": ["https://www.gav-service.ch/gav/705020/version/7/vertrag/13828?date=01.01.2026", "便利店行业协议"], "pen": ["https://faq.bsv.admin.ch/de/berufliche-vorsorge/ich-arbeite-teilzeit-bin-ich-der-beruflichen-vorsorge-versichert", "兼职养老金"], "base": ["https://www.bsv.admin.ch/de/altersvorsorge-beruflichen-vorsorge", "职业养老储蓄规则"], "first": ["https://www.ch.ch/en/work/old-age-pension/oasi/oasi-contributions/", "基本养老保险"], "work": ["https://www.arbeit.swiss/en/jobseekers/insurance-benefits", "失业保险"], "days": ["https://www.arbeit.swiss/api/media/fileservice/sdweb-docs-prod-arbeitswiss-files/files/2026/07/23/c96c36f1-6fa8-4c7d-b828-c982666dffba.pdf#page=15", "领取天数"], "rate": ["https://www.arbeit.swiss/api/media/fileservice/sdweb-docs-prod-arbeitswiss-files/files/2026/06/03/cd4b3cd5-7d5c-4b32-ba68-65eba4075d8a.pdf#page=183", "每日津贴算法"], "hair": ["https://coiffeur-saleh.ch/standorte/shopville-zurich-hb/", "火车站理发店"], "teeth": ["https://www.jkdental.ch/angebot", "JK 洗牙"], "clean": ["https://batmaid.ch/de/plans-overview", "Batmaid 家政"], "id": ["tokyo", "bangkok"], "lc0": ["https://www.hoteljob.in.th/position/129574/", "酒店前台招聘参考"], "lc1": ["https://www.bsrbikeshop.com/motorbike-rentals", "租车行"], "lc2": ["https://kpmg.com/th/en/insights/2026/01/th-tax-news-flash-issue-157.html", "泰国社保"], "lc3": ["https://www.mol.go.th/wp-content/uploads/sites/2/1998/01/Labour_Protection_Act_BE2541.pdf#page=16", "休假规定"], "lc4": ["https://propertyhub.in.th/en/listings/condo-32-sq-m-din-daeng-bangkok-for-850-000---6526316", "32㎡ 挂牌房源"], "lc5": ["https://propertyhub.in.th/en/listings/owner-sale-ideo-sutthisanratchada-1br-34-67-sq-m-24th-floor-fully-furnished-400m-from-mrt-sutthisan---4315670", "地铁旁的公寓"], "lc6": ["https://crew.lawson.co.jp/jobfind-pc/job/Kanto/127269", "罗森新宿门店"], "lc7": ["https://www.keio.co.jp/global/routes/stations/shinjuku/", "京王线票价"], "lc8": ["https://www.lawson.co.jp/sp/recommend/original/detail/1531932_2168.html", "便当"], "lc9": ["https://www.tohotheater.jp/theater/076/price.html", "电影票"], "lc10": ["https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/joken_kankyou_rule.html", "休假规定"], "lc11": ["https://www.gav-service.ch/gav/705020/version/7/vertrag/13828?date=01.01.2026", "行业协议"], "lc12": ["https://www.coop-pronto.ch/de/standorte/zuerich-wehntalerstrasse", "门店"], "lc13": ["https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/steuern-finanzen/steuern/quellensteuer/quellensteuertarif/2026/p208840_QuellensteuerTarif_A_ohne_KS_ENT1.pdf", "预扣税"], "lc14": ["https://www.kkwaedenswil.ch/home/kk/files/Pr%C3%A4mien_2026_KVG_Hausarztversicherung__RS__Kanton_Z%C3%BCrich_Region_1.pdf", "医保"], "lc15": ["https://svazurich.ch/ihr-anliegen/privatpersonen/praemienverbilligung/praemienverbilligung_2026/online-rechner.html", "保费补贴"], "lc16": ["https://www.sbb.ch/en/offers/friends-day-pass-youth", "青年通票"], "lc17": ["https://budgetberatung.ch/fileadmin/budgetberatung.ch/Downloads/DE/RL_BB_mit_WZ/25_26_BB_Einzelperson_mW.pdf", "个人预算"], "lc18": ["https://www.coop.ch/de/lebensmittel/vorraete/grundnahrungsmittel/teigwaren/spaghetti/prix-garantie-spaghetti/p/7362486", "意面"], "lc19": ["https://www.ubereats.com/ch-de/store/la-puro-pizza/tOiLpTqoRNyuQHxhWoR9Ig", "披萨"], "ig": ["https://www.igmetall.de/tarif/tarifrunden/metall-und-elektro/tarifliches-zusatzgeld-oder-acht-freie-tage", "德国金属工会 · 工时和奖金换假"], "child": ["https://www.arbeitsagentur.de/familie-und-kinder/infos-rund-um-kindergeld/kindergeld-anspruch-hoehe-dauer", "德国就业局 · 儿童津贴"], "berlin": ["https://www.berlin.de/tourismus/infos/1887651-1721039-feiertage-schulferien.html", "柏林公共假期"], "cn5": ["https://know.12348.gov.cn/s/relate/?qid=5c207a4c36aec52ac4b1b002", "国内年假"], "nhs26": ["https://www.nhsemployers.org/articles/pay-scales-202627", "NHS 2026/27 薪级"], "teacherPen": ["https://educationhub.blog.gov.uk/2022/11/teachers-pensions-what-you-need-to-know/", "英国教师养老金"], "pensionUK": ["https://www.nhsbsa.nhs.uk/employee-section/understanding-your-statement/pension", "NHS 养老金"], "informal": ["https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40africa/%40ro-abidjan/%40sro-harare/documents/publication/wcms_619740.pdf#page=18", "国际劳工组织 · 津巴布韦非正规就业"], "goldData": ["https://annalsofglobalhealth.org/articles/3621/files/submission/proof/3621-1-14850-1-10-20220315.pdf#page=6", "2020矿工调查 · 第6页"], "deductible": ["https://www.bag.admin.ch/en/health-insurance-optional-deductibles", "瑞士医保自付额"], "ig2": ["https://www.igmetall.de/en/dam/jcr%3A4fbe0571-c39b-4e63-b6be-30fa496b979f/20261104_DFI_Broschuere_2026_2027_final.703453039677fe8f4ca0842de2a258e0.pdf#page=33", "工会缩短工时资格"], "cn": ["https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/ldgx/content/post_12097737.html", "国内制度工作日"], "thaiRoom": ["https://www.renthub.in.th/วินเนอร์-อพาทเมนต์-ประชาสงเคราะห์14แยก14-กดเลื่อนขวาดูรูปภาพ", "曼谷挂牌房源 "], "jp1": ["https://suumo.jp/chintai/jnc_000083410856/", "东京挂牌房源 1"], "jp2": ["https://suumo.jp/chintai/jnc_000111381668/", "东京挂牌房源 2"], "jp3": ["https://suumo.jp/chintai/jnc_000109819662/", "东京挂牌房源 3"], "zh1": ["https://wg27.wgzimmer.ch/wg-zimmer/zuerich/8046-zuerich-d8b3ca8a.html", "苏黎世挂牌房源 1"], "zh2": ["https://www.immoscout24.ch/mieten/4003636398", "苏黎世挂牌房源 2"], "cookCU": ["https://ufdcimages.uflib.ufl.edu/UF/00/09/89/42/01206/04-06-2024.pdf#page=2", "2024年4月 · 奥尔金国企厨师招聘，第2页"], "taxCU": ["https://www.cibercuba.com/s/gacetaoficial/resolucion-41-de-2023-de-ministerio-de-finanzas-y-precios", "古巴工资社保和个税规则 · 第41号决议"], "pesosCU": ["https://www.cibercuba.com/noticias/2024-10-19-u1-e207888-s27061-nid290416-divisas-mantiene-estables-tras-colapso-sistema", "2024年10月19日 · 民间兑换行情"], "hort": ["https://familienportal.berlin.de/artikel/ganztagsbetreuung-fuer-berliner-grundschulkinder", "柏林家庭服务网 · 假期托管时段和申请"], "berlinSchool": ["https://www.berlin.de/sen/bildung/schule/bildungswege/grundschule/start_ins_schulleben_einfache_sprache.pdf#page=12", "柏林教育部门 · 小学一至三年级免费托管"], "leaveDE": ["https://www.gesetze-im-internet.de/burlg/__9.html", "德国联邦休假法第9条 · 年假期间生病"]}
+const refs={"de": ["https://www.igmetall-bbs.de/fileadmin/user/Dokumente/2025/Quartal_01/TBME24_Ergebnisbroschuere.pdf#page=6", "柏林地区金属工会"], "union": ["https://www.igmetall.de/tarif/tarifrunden/metall-und-elektro/jetzt-gibts-das-tarifliche-zusatzgeld-t-zug", "德国金属工会奖金换假规则"], "au": ["https://au.seek.com/Dump-Truck-Operator-%2B-FIFO-jobs/in-All-Perth-WA", "SEEK · 西澳矿卡招聘"], "au2": ["https://careers.mineralresources.com.au/jobs/heavy-vehicle-fitter-fifo-onslow-wa-australia-2b441af2-2c2e-42ea-861b-ad8d3f9083cb", "西澳矿区招聘与营地待遇"], "super": ["https://www.ato.gov.au/rates/key-superannuation-rates-and-thresholds/?anchor=Superguarantee", "澳洲税务局退休金规则"], "zold": ["https://www.rbz.co.zw/documents/Exchange_Rates/2024/September/RATES_26_SEPTEMBER_2024.pdf#page=1", "津巴布韦央行 · 9月26日"], "zim": ["https://www.rbz.co.zw/documents/Exchange_Rates/2024/September/RATES_27_SEPTEMBER_2024.pdf#page=1", "津巴布韦央行 · 9月27日"], "power": ["https://www.cbsnews.com/news/cuba-blackout-electricity-not-fully-restored-major-power-outage/", "CBS · 2024年10月停电"], "cuba": ["https://eltoque.com/cuba-2024-comer-menos-pagar-mas", "elTOQUE · 2024 古巴食品价格"], "gstudy": ["https://www.lidsen.com/journals/rpse/rpse-02-04-026", "津巴布韦中部省小型金矿调查"], "film": ["https://www.bilibili.com/video/BV17E896RE5G/", "影视飓风 · 非洲淘金"], "pe": ["https://www.ilo.org/es/resource/noticias/cachorreo-el-sistema-con-que-se-explota-laboralmente-los-mineros-en-la", "国际劳工组织 · 秘鲁金矿"], "gang": ["https://www.crisisgroup.org/sites/default/files/294-all-that-glitters-zimbabwe-.pdf#page=19", "国际危机组织 · 矿区冲突"], "ny": ["https://www.nyc.gov/mayors-office/news/2025/04/mayor-adams-full-minimum-pay-rate-app-based-restaurant-delivery-workers-now-in", "纽约市政府 · 2025年外卖报酬"], "nyfaq": ["https://www.nyc.gov/site/dca/workers/workersrights/food-delivery-worker-laws-faqs.page", "纽约市政府计薪问答"], "tip": ["https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa", "美国劳工部 · 小费工资"], "truck": ["https://www.bls.gov/ooh/transportation-and-material-moving/heavy-and-tractor-trailer-truck-drivers.htm", "美国劳工统计局 · 重型卡车司机"], "fmcsa": ["https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations", "美国货运驾驶时限"], "jp": ["https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/chingin/q11.html", "日本厚生劳动省固定加班费问答"], "office": ["https://haken.en-japan.com/shinjukuku/ippanjimu/zaitaku/", "エン派遣 · 新宿办公室招聘"], "tech": ["https://in.indeed.com/career/junior-software-engineer/salaries/Bengaluru--Karnataka", "Indeed · 班加罗尔初级软件工程师"], "clock": ["https://www.timeanddate.com/worldclock/converted.html?p1=179&p2=438", "纽约和班加罗尔时差"], "nhs": ["https://www.nhsemployers.org/articles/pay-scales-202526", "NHS · 2025/26 薪级表"], "night": ["https://www.nhsemployers.org/articles/unsocial-hours-payments", "NHS · 夜间和周日补贴"], "leave": ["https://www.nhsemployers.org/publications/tchandbook", "NHS 年假手册"], "teach": ["https://getintoteaching.education.gov.uk/life-as-a-teacher/pay-and-benefits/teacher-pay", "英国教育部 · 教师薪资"], "teacher": ["https://assets.publishing.service.gov.uk/media/687a6260312ee8a5f0806bb5/School_teachers__pay_and_conditions_document_2025_and_guidance_on_school_teachers__pay_and_conditions.pdf#page=50", "英格兰教师工作条件"], "wire": ["https://www.jobbank.gc.ca/marketreport/wages-occupation/20684/geo9219", "加拿大 Job Bank · 多伦多电工"], "electric": ["https://www.skilledtradesontario.ca/wp-content/uploads/2024/09/Apprenticeship-Programs-Chart-EN-09.06.24.pdf#page=4", "安大略省学徒培训时数"], "pipe": ["https://www.jobbank.gc.ca/marketreport/wages-occupation/4747/22437", "加拿大 Job Bank · 多伦多水管工"], "plumber": ["https://www.skilledtradesontario.ca/trade-information/plumber/", "安大略省水管工资料"], "pay": ["https://dam-api.bfs.admin.ch/hub/api/dam/assets/36195847/master#page=1", "瑞士联邦统计局 · 工资分布"], "norm": ["https://dam-api.bfs.admin.ch/hub/api/dam/assets/36450345/master#page=14", "工资折算方法"], "prop": ["https://data.stadt-zuerich.ch/dataset/bau_hae_preis_stockwerkeigentum_stadtquartier_od5157", "苏黎世市成交数据"], "prem": ["https://www.kkwaedenswil.ch/home/kk/files/Pr%C3%A4mien_2026_KVG_Hausarztversicherung__RS__Kanton_Z%C3%BCrich_Region_1.pdf#page=1", "苏黎世保费表"], "ages": ["https://www.bag.admin.ch/dam/de/sd-web/f8HESC8Hplkf/EFIND2024_d_Franchise_Verteilung_nach_Altersklasse_und_Geschlecht.pdf#page=1", "各年龄段的医保选择"], "med": ["https://www.bag.admin.ch/en/health-insurance-premiums-and-co-payment", "医保自付规则"], "accident": ["https://www.ch.ch/en/retirement/preparing-for-retirement/", "退休后意外险"], "sick": ["https://www.gav-service.ch/gav/705020/version/7/vertrag/13828?date=01.01.2026", "便利店行业协议"], "pen": ["https://faq.bsv.admin.ch/de/berufliche-vorsorge/ich-arbeite-teilzeit-bin-ich-der-beruflichen-vorsorge-versichert", "兼职养老金"], "base": ["https://www.bsv.admin.ch/de/altersvorsorge-beruflichen-vorsorge", "职业养老储蓄规则"], "first": ["https://www.ch.ch/en/work/old-age-pension/oasi/oasi-contributions/", "基本养老保险"], "work": ["https://www.arbeit.swiss/en/jobseekers/insurance-benefits", "失业保险"], "days": ["https://www.arbeit.swiss/api/media/fileservice/sdweb-docs-prod-arbeitswiss-files/files/2026/07/23/c96c36f1-6fa8-4c7d-b828-c982666dffba.pdf#page=15", "领取天数"], "rate": ["https://www.arbeit.swiss/api/media/fileservice/sdweb-docs-prod-arbeitswiss-files/files/2026/06/03/cd4b3cd5-7d5c-4b32-ba68-65eba4075d8a.pdf#page=183", "每日津贴算法"], "hair": ["https://coiffeur-saleh.ch/standorte/shopville-zurich-hb/", "火车站理发店"], "teeth": ["https://www.jkdental.ch/angebot", "JK 洗牙"], "clean": ["https://batmaid.ch/de/plans-overview", "Batmaid 家政"], "id": ["tokyo", "bangkok"], "lc0": ["https://www.hoteljob.in.th/position/129574/", "酒店前台招聘参考"], "lc1": ["https://www.bsrbikeshop.com/motorbike-rentals", "租车行"], "lc2": ["https://kpmg.com/th/en/insights/2026/01/th-tax-news-flash-issue-157.html", "泰国社保"], "lc3": ["https://www.mol.go.th/wp-content/uploads/sites/2/1998/01/Labour_Protection_Act_BE2541.pdf#page=16", "休假规定"], "lc4": ["https://propertyhub.in.th/en/listings/condo-32-sq-m-din-daeng-bangkok-for-850-000---6526316", "32㎡ 挂牌房源"], "lc5": ["https://propertyhub.in.th/en/listings/owner-sale-ideo-sutthisanratchada-1br-34-67-sq-m-24th-floor-fully-furnished-400m-from-mrt-sutthisan---4315670", "地铁旁的公寓"], "lc6": ["https://crew.lawson.co.jp/jobfind-pc/job/Kanto/127269", "罗森新宿门店"], "lc7": ["https://www.keio.co.jp/global/routes/stations/shinjuku/", "京王线票价"], "lc8": ["https://www.lawson.co.jp/sp/recommend/original/detail/1531932_2168.html", "便当"], "lc9": ["https://www.tohotheater.jp/theater/076/price.html", "电影票"], "lc10": ["https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/joken_kankyou_rule.html", "休假规定"], "lc11": ["https://www.gav-service.ch/gav/705020/version/7/vertrag/13828?date=01.01.2026", "行业协议"], "lc12": ["https://www.coop-pronto.ch/de/standorte/zuerich-wehntalerstrasse", "门店"], "lc13": ["https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/steuern-finanzen/steuern/quellensteuer/quellensteuertarif/2026/p208840_QuellensteuerTarif_A_ohne_KS_ENT1.pdf", "预扣税"], "lc14": ["https://www.kkwaedenswil.ch/home/kk/files/Pr%C3%A4mien_2026_KVG_Hausarztversicherung__RS__Kanton_Z%C3%BCrich_Region_1.pdf", "医保"], "lc15": ["https://svazurich.ch/ihr-anliegen/privatpersonen/praemienverbilligung/praemienverbilligung_2026/online-rechner.html", "保费补贴"], "lc16": ["https://www.sbb.ch/en/offers/friends-day-pass-youth", "青年通票"], "lc17": ["https://budgetberatung.ch/fileadmin/budgetberatung.ch/Downloads/DE/RL_BB_mit_WZ/25_26_BB_Einzelperson_mW.pdf", "个人预算"], "lc18": ["https://www.coop.ch/de/lebensmittel/vorraete/grundnahrungsmittel/teigwaren/spaghetti/prix-garantie-spaghetti/p/7362486", "意面"], "lc19": ["https://www.ubereats.com/ch-de/store/la-puro-pizza/tOiLpTqoRNyuQHxhWoR9Ig", "披萨"], "ig": ["https://www.igmetall.de/tarif/tarifrunden/metall-und-elektro/tarifliches-zusatzgeld-oder-acht-freie-tage", "德国金属工会 · 工时和奖金换假"], "child": ["https://www.arbeitsagentur.de/familie-und-kinder/infos-rund-um-kindergeld/kindergeld-anspruch-hoehe-dauer", "德国就业局 · 儿童津贴"], "berlin": ["https://www.berlin.de/tourismus/infos/1887651-1721039-feiertage-schulferien.html", "柏林公共假期"], "cn5": ["https://know.12348.gov.cn/s/relate/?qid=5c207a4c36aec52ac4b1b002", "国内年假"], "nhs26": ["https://www.nhsemployers.org/articles/pay-scales-202627", "NHS 2026/27 薪级"], "teacherPen": ["https://educationhub.blog.gov.uk/2022/11/teachers-pensions-what-you-need-to-know/", "英国教师养老金"], "pensionUK": ["https://www.nhsbsa.nhs.uk/employee-section/understanding-your-statement/pension", "NHS 养老金"], "informal": ["https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40africa/%40ro-abidjan/%40sro-harare/documents/publication/wcms_619740.pdf#page=18", "国际劳工组织 · 津巴布韦非正规就业"], "goldData": ["https://annalsofglobalhealth.org/articles/3621/files/submission/proof/3621-1-14850-1-10-20220315.pdf#page=6", "2020矿工调查 · 第6页"], "deductible": ["https://www.bag.admin.ch/en/health-insurance-optional-deductibles", "瑞士医保自付额"], "ig2": ["https://www.igmetall.de/en/dam/jcr%3A4fbe0571-c39b-4e63-b6be-30fa496b979f/20261104_DFI_Broschuere_2026_2027_final.703453039677fe8f4ca0842de2a258e0.pdf#page=33", "工会缩短工时资格"], "cn": ["https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/ldgx/content/post_12097737.html", "国内制度工作日"], "thaiRoom": ["https://www.renthub.in.th/วินเนอร์-อพาทเมนต์-ประชาสงเคราะห์14แยก14-กดเลื่อนขวาดูรูปภาพ", "曼谷挂牌房源 "], "jp1": ["https://suumo.jp/chintai/jnc_000083410856/", "东京挂牌房源 1"], "jp2": ["https://suumo.jp/chintai/jnc_000111381668/", "东京挂牌房源 2"], "jp3": ["https://suumo.jp/chintai/jnc_000109819662/", "东京挂牌房源 3"], "zh1": ["https://wg27.wgzimmer.ch/wg-zimmer/zuerich/8046-zuerich-d8b3ca8a.html", "苏黎世挂牌房源 1"], "zh2": ["https://www.immoscout24.ch/mieten/4003636398", "苏黎世挂牌房源 2"], "cookCU": ["https://ufdcimages.uflib.ufl.edu/UF/00/09/89/42/01206/04-06-2024.pdf#page=2", "2024年4月 · 奥尔金国企厨师招聘，第2页"], "taxCU": ["https://www.cibercuba.com/s/gacetaoficial/resolucion-41-de-2023-de-ministerio-de-finanzas-y-precios", "古巴工资社保和个税规则 · 第41号决议"], "pesosCU": ["https://www.cibercuba.com/noticias/2024-10-19-u1-e207888-s27061-nid290416-divisas-mantiene-estables-tras-colapso-sistema", "2024年10月19日 · 民间兑换行情"], "hort": ["https://familienportal.berlin.de/artikel/ganztagsbetreuung-fuer-berliner-grundschulkinder", "柏林家庭服务网 · 假期托管时段和申请"], "berlinSchool": ["https://www.berlin.de/sen/bildung/schule/bildungswege/grundschule/start_ins_schulleben_einfache_sprache.pdf#page=12", "柏林教育部门 · 小学一至三年级免费托管"], "leaveDE": ["https://www.gesetze-im-internet.de/burlg/__9.html", "德国联邦休假法第9条 · 年假期间生病"], "paidJP": ["https://www.check-roudou.mhlw.go.jp/qa/roudousya/yukyu/q1.html", "日本厚生劳动省带薪休假问答"]}
 const jobs=[]
 function job(id,place,role,art,hook,unit,rate,refs,note,play){
  const [country,city]=place.split(' ')
  jobs.push({id,country,city,role,art,hook,unit,rate,refs:refs.split(' '),note,play})
 }
 const round=x=>Math.round((x+1e-9)*100)/100
-const num=x=>round(x).toLocaleString('zh-CN',{maximumFractionDigits:2})
+const moneyFormat=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2})
+const num=x=>moneyFormat.format(round(x))
 const pct=(a,b)=>Math.round(100*a/b)+'%'
 const schedule=['上五休二','上四休三','上三休四']
 const opt=(name,desc='',amount='')=>({name,desc,amount})
@@ -354,6 +355,713 @@ job('andes','秘鲁 拉林科纳达','金矿工人','andes','白干25天，换3�
  d.head('带上山的积蓄',360,['你到了安第斯山脉的一座金矿小镇。','矿主不开月薪。先给他干25天，接下来3天，挖出来的归你。'])
  add('原有积蓄',360,'opening')
  const x=yield ask('山上有两份活，你干哪份？','两份活都干28天。',[opt('在仓库搬货',`每天结清${m(32)}。`,m(896)),opt('跟矿队挖金','前25天没有工钱。最后3天，挖多少拿多少。')])
+ say(x?'接下来25天没有收入，你得靠带来的钱过日子。':'搬货每天都有钱拿。旁边的矿工要等到第26天，才开始给自己干。')
+ const h=yield ask('这28天住哪儿？','先付28天的房钱，包三餐。',[opt('住矿场宿舍','步行5分钟。',m(320)),opt('和老乡挤一间','单程35分钟。',m(245))])
+ pay('28天吃住',h?245:320)
+ if(!x)add('前14天工钱',448)
+ say(`付完吃住，${x?'手里只剩'+m(d.balance):'搬货的工钱每天都能拿到'}。${h?'每天来回多走一小时，28天省了'+m(75)+'。':''}`)
+ const boots=yield ask('第14天，靴子开胶了，换哪双？','两双都符合矿场要求。没换好不能开工。',[opt('租到下山那天','下回还得再租。',m(15)),opt('买双二手的','下次上山接着穿。',m(35))])
+ pay('工作靴',boots?35:15)
+ say(`${x?'第25天收工，你兜里只剩'+m(d.balance)+'。明天起挖到的才归你。':'第25天收工，你已经挣了'+m(800)+'。矿队的人还没领到钱。'}`)
+ if(!x)add('接下来11天工钱',352)
+ const raw=[105,670,1480][Math.floor(d.rand()*3)]
+ say(`到了第28天。${x?'三天的收成全装进了袋子，里面有多少金子还不知道。':'你又领了最后三天的工钱。旁边的矿工托你把矿石带下山。'}`)
+ if(!x)add('最后三天工钱',96)
+ const y=yield ask(x?'有人出钱收这袋矿石，卖不卖？':'帮这一趟忙，报酬怎么算？','送去加工要先从卖金的钱里扣掉'+m(40)+'。',x?[opt('现在卖','不管含多少金子，对方都照付。',m(420)),opt('自己送去加工','卖完金子再结账。')]:[opt('收一笔跑腿费','今天就拿到。',m(32)),opt('拿卖金净收入的5%','跟矿工一起等结果。')])
+ const income=x?(y?raw-40:420):(y?(raw-40)*.05:32)
+ add(x?'矿石收入':'跑腿费',income)
+ const alt=x?y?420:raw-40:y?32:(raw-40)*.05
+ say(`这袋矿石炼出的金子值${m(raw)}。你拿到${m(income)}，比另一种结法${d.signed(income-alt)}。`)
+ const bus=yield ask('末班车快开了，今天下山吗？',`现在手里有${m(d.balance)}，包括出发时带来的钱。`,[opt('赶今天的车','今晚到家。',m(48)),opt('再住一晚','明天搭亲戚的车，晚一天回家。',m(20))])
+ pay(bus?'多住一晚':'下山车票',bus?20:48)
+ qa('真有人先白干25天吗？','有。国际劳工组织采访过当地工人。按受访者的说法，有人先为矿主干25天，再用3到5天给自己挖。')
+ qa('矿石要卖多少钱才能赶上搬货？',`给自己挖的3天，扣完加工费，平均每天至少得挣${m(896/3)}，才抵得上28天搬货的工资。`)
+ qa('算上来时的钱，手里还有多少？','你原来有'+m(360)+'。加上这趟赚的、扣掉吃住、靴子和下山的花费，手里有'+m(d.balance)+'。')
+ return d.end(`你${x?'给矿主干了25天，给自己干了3天':'搬了28天货，又帮人带了一趟矿石'}。最后这笔钱拿到${m(income)}。`,`${bus?"晚一天到家，省了"+m(28)+"。":"你赶上了末班车。"}${x?"这28天，跟搬货比你"+d.signed(income-896):"光搬货就挣了"+m(896)}。`,'这趟扣掉开销',d.balance-360)
+})
+
+job('bangkok','泰国 曼谷','酒店前台',0,'一个月的摩托车租金，跟房租差多少？','泰铢',3680/18000,'lc0 lc1 lc2 lc3 thaiRoom',
+'工资、房租、换班补贴和车票是剧情估价。按每月上班26天、生活30天算。空调按平均功率0.6千瓦、房东报价每度8泰铢估算。押金按房租一个月和车行约定计算。',function*(d){
+ const {m,ask,qa,say,pay}=d
+ standard(d,18000,['每天工作8小时，单休。员工食堂每天管午饭。','干满一年，有6天带薪年假。工资已扣个人社保'+m(875)+'。'])
+ const r=yield ask('每月房租，你愿意花多少？','这三套房都有独立卫生间。签约时还要交一个月房租当押金。',[
+ opt('夜市旁的单间','18㎡，有空调，不能用燃气灶。骑摩托车25分钟到酒店。',m(3500)),
+ opt('轻轨站旁的公寓','28㎡，楼下有泳池。算上走路，单程20分钟。',m(7000)),
+ opt('酒店旁的公寓','35㎡，有健身房。走路10分钟就能上班。',m(11000))])
+ const rent=[3500,7000,11000][r]
+ pay('房租',rent);pay('住房押金',rent,'hold')
+ say(`房租占工资的${pct(rent,18000)}。签约时连押金一起付了${m(2*rent)}。${r?"":"一个月上26天班，干约5天就够交房租。"}`)
+ let ride='走路',mins=10
+ if(r!==2){
+  const t=yield ask('明天上早班，你怎么去酒店？','下面是一个月的费用。',[
+   opt('坐公交',`单程${r?40:50}分钟，早高峰容易堵车。`,m(780)),
+   opt('租摩托车',`单程${r?20:25}分钟。含油费，另交${m(4500)}押金。`,m(3000)),
+   r?opt('坐轻轨','单程20分钟，不用找地方停车。',m(1000)):opt('坐摩的','巷口上车，单程25分钟。',m(3640))])
+  mins=(r?20:25)*(t?1:2);ride=['坐公交','骑摩托车',r?'坐轻轨':'坐摩的'][t]
+  if(t===1){
+   pay('摩托车租金',2500);pay('油费',500);pay('租车押金',4500,'hold')
+   say(`二手雅马哈月租${m(2500)}，加上油钱共${m(3000)}。`+(r?`比坐轻轨多花${m(2000)}，单程一样要20分钟。`:`算上油钱，只比房租少${m(500)}。`))
+  }else{
+   pay('车费',t?(r?1000:3640):780)
+   say(t?(r?`比坐公交多花${m(220)}，每天少坐40分钟车。`:`一个月的车费比房租还贵${m(140)}。`):`每天来回${mins*2}分钟。这个月光坐车就花了约${Math.round(mins*52/60)}小时。`)
+  }
+ }
+ const ac=yield ask('晚上睡觉，空调开多久？',`房东收的电费是每度${m(8)}。照这样用一个月，光是降温就要花这么多钱。`,[
+ opt('只吹风扇','开一整晚。',m(78)),opt('空调开两小时','睡前开，定时关。',m(288)),opt('空调开到天亮','每晚开8小时。',m(1152))])
+ pay('风扇或空调用电',[78,288,1152][ac])
+ say(ac===2?`睡了一整月的凉快觉。光空调费就要花掉约两天的工资。`:`跟整晚开空调比，一个月省下${m(ac?864:1074)}。`)
+ const f=yield ask('酒店管午饭，早晚两顿怎么吃？',`路边摊的烤肉糯米饭加一份打抛猪肉饭，大约${m(75)}。每月还要留${m(780)}付其他水电、话费和日用品。`,[
+ opt('每天吃路边摊','早饭在巷口买，下班去夜市。',m(2250)),opt('休息日下馆子','平时吃路边摊，休息日和同事吃火锅。',m(3720)),opt('下班点外卖','轮到晚班也能吃顿热饭。',m(5870))])
+ pay('吃饭',[2250,3720,5870][f]);pay('其他水电、话费和日用品',780)
+ const normal=d.balance+d.deposit
+ say(`平时一个月${normal<0?'还差':'能剩'}${m(normal)}。${normal<0?'这还没算押金。':'押金另算。'}`)
+ const cover=yield ask('同事想换两个周日，你愿意吗？','你平时周日休息。这个月有两个周日缺人，酒店愿意给换班的人发补贴，改成周二休。',[
+  opt('换，两天都来','还是单休，补贴到手。','多拿'+m(900)),opt('不换','每个周日都能跟家人一起吃饭。')])
+ if(!cover)d.add('这次换班补贴',900,'once')
+ say(cover?'你保住了周日。酒店来客最多的那两天，同事去顶班了。':`多拿的${m(900)}，够在路边摊吃${900/75}天早晚饭。下月恢复周日休。`)
+ const trip=yield ask('下个月干满一年，打算怎么休这6天年假？','酒店同意下个月每周日休息。请周一到周六，连上前后两个周日，就能休8天。',[opt('连休8天，坐车回老家','现在买往返车票，6天年假用完。',m(960)),opt('分6次请周六','能凑出6个双休，留在曼谷。','免费')])
+ if(!trip)pay('回家往返车票',960,'once')
+ const net=round(normal)
+ d.year=round(12*net-d.once)
+ qa('押金什么时候能拿回来？',`租房${ride==='骑摩托车'?'和租车':''}一共押了${m(d.deposit)}。这笔钱现在不能花。按合同退租、结清欠费且没有损坏时，才按约退回。入住这个月单靠工资${d.balance<0?'还差':'还剩'}${m(d.balance)}。`)
+ qa('单休的人请6天假，能歇多久？','如果前后两个休息日都排在周日，周一到周六请假，就能连休8天。')
+ qa('这份工资扣过社保了吗？',`扣过了。按2026年这份正式工作的缴费上限算，个人每月交${m(875)}，工资到账后不用再扣一次。`)
+ return d.end(`你在酒店上班，单休。住在${['夜市旁18㎡的单间','轻轨旁带泳池的公寓','酒店旁35㎡的公寓'][r]}，${ride}上班，单程${mins}分钟。${['每天吃路边摊','休息日下馆子','下班常点外卖'][f]}，${['晚上只吹风扇','晚上只开两小时空调','空调开到天亮'][ac]}。`,`${trip?"你把年假拆成了6个双休。":"你请了6天假，回家待8天。"}平时每月${net<0?'还差':'能剩'}${m(net)}，全年${d.year<0?"还差":"能存"}${m(d.year)}。押金${m(d.deposit)}单独算。`,'本月不算押金',net-d.once)
+})
+
+job('clerk','日本 东京','公司文员','office','月薪低的那家公司，加班几小时就能反超？','日元',.0418,'jp office lc10',
+'两份虚构聘书用每小时2500日元估算普通工作日加班，固定部分覆盖前16小时。到手按示例基准和增量的81%估算。通勤、聚餐和打车为情境价格。',function*(d){
+ const {ask,m,add,pay,say,qa}=d
+ d.head('第一家公司给的税前月薪',288600,['你在新宿找到两份文员工作。朝九晚六，午休一小时，双休。','每周能在家办公两天，通勤车费公司报销。'])
+ const x=yield ask('签哪份合同？',`两家加班一小时都按${m(2500)}算，区别在于什么时候开始另给钱。`,[opt('月薪高，含16小时加班费','不加班也照发。',m(288600)),opt('底薪低，从第一小时算钱','加一小时，多拿一小时的钱。',m(270000))])
+ const gross=x?310000:288600,net=235000+Math.round((gross-288600)*.81)
+ add('扣税和社保后工资',net)
+ say(`月底对账，8天都晚走两小时。加班16小时后，底薪低的公司税前反而多发${m(21400)}。你到手约${m(net)}。`)
+ const overtime=yield ask('已经加了16小时，客户又要改一张表。今晚做吗？',`主管说可以明早上班再做。今晚留下来得加两小时，两家公司都得另付${m(5000)}。`,[
+  opt('今晚做完','晚上8点走，到手多拿约'+m(4050)+'。'),opt('明早上班再做','今天6点走，不用再加班。')])
+ if(!overtime)add('另加两小时到手',4050)
+ say(overtime?`你准时下班。这个月一共加了16小时班，到手${m(net)}。`:`第17个小时开始，两家都另算钱了。你这个月到手${m(net+4050)}。`)
+ const h=yield ask('每周只去公司三天，搬远一点吗？','按四周算，只需要去12次。',[opt('住新宿','走路15分钟，错过末班车也能回家。',m(96000)),opt('住郊区','电车40分钟，全程单趟55分钟。',m(68000))])
+ pay('房租',h?68000:96000)
+ say(h?'每月省下'+m(28000)+'，多花16小时通勤。':'一个月花6小时通勤。郊区的同事要花22小时。')
+ const f=yield ask('对账那几晚，晚饭怎么吃？','水电、燃气和手机费另付'+m(14400)+'。',[opt('提前做饭','晚上在公司热便当。',m(22800)),opt('下班再吃','跟同事去吃拉面。',m(37000))])
+ pay('三餐',f?37000:22800);pay('水电燃气和手机',14400)
+ say('月底部门聚餐，你已经付了'+m(4500)+'。同事还想去唱歌。');pay('聚餐',4500)
+ const y=yield ask('晚上11点半了，还去唱歌吗？',h?'再待一小时就没电车了。公司只报销上班路费。':'家就在附近，走路就能回去。',[opt('现在回家',h?'赶末班电车。':'走路15分钟。'),opt('再唱一小时',h?'含打车费'+m(12000)+'。':'只用付唱歌的钱。',m(3300+h*12000))])
+ if(y)pay('唱歌及返程',3300+h*12000)
+ qa('工资里已经含了加班费，多出来的小时呢？','超过固定加班费涵盖的金额，公司仍要补差。签约时要看清基本工资、包含的小时数和金额。')
+ qa('每月加班多久，第二份工资才更高？','按这里的时薪，第8小时就反超了。每月只加7小时的话，选第一家更划算。')
+ qa('在家办公能省多少时间？',`每周少跑两趟，一个月省下约${Math.round(8*2*(h?55:15)/60)}小时通勤。`)
+ return d.end(`你选了${x?'加班另算':'含16小时加班费'}的合同，住在${h?'郊区':'新宿'}。聚餐后${y?'又去唱了歌':'直接回家'}。`,`同样加班${overtime?16:18}小时，换成另一份合同，你会${d.signed(x?-17334:17334)}。`)
+})
+
+job('crew','津巴布韦 矿区小镇','临时搬运工','crew','出门前先给钱的临时工，到了才知道要干什么。','美元',7.14,'gang informal',
+'借鉴矿区招工和暴力冲突报道。人物、工钱、回程与合同为虚构的一周。',function*(d){
+ const {m,ask,qa,say,add,pay}=d
+ d.head('身上只有',45,['再过一周，房东就要来收'+m(36)+'房租。','你没有固定工资。仓库卸货一天给'+m(12)+'，矿上开价高得多。'])
+ add('原有积蓄',45,'opening')
+ const x=yield ask('今天跟谁去？','熟人说矿上缺人，具体干什么到了才知道。',[opt('给仓库卸货','干8小时，收工结清。',m(12)),opt('坐车去矿上',`说好一天${m(45)}，上车先给${m(15)}。`)])
+ add(x?'预付的钱':'卸货工钱',x?15:12)
+ say(x?'到了才知道，两伙人争矿，对方叫你来帮忙打架。你和工友都没去。':'你领到了工钱。去了矿区的朋友说，对方让他们帮忙打架，他们已经退回车站。')
+ const wait=yield ask(x?'工头说回来再给钱，等他来吗？':'仓库还缺人，你要留下来吗？',x?`工头只给了${m(15)}，还差${m(30)}。先回车站能赶上免费班车。`:'再卸两小时货能多领一笔钱，今晚就得晚点回去。',x?[opt('现在去赶班车','你能免费回城，工友还没赶到。'),opt('在车站等工头结账','错过班车就得自己买票。')]:[opt('准时走','晚上留给家里。'),opt('再干两小时','今天一起结清。','多拿'+m(4))])
+ if(!x&&wait)add('加班卸货',4)
+ say(x?wait?'等到天黑，工头没来。末班车还在售票。':'你回城了，工友还在车站。':wait?'你今天干了10小时，工钱一共'+m(16)+'。':'你今天干了8小时，工钱已经结清。')
+ const both=x&&wait
+ const h=yield ask(both?'工友没钱买票，你们怎么回来？':'朋友缺回程车费，你能帮上忙吗？','明天早上有趟回城的顺风车。',both?[opt('买两张车票','明早还能去找活。',m(16)),opt('在招待所住一晚','明天赶不上招工。',m(10))]:[opt('给他买票','他今晚就能回家。',m(8)),opt('请熟人捎他回来','请熟人吃早饭，明早你得去接他。',m(3))])
+ pay('回程或帮工友',both?h?10:16:h?3:8)
+ const days=h?5:6
+ say(`交租前你还可以干${days}天，手里有${m(d.balance)}。`)
+ const z=yield ask('剩下这几天，去哪儿干活？',`房租是${m(36)}。修车铺要等下周才发钱，房租周末就得交。`,[opt('仓库日结','每天只干半天，收工就领。',m(8)+'/天'),opt('修车铺周结','每天多挣一点，但这周拿不到。',m(10)+'/天')])
+ if(!z)add('仓库日结',days*8)
+ say(`${z?'这周挣的'+m(days*10)+'要下周才发。':'收工拿到了'+m(days*8)+'。'}交租前手里有${m(d.balance)}。`)
+ const meal=yield ask('房东周末来收租，这周的饭钱怎么结？',`扣掉房租，还能花${m(d.balance-36)}。`,[opt('买菜回家做','每天多花半小时，今天结菜钱。',m(14)),opt('收工就去小店吃','一天三顿。',m(21))])
+ pay('一周伙食',meal?21:14);pay('房租',36)
+ qa('真的有人被骗去打架吗？','国际危机组织记录过津巴布韦金矿争夺中雇人动用暴力的情况。你碰到的这次招工是据此改编的。')
+ qa('工钱发晚几天，影响有多大？',`修车铺多给${m(days*2)}，可到了交租那天，手上比去仓库少${m(days*8)}。`)
+ qa('干这种活，有工伤保障吗？','这几天没有书面合同，也没拿到参保证明。出了事，要先弄清谁雇了你、哪家单位负责。')
+ return d.end(`第一天你${x?'从矿区退了回来':'在仓库卸货'}。之后在${z?'修车铺':'仓库'}干了${days}天。`,z?`下周还有${m(days*10)}工钱要领。房东今天就来收租。`:'这周干完的活，工钱已经全部结清。','算上积蓄，付完房租')
+})
+
+job('dev','印度 班加罗尔','初级程序员','code','纽约刚上班，你几点才能关电脑？','卢比',.075,'tech clock',
+'毕业生到手工资参考班加罗尔初级软件岗位招聘，非全市中位数。纽约采用冬令时。按四周、每周四天进办公室算，打车、宽带和周末值班按项目设定。',function*(d){
+ const {ask,m,say,pay,qa}=d
+ standard(d,39000,['平时朝九晚六，双休。每周可以在家办公一天。','纽约客户每周二、周四早上9点开会。冬天，班加罗尔已经晚上7点半了。'])
+ const h=yield ask('六点下班，住哪里赶得上开会？','每次开会两小时。下面是每月房租和上下班的路费。',[opt('公司旁边租个单间','单程15分钟，能回家吃晚饭。',m(18000)),opt('跟同学合租','单程75分钟，堵车就容易迟到。',m(10500))])
+ pay('住房和通勤',h?10500:18000)
+ say(h?'房租和通勤费省了'+m(7500)+'，每月多花32小时在路上。':'下班15分钟就能到家。开会前还有75分钟。')
+ const w=yield ask('哪天在家办公？','周二和周四都要开会。',[opt('周二','有4次关掉工作电脑就能吃饭，晚上再上线。'),opt('周五','周四晚上开完会，第二天不用赶早高峰。')])
+ const times=w?8:4
+ say(`你有${times}次要从公司赶回来开会。${w?"好在四个周五都能晚起"+(h?75:15)+"分钟。":"周二不必赶路，开会前有90分钟吃饭。"}`)
+ const x=yield ask('开会那天，下班后去哪儿？',`公司报销一半夜间车费。在家办公那天能借公司的随身路由器。晚上9点半才散会。`,[opt('回家开会',h?'按平时车速，到家只剩15分钟。宽带要升级。':'回家吃饭。开视频得升级宽带。',m(1600)),opt('留在公司','每次散会后自付'+m(300)+'打车。',m(times*300))])
+ pay(x?'散会打车':'宽带升级',x?times*300:1600);pay('三餐、水电和话费',10300)
+ say(`光是跟纽约开会，一个月就多干了16小时，没有加班费。三餐、水电和话费花了${m(10300)}。`)
+ const late=yield ask('四个周四，纽约把会改到上午10点。晚饭怎么吃？',`这边晚上8点半才开会，仍开两小时。${x?'公司食堂7点关门。':'你能先回家吃饭。'}`,[
+  opt(x?'赶在食堂关门前吃':'先回家做饭',x?'吃完还得等一个半小时。':'照常买菜，不用多掏钱。'),opt('散会再点外卖','晚上10点半才下单，四顿合计多花'+m(800)+'。')])
+ if(late)pay('四次晚餐额外花费',800)
+ d.finish=x?h?'晚上11点45分':'晚上10点45分':'晚上10点半'
+ say(`这四个周四，${x?'到家已经是':'你要忙到'}${d.finish}。${late?'这几顿多花了'+m(800)+'。':'这时纽约才中午12点。'}`)
+ const z=yield ask('周六项目上线，你接不接值班？','从早9点到下午5点，得守着电脑。',[opt('接，另拿补贴','平均每小时'+m(250)+'。','多拿'+m(2000)),opt('不接，去打球','和同学平摊场地费。',m(180))])
+ d.add(z?'打球':'值班补贴',z?-180:2000)
+ qa('纽约到了夏天，还要开到这么晚吗？','美国实行夏令时的时候，同一场会在印度提前一小时，原来7点半的会改成6点半，改过时间的周四则是7点半开始。')
+ qa('这份工作每天到底占多久？',`晚上9点半散会、白天去公司的那天，从早上出门到${x?'回到家':'关电脑'}约${Math.floor(12.5+(h?1.25:.25)*(x?2:1))}小时${x?'':'45分'}，包括路上、吃饭和等客户的时间。`)
+ qa('住得远省下的房租，摊到每小时呢？','如果两边都坐平时的车，多花32小时在路上，省'+m(7500)+'，平均每小时省'+m(7500/32)+'。')
+ return d.end(`你${h?'跟同学合租':'住公司旁边'}，每周${w?'五':'二'}在家办公。四个周二开到晚上9点半。周四${late?"散会再点外卖":"先吃饭再开会"}，${x?"到家已经是":"要开到"}${d.finish}。`,`你在正常上班之外又干了${z?16:24}小时，相当于多上${z?2:3}天班。`)
+})
+
+job('electric','加拿大 多伦多','建筑电工','wire','郊区工地多发的钱，够不够每天开车去？','加元',5.05,'wire electric',
+'用加拿大 Job Bank 多伦多地区电工税前时薪中位数，按160小时、预留24%税费计。补贴按应税收入估算，车费、工地和工具价格为情境设定。',function*(d){
+ const {ask,m,qa,say,add,pay}=d
+ d.head('税前时薪',35.91,['每天干8小时，双休。这个月上20天班。','工头有两个工地缺人，郊区那边每天多发'+m(21)+'。'])
+ const x=yield ask('两个工地都还要干四个月，先去哪儿？','两边干的活一样。补贴要扣税，路上的时间都没工钱。',[opt('家附近','走路15分钟到，没有补贴。'),opt('郊区','开车单程1小时，油费和停车自己出。','每月多发'+m(420))])
+ const gross=35.91*160+420*x
+ add('基本工资',35.91*160);add('工地补贴',420*x);pay('预留税费',gross*.24)
+ say(x?`补贴扣完税约${m(319.2)}。这个月还得多花30小时在路上。`:'每天走路半小时。郊区的工友每天开车两小时，还得自己付停车费。')
+ const y=yield ask(x?'自己开车还是跟工友拼车？':'每天扛工具箱走路吗？',x?'拼车要等同事收工，每天多等半小时。':'工地有带锁的柜子，按月出租。',x?[opt('自己开车','干完就走。',m(390)),opt('拼车','平摊车费，一个月得多等10小时。',m(240))]:[opt('自己拎','每天来回背工具。','免费'),opt('租柜子','只带午饭和水。',m(48))])
+ const travel=x?y?240:390:y?48:0
+ pay('通勤或存工具',travel)
+ say(x?`扣掉车费，你每月比在家附近干活${d.signed(319.2-travel)}。`:y?'工具留在工地，下班空手走回家。':'每天拎半小时工具箱，一个月能省'+m(48)+'。')
+ const t=yield ask('工地要用的检测仪，租还是买？','干完这四个月，下个工地未必用得上。',[opt('按月租','四个月一共'+m(380)+'。',m(95)+'/月'),opt('买下来','以后换工地还能带走。',m(475))])
+ pay('检测仪',t?475:95,t?'once':'regular')
+ say(`${t?'买一台的钱够租5个月。':'只用4个月，租比买省'+m(95)+'。'}每月吃饭、日用和电话费另付${m(650)}。`)
+ const h=yield ask('晚上回家，愿意跟人共用厨房吗？','两套房在同一栋楼，房租含水电。',[opt('跟人合租','自己住一间。',m(1280)),opt('整租一居室','厨房、浴室都自己用。',m(2260))])
+ pay('房租',h?2260:1280);pay('饭钱和日用',650)
+ say(`算上检测仪，这个月还剩${m(d.balance)}。${t?'仪器已经买了，下个月不用再付。':'下个月还得付'+m(95)+'租金。'}`)
+ const base=round(35.91*160*.76-(h?2260:1280)-650-(t?0:95))
+ const site=yield ask('下个月两个工地又能调人了，去哪儿？','原来的工地也能留。检测仪两边都要用。算完税费、房租和开销，下面是一个月能剩的钱。',[
+  opt('家门口的公寓楼','自己拎工具，来回走路共10小时。',m(base)),opt('郊区，自己开车','路上40小时，下班就能走。',m(base-70.8)),opt('郊区，跟工友拼车','路上40小时，等人10小时。',m(base+79.2))])
+ d.future=round(base+[0,-70.8,79.2][site])
+ qa('这份工资在当地算高吗？','这里采用加拿大就业银行公布的多伦多地区电工时薪中位数。大约一半同行比它高，一半比它低。')
+ qa('想从学徒干到能独立接活，要多久？','安大略省建筑和维修电工的学徒培训通常约9000小时，包含在岗实操和课堂学习。按每年1800小时算，大约5年。')
+ qa('把路上时间也算上，时薪还剩多少？',`扣掉预留税款和通勤或存放工具的费用，工作加上路上和等人的时间，平均每小时${m((gross*.76-travel)/(160+(x?40+y*10:10)))}。`)
+ return d.end(`你在${x?'郊区':'家附近'}干活，${t?'买了检测仪':'按月租检测仪'}，住${h?'一居室':'合租房'}。`,`下个月你选${["家门口的工地","自己开车去郊区","拼车去郊区"][site]}，预计剩${m(d.future)}。拼车能比在家门口多留${m(79.2)}，却要多花40小时。`)
+})
+
+job('factory','德国 柏林','汽车零件厂装配工','mill','女儿暑假有免费托管，还要拿奖金换8天假吗？','欧元',7.8,'de ig ig2 child hort berlinSchool leaveDE berlin cn cn5',
+'柏林，2026年。你是适用金属行业集体协议的工会会员，已在厂里干了五年，首次为同住的7岁女儿申请换假。换假和缩短工时均假设提前申请并获批。女儿在开放式全日制小学读书，托管合同含假期。按每周工作5天、30天年假的合同演算。7月只算个人工资、儿童津贴和自己承担的开销。税后奖金、父女旅行和家庭支出为情境估计。短工时工资按比例估算。全年对比用2026年柏林日历，额外换的假不计入常规年假。',function*(d){
+ const {m,ask,qa,say,pay,add}=d
+ standard(d,2260,['早上6点开工，午休半小时，下午1点半下班。每天工作7小时，双休。','每年30天带薪年假。女儿7岁，每月另领儿童津贴'+m(259)+'。'])
+ add('儿童津贴',259)
+ const bonus=yield ask('暑假有免费托管，还拿奖金换假吗？',`柏林小学一到三年级的孩子，暑假也能免费托管。你在厂里干了5年，女儿还不到12岁。按工会协议，你能把7月的奖金换成8天带薪假。`,[
+  opt('拿奖金','照常休30天年假。','多拿'+m(540)),opt('换8天带薪假','放弃这笔奖金，休假时照发工资。','共38天')])
+ add('七月到手奖金',bonus?0:540)
+ let extra=bonus?8:0,annual=30
+ const leave=()=>`还剩${annual}天年假${extra?'，另有'+extra+'天换来的假':''}。`
+ say(bonus?`你用${m(540)}换来8天假，平均一天${m(67.5)}。原来的30天年假一天没动。`:`工资、奖金和儿童津贴加起来，7月一共收到${m(d.balance)}。`)
+ const care=yield ask('暑假第一周，谁来带女儿？','你已经给女儿办好了暑假托管。周一到周五，早上7点半到下午4点。你爱人送她，你下班去接。',[
+  opt('去免费托管班','你照常上班，下午两点就能接她。','不花钱，不请假'),
+  opt('请5天假陪她',bonus?'用换来的假，30天年假都留着。':'用5天年假，陪她一整周。','休5天')])
+ if(care){if(bonus)extra-=5;else annual-=5}
+ d.care=care;d.careDays=care?0:5
+ say((care?'这5天你陪女儿去图书馆、骑车。':'五天托管费一分钱没交。你每天两点接到女儿，还能一起过个下午。')+leave())
+ const length=yield ask('接下来想带女儿出去玩几天？','这趟用年假。把前后两个周末连起来，能多休4天。其余时间女儿还能去托管班。',[
+  opt('请5天，连休9天','周六出发，下个周日回来。','住8晚'),
+  opt('请8天，连休12天','周三出发，隔一周的周日回来。','住11晚')])
+ const days=length?8:5,nights=length?11:8
+ annual-=days
+ pay('自己分摊的房租、交通和家用',1300)
+ say(`这个月你要分摊${m(1300)}房租和家用。还剩${m(d.balance)}，超过这个数就得动用积蓄。`)
+ const rail=120,flight=1380,hotel=nights*100,thaiHotel=nights*30,fun=length?420:320,thaiFun=length?260:200
+ const costs=[rail+hotel+fun,flight+thaiHotel+thaiFun,length?130:100]
+ const trip=yield ask('女儿想看海，你们去哪儿？',`下面是父女两个人玩${nights+1}天的总价。`,[
+  opt('去德国北部海滨城市罗斯托克',`火车${m(rail)}，住宿${m(hotel)}，吃饭和门票${m(fun)}。`,m(costs[0])),
+  opt('飞去泰国',`机票${m(flight)}，住宿${m(thaiHotel)}，吃饭和门票${m(thaiFun)}。`,m(costs[1])),
+  opt('留在柏林','跟女儿商量，去附近的湖边和动物园。',m(costs[2]))])
+ pay('父女俩的假期',costs[trip])
+ say(trip===2?`留在柏林比去德国海边省下${m(costs[0]-costs[2])}。`:`去泰国的机票贵${m(flight-rail)}，吃住和门票却便宜${m(hotel+fun-thaiHotel-thaiFun)}。玩${nights+1}天，两趟只差${m(costs[1]-costs[0])}。`)
+ annual+=2
+ const use=yield ask('厂里把两天年假补给你了，怎么用？',`休年假时你发了两天烧。你及时通知了工厂，医生也开了这两天不能工作的证明。按德国法律，这两天不扣年假。${leave()}`,[
+  opt('再陪女儿休个长周末','申请下周五和再下个周一休假，厂里已同意。','连休4天'),
+  opt('留到秋假','这两天照常上班，女儿去免费托管班。','留2天')])
+ if(!use)annual-=2
+ d.annualLeave=annual;d.extraLeave=extra
+ say((use?'女儿去找同学玩了，你留了两天假给秋天。':'你只请了两天假，连着周末，父女俩又一起休了四天。')+leave())
+ const shorter=yield ask('明年想每周五都休息吗？','你在厂里干了5年，符合全职满两年的条件。厂里同意你把每周35小时改成28小时，先试一年，到期恢复。下面只算工资，儿童津贴照领。',[
+  opt('继续上五休二','每天7小时。全年30天带薪年假，能休6周。',m(2260)+'/月'),
+  opt('改成上四休三','每天7小时，周五到周日连休。全年24天带薪年假，也能休6周。',m(1808)+'/月')])
+ const work=shorter?181:224,delta=243*8-work*7
+ d.future=shorter?1808:2260
+ say(shorter?`每月少拿${m(452)}，换来每周五都能休息。儿童津贴还是每月${m(259)}。`:`工资还是每月${m(2260)}，比上四休三多拿${m(452)}。`)
+ qa('柏林小学生放暑假都能免费托管吗？','一到三年级免费，需要先办手续。你女儿申请的是早上7点半到下午4点，假期也能用。想更早送或更晚接，要另外申请。四年级起一般要看家庭收入等情况。')
+ qa('休假时生病，可以直接晚两天回去上班吗？','不能自己延长假期。及时通知单位并按要求证明丧失工作能力后，这两天不扣年假。想哪天再休，得重新申请。')
+ qa('在德国，进汽车厂都能休这么多天吗？','要看工厂和合同。假设另一家厂每周上五天，每天8小时，年假20天。按同一份日历，一年要上234天班，比你多干'+(234*8-work*7)+'小时。')
+ qa('一年上班的天数怎么算的？',`用2026年柏林日历举例，${shorter?'周一到周四共209天，减4天公共假期和24天年假':'周一到周五共261天，减7天公共假期和30天年假'}。没再算拿奖金换的假。国内按全年248个制度工作日，再休5天年假，每天8小时，不加班。`)
+ qa('儿童津贴一年能领多少？',`按2026年的标准，一个孩子一年${m(259*12)}。按这次的泰国报价，攒${Math.ceil((flight+thaiHotel)/259)}个月就够父女俩的机票和住宿。`)
+ return d.end(`你${bonus?'把奖金换成了8天假':'拿了奖金'}。暑假第一周${care?'你请假陪女儿':'女儿去了免费托管班'}，后来你们${['去了德国海边','飞去泰国','留在柏林'][trip]}，一起休了${nights+1}天。${leave()}`,`如果全年都${shorter?'上四休三':'上五休二'}，按2026年日历，上班${work}天，休息${365-work}天。${shorter?'休息的日子比上班还多。':''}和国内双休、休5天年假比，少干${delta}小时。按8小时工作制，约等于少上${Math.round(delta/8)}天班。`,'7月付完开销')
+})
+
+// The bands describe reported individual income, not ore grades or strike rates.
+function goldBoard(rand){
+ const pool=Array.from({length:374},(_,i)=>i)
+ return Array.from({length:9},()=>{
+  const k=pool.splice(Math.floor(rand()*pool.length),1)[0]
+  const [a,b]=k<7?[0,0]:k<219?[1,99]:k<349?[100,500]:k<373?[501,1000]:[1001,2000]
+  return a+Math.floor(Math.min(rand(),rand())*(b-a+1))
+ })
+}
+job('gold','津巴布韦 克奎克韦','淘金人','gold','干满22天，能分到多少钱？','美元',7.14,'goldData informal gang',
+'借用2020年卡多马和舒鲁圭两地374人的个人月收入分布，混合计薪方式。7人没有收入，212人挣了不到100美元，130人挣了100到500美元，24人超过500但不超过1000美元，1人超过1000美元。每月从374份样本中不放回抽9份，各档均匀抽两次取小值，最高档模拟上限2000美元。日薪、分成、住宿、卸货、学费和借款是剧情设定。',function*(d){
+ const {m,ask,add,pay,say,qa}=d
+ const boards=Array.from({length:3},()=>goldBoard(d.rand))
+ d.head('全部积蓄',30,['你在哈拉雷修手机，每月能挣'+m(50)+'。听说有人挖金一个月挣了你两年的工资，你也来了。','一个月干22天。吃住和路费至少得先付'+m(60)+'，还差'+m(30)+'，朋友愿意先借给你。'])
+ let cost=60,extra=0,wallet=30,debt=0,total=0,month=0
+ const income=[],picked=[]
+ add('出发时的积蓄',30,'opening')
+ while(month<3){
+  let borrow=Math.max(0,cost-wallet); const board=boards[month]
+  const choice=yield ask(month?month===2?'最后一个月，还去挖金吗？':'下个月还干吗？':'工头让你选，工钱怎么领？',
+   month?`${borrow?'要再借'+m(borrow)+'，开工时一共欠'+m(debt+borrow)+'。':'下个月的吃住费够了，不用再借。'}`:'日薪和分成只能选一种，下个月还能换。',
+   [opt('拿固定工资',`每天${m(6)}。哪怕没挖到金子，也能拿到钱。`,m(132)+'/月'),opt('拿分成','金子卖了多少钱，你拿一成。没挖到就没钱。'),...(month?[opt('不干了','今天就结账，不再借钱。')]:[])])
+  if(choice===2)break
+  if(!month){
+   say(choice?`矿主拿一半，设备占两成，剩下三成你们三人平分。卖到${m(1320)}，你才拿得到一个月的日薪。`:`拿日薪，干满一个月有${m(132)}。修手机得干两个半月多。`)
+   const room=yield ask('工友找你拼房，要一起住吗？','住到离开矿区为止。房钱、吃饭和路费按月预付，差的钱朋友先借给你。',[
+    opt('挤一间，睡上下铺',`工友上夜班。先借${m(30)}。`,m(60)+'/月'),opt('自己住',`能睡个整觉。先借${m(50)}。`,m(80)+'/月')])
+   cost=room?80:60;borrow=cost-wallet
+  }
+  month++;add('向朋友借钱',borrow,'loan');debt+=borrow;wallet+=borrow
+  pay('第'+month+'个月吃住和路费',cost);wallet-=cost;d.debt=debt;d.wallet=wallet
+  let wage=132
+  if(choice){
+   say(`吃住和路费付完了。${debt?'你现在欠朋友'+m(debt)+'。':'你手里还剩'+m(wallet)+'。'}`)
+   const k=yield ask('第'+month+'个月，跟哪支队干？','本月收入参考矿工调查随机生成。你可能发财，也可能白干一场。选几号？',
+    board.map((_,i)=>opt((i+1)+'号')),{grid:true})
+   wage=board[k];d.board={k,board};picked.push(k+1)
+   say(wage?`${k+1}号队的金子卖了${m(wage*10)}。你分到${m(wage)}，${wage===132?'刚好和固定工资一样。':'比固定工资'+d.signed(wage-132)+'。'}`:`${k+1}号队一分钱都没分到。你白干了22天。`)
+   if(picked.length===1)d.reveal=true
+  }else {
+   say(`矿上这月给你开${m(132)}。隔壁拿分成的9支队里，${board.filter(v=>v>132).length}支比你挣得多，每个人最多分到${m(Math.max(...board))}。`)
+   if(!picked.length&&month===1){
+    const work=yield ask('这月最后两个休息日，去仓库卸货吗？',`矿上干满22天，扣掉吃住和路费能挣${m(132-cost)}。仓库一天给${m(12)}，是矿上的两倍。`,[
+     opt('去干两天','每天8小时，收工就拿钱。','多拿'+m(24)),opt('歇两天','只领矿上的工钱。')])
+    extra=work?0:24;add('两天卸货费',extra);wallet+=extra
+   }
+  }
+  total+=wage;income.push(wage);add('第'+month+'个月'+(choice?'分成':'日薪'),wage)
+  wallet+=wage
+  const paid=Math.min(debt,wallet)
+  pay('还给朋友',paid,'loan');debt-=paid;wallet-=paid
+  d.debt=debt;d.wallet=wallet
+  say(`${paid?'还了'+m(paid)+'。':''}${debt?'身上没钱了，还欠'+m(debt):'没有欠款，手里还有'+m(wallet)}。`)
+
+ }
+ const profit=total+extra-month*cost
+ say(`这趟扣完开销，${profit<0?'亏了':'挣了'}${m(profit)}。`)
+ const cash=Math.min(40,wallet)
+ const last=yield ask(cash?'家里要交学费，你这次寄多少？':'家里等着交学费，手里已经没钱了。怎么办？',cash?`学费还差${m(40)}。你手里有${m(wallet)}。寄多少由你决定，差的部分姐姐先垫。`:'姐姐能先垫上，或者你留两天给仓库卸货，包吃住。',cash?
+ [opt('先寄这些',`手里还留${m(wallet-cash)}。`,m(cash)),opt('先留着','姐姐先付学费，你以后再帮她。')]:
+ [opt('留下卸货两天','挣到的钱直接寄回家。',m(24)),opt('今天就走','姐姐先付学费。')])
+ const sent=last?0:cash||24
+ if(!last&&!cash){extra+=24;add('离开前卸货',24);wallet+=24}
+ pay('寄回家交学费',sent);wallet-=sent;d.wallet=wallet
+ const net=total+extra-month*cost
+ d.sent=sent
+ d.rounds=month;d.income=income;d.net=net
+ qa('真的有人靠挖金发财吗？',`调查里，374人中有24人月收入在${m(500)}到${m(1000)}之间，只有1人超过${m(1000)}。一次挣得多，不代表每个月都能挣这么多。`)
+ qa('为什么有人愿意放弃日薪？',`你以前修手机一个月挣${m(50)}。矿队的金子卖到${m(500)}，你就能分到以前一个月的收入。但要卖到${m(1320)}，才赶得上这份固定工资。`)
+ qa('矿井塌了，受伤会有赔偿吗？','这次只跟工头口头说好了工钱，谁雇了你、工资多少都很难举证。能不能获得赔偿还得看雇佣关系和参保情况，工头答应分金并不等于买了工伤保险。')
+ if(!picked.length)qa('当时要是选分成呢？','头一个月，九支队伍里个人分成最高有'+m(Math.max(...boards[0]))+'，最低只有'+m(Math.min(...boards[0]))+'。')
+ return d.end(`你在矿上干了${month*22}天，挣了${m(total)}。${extra?'另外卸货挣了'+m(extra)+'。':''}吃住和路费花了${m(month*cost)}。`,
+ `${sent?'给家里寄了'+m(sent)+'。':'姐姐先付了学费。'}${debt?'还欠朋友'+m(debt):'手里还剩'+m(wallet)}。${picked.length?'只算矿上的工钱，一直拿日薪能挣'+m(month*132)+'。':'净收入里不算原来的积蓄，寄回家的钱也算你挣的。'}`,month+'个月',net)
+})
+
+job('havana','古巴 哈瓦那','食堂厨师','cuba','5公斤鸡腿，差不多是半个月工资。','古巴比索',7.14/325,'cookCU taxCU pesosCU power cuba',
+'2024年10月的哈瓦那。没查到当地食堂厨师的工资单，参考当年奥尔金一家国企招聘厨师的月薪2540比索。假设无奖金，扣5%社保，低于当时个税起征点。参考停电期间民间汇率，每美元325比索，按7.14元折算。5公斤鸡腿和大米参考当年年底哈瓦那价格，并非停电当天的报价。排班、家用、应急餐和其他价格为剧情估算。',function*(d){
+ const {ask,m,add,pay,qa,say}=d
+ const gross=2540,insurance=gross*.05,wage=gross-insurance
+ add('食堂月薪',gross);pay('个人社保',insurance);pay('母亲的药费',250);pay('水电和车费',150)
+ d.head('每月到手约',wage,['2024年10月。每天工作8小时，双休。',
+  `家里不用交房租。给母亲买药花了${m(250)}，水电和车费花了${m(150)}。这个月你和母亲还剩${m(d.balance)}买菜。`])
+ const x=yield ask('下班路上，鸡腿打折了。买多少？',`家里还有米和豆子。你俩一顿吃半公斤鸡腿。买5公斤，就得花掉半个月工资。`,[
+  opt('买2公斤','够两个人吃4顿。',m(600)),opt('买5公斤','够吃10顿，每顿能省'+m(30)+'。',m(1200))])
+ const size=x?10:4,price=x?1200:600
+ pay('鸡腿',price)
+ say(`买完鸡腿，手里还有${m(d.balance)}。10月18日，古巴全国电网瘫痪。你家的冰箱和电炉都停了。`)
+ const h=yield ask('刚买的鸡腿怎么办？','隔壁几家正凑在一起用燃气灶做饭。舅舅家有发电机，冰箱还开着。',[
+  opt('分一半给邻居','大家一起做饭，你和母亲能分到'+size/2+'顿。','不用花钱'),opt('叫车送到舅舅家','把肉冻起来，能留下全部'+size+'顿。来回车费要自己出。',m(500))])
+ const kept=h?size:size/2,unit=(price+500*h)/kept
+ pay('送鸡腿的车费',500*h)
+ say(`${h?'算上来回车费':'分了一半给邻居'}，原来${m(price/size)}一顿的鸡腿，现在每顿合${m(unit)}。你还有${m(d.balance)}。`)
+ const s=yield ask('食堂有发电机，你愿意换到晚班吗？','接下来三天，单位给附近居民做晚饭。两班工资一样。',[
+  opt('继续上早班','下午两点回家陪母亲。晚饭还得自己想办法。'),
+  opt('改上晚班','晚上九点下班。食堂管晚饭，还能给母亲带一份。')])
+ say(s?`你和母亲这三天的晚饭都有着落了。按街口一份饭${m(100)}算，六份饭值${m(600)}。`:'下午两点你就到家了。母亲说家里还没来电，街口的小店倒是开门了。')
+ const f=yield ask(s?'家里还要备点什么？':'今晚吃什么？',`你手里还有${m(d.balance)}。${s?'店主说下次进货要等几天。':'你俩在家都没法开火。'}`,[opt(s?'补一公斤大米':'买两份热饭',s?'等来电以后再煮。':'拎回家就能吃。',m(s?250:200)),opt('买面包和罐头','够两个人吃两顿。',m(300))])
+ pay(f?'面包和罐头':s?'大米':'两份热饭',f?300:s?250:200)
+ qa('一个月工资真只够买两袋鸡腿吗？',`按这次的价格，两袋要${m(2400)}，你整月到手${m(wage)}，还剩${m(wage-2400)}。这还没付水电和药费。`)
+ qa('这份工资是怎么来的？',`参考2024年古巴奥尔金一家国企招厨师的月薪${m(gross)}，扣掉${m(insurance)}社保。哈瓦那这家食堂的实际工资可能不同。`)
+ qa('古巴当时真的全国停电了吗？','2024年10月18日古巴全国电网发生故障。此后几天，供电反复中断，各家恢复供电的时间不一样。')
+ qa('为什么折成人民币这么少？','这局采用停电时当地民间市场的汇率。银行牌价和民间汇率差别很大。工资和鸡肉都用比索算，换个显示货币，一袋鸡腿还是要花掉将近一半工资。')
+ return d.end(`你在食堂干了一个月，到手${m(wage)}。买了${x?5:2}公斤鸡腿，${h?'叫车送去了舅舅家':'和邻居分了一半'}。你${s?'换到晚班，带回了母亲的晚饭':'留在早班，下午回家陪母亲'}。`,`光是这${kept}顿鸡腿，连同${h?'车费':'分给邻居的那份'}，就花了月工资的${pct(price+h*500,wage)}。剩下的钱还要用到月底。`,'停电第三天，手里')
+})
+
+job('nurse','英国 曼彻斯特','医院护士','hospital','同样干三天，周日白班比平日夜班多拿多少？','英镑',9.1,'nhs26 night leave pensionUK',
+'英格兰 NHS 新入职五级护士，2026/27基本时薪16.40英镑。三班各7.5小时，按30%和60%加成，补贴预计保留72%。到手工资、照护和生活开支为示例。',function*(d){
+ const {m,ask,qa,say,pay}=d
+ standard(d,2070,['每天平均工作7.5小时，双休。','每年27天带薪年假，另有8天公共假期。'])
+ const x=yield ask('护士长在排下个月的班，你想怎么上？','无论选哪个，工作时长都一样。',[
+ opt('平日上三次白班','下午4点下班，周末陪孩子。','没有补贴'),
+ opt('平日上三次夜班','晚10点到早6点，休息半小时。家人能带孩子。','多拿'+m(80)),
+ opt('周日上三次白班','平日补休。三个周日都请人带孩子，共花'+m(90)+'。','多拿'+m(159))])
+ const extra=[0,80,159][x]
+ d.add('排班补贴',extra)
+ say(['三个周日都能陪孩子。比上三个夜班少拿'+m(80)+'。','夜班时薪多三成。你一共熬了三晚，到手多了'+m(80)+'。',`周日时薪多六成。如果都请人带孩子，就只多拿${m(69)}，比夜班补贴还少${m(11)}。`][x])
+ const y=yield ask(...[
+ ['孩子比你早半小时放学，谁去接？','孩子的外婆能帮忙，但她家有点远。',[opt('放学后留在学校','参加三次课后班。',m(36)),opt('请外婆接','你再坐车去接，三天多花两小时。',m(9))]],
+ ['白天补觉，窗外一直有车经过，怎么办？','休息日也有人在楼下卸货。',[opt('装遮光帘，戴耳塞','遮光帘以后还能用。',m(24)),opt('去姐姐家的客房睡','来回坐公交要一小时。',m(12))]],
+ ['三个周日，孩子交给谁？','姐姐能帮你带孩子，条件是你也得抽两天帮她。',[opt('请人上门','一天'+m(30)+'，补休日自己休息。',m(90)),opt('和姐姐互相帮忙','答应拿两个休息日帮她带孩子。','免费')]]
+ ][x])
+ const cost=[[36,9],[24,12],[90,0]][x][y]
+ pay('这三个班额外花的钱',cost,'once')
+ say(`${x?'算上额外开销，三个班一共多挣了'+m(extra-cost):'这个月接孩子多花了'+m(cost)}。`+(x===2&&y?'两个休息日得去姐姐家。':''))
+ const h=yield ask('住在医院旁边，还是每天坐公交？','下面是一个月的房租和交通费。',[opt('住医院旁','走路8分钟到病房。',m(920)),opt('搬到远一点的公寓','单程30分钟，有通宵公交。',m(774))])
+ pay('住房和通勤',h?774:920);say(h?`每月省${m(146)}，每天在路上多花44分钟。`:'下班走8分钟就到家。按20天班算，每月少花近15小时通勤。')
+ const f=yield ask('上班那顿饭怎么吃？',`水电和家里日用还要${m(210)}。下面算的是一整月的饭钱。`,[opt('休息日做好，分盒带去','医院有微波炉。',m(235)),opt('在医院买现成的',x===1?'夜里食堂关门，只能去便利店。':'不用回家备饭。',m(380))])
+ pay('三餐',f?380:235);pay('水电和家用',210)
+ say(`算上饭钱和家用，这个月还剩${m(d.balance)}。你选的三个班，${x?'扣完额外开销多留了'+m(extra-cost):'没有补贴，接孩子花了'+m(cost)}。`)
+ const next=yield ask('下个月要调一次班。这次周日没人帮你带孩子，怎么选？',`两班都干7.5小时。周日的补贴是夜班的两倍，但请人带一天孩子要${m(40)}。`,[
+  opt('周日上白班','平日补休。','补贴到手约'+m(53)),opt('平日上夜班','家人晚上能帮忙。','补贴到手约'+m(27))])
+ d.future=next?27:13
+ qa('一直在这里干，年假会变长吗？','全职刚入职有27天。工龄满5年有29天，满10年有33天。另有8天公共假期。')
+ qa('周日又上夜班，能拿两份补贴吗？','按这份合同，同一小时只算一次。周日按六成加，工作日符合时段的夜班按三成加。')
+ qa('住得远和自己带饭，哪个更省钱？',`搬远每月省${m(146)}，自己带饭省${m(145)}，只差${m(1)}。`)
+ qa('公共假期医院也放假吗？','病房照常轮班。碰上公共假期值班，假期可以另排。双休也可能落在周一和周二。')
+ qa('干一年，退休后每年多领多少？',`参加NHS 2015年养老金计划，按基本年薪的五十四分之一粗算，这一年能给退休后的年养老金增加约${m(32073/54)}，还没算以后的调整。`)
+ return d.end(`这个月，你上了三次${['工作日白班','工作日夜班','周日白班'][x]}，${h?'每天坐公交':'走路8分钟到医院'}，${f?'上班在医院买饭':'自己带饭'}。`,`下个月你选了${next?"夜班":"周日白班"}，能多留${m(d.future)}。周日的补贴高一倍，扣完看护费，上夜班反而能多留${m(14)}。`)
+})
+
+job('pit','澳大利亚 珀斯','露天矿卡车司机','truck','公司包吃住和机票，还要在城里租房吗？','澳元',4.65,'au au2 super',
+'参考西澳飞进飞出矿区的招聘，比较42天。时薪取招聘样例，按整班计酬，先留25%缴税。两套班表、房租及退休金计算基数是本局合同设定。',function*(d){
+ const {m,ask,qa,pay,say}=d
+ d.head('税前每小时',60,['你住在珀斯，每次坐飞机去矿上。往返机票、宿舍和三餐都由公司出。','每班12小时。接下来6周，你有两种排法。'])
+ const x=yield ask('一次在矿上住几天？','两种班的时薪一样，下面是6周预留税款后的工钱。',[opt('上14天，休7天','飞两趟，干28天，回家14天。',m(15120)),opt('上7天，休7天','飞三趟，干21天，回家21天。',m(11340))])
+ const days=x?21:28,home=42-days
+ d.add('六周税前工资',days*720);pay('预留税款',days*180)
+ say(`接下来6周你要在矿上干${days*12}小时。${x?'多在家7天，少拿':'多干84小时，多拿'}${m(3780)}。`)
+ const short=180+110*home
+ const h=yield ask('回珀斯的那几晚，你住哪儿？','在矿上有宿舍。城里如果长租，你人不在也得照交房租。',[opt('长租一间房','6周房租全付，东西不用搬。',m(1920)),opt('住几晚就订几晚',`每晚${m(110)}，行李寄存另付${m(180)}。`,m(short))])
+ pay('回城住宿和寄存',h?short:1920)
+ say(`你在城里住${home}晚，摊下来一晚${m((h?short:1920)/home)}。${short>1920?'这次长租反而便宜':'这次短租更便宜'}，相差${m(short-1920)}。`)
+ const taxi=yield ask('第二趟去矿上，凌晨5点在机场集合。怎么赶？','公司包机票，到机场这段路自己掏钱。这个点还没有公交。',[
+  opt('凌晨3点半起床打车','从家里出发。',m(72)),opt('前一晚住机场旁','步行就能到，多睡一个小时。原来的房钱不退。',m(145))])
+ pay(taxi?'机场旅馆':'凌晨打车',taxi?145:72)
+ say(`这一趟，机票你没花钱。光是赶飞机就花了${m(taxi?145:72)}，相当于干了${((taxi?145:72)/45).toFixed(1)}小时。`)
+ const z=yield ask('回家休息这周，去不去海边？',`朋友约你去住两晚，原来的房钱退不了。其余机场交通和在城里的生活费共${m(72*(x?2:1)+home*45)}。`,[opt('跟朋友去','自己出两晚的住宿和车费。',m(670)),opt('留在珀斯','找朋友来家里烤肉。',m(64))])
+ pay('机场往返及日常开支',72*(x?2:1)+home*45);pay('和朋友过周末',z?64:670)
+ const next=i=>(i?11340:15120)-(h?180+110*(i?21:14):1920)-72*(i?3:2)-45*(i?21:14)
+ say(`这6周扣完开销剩下${m(d.balance)}。下一轮第10天，你妹妹要结婚。`)
+ const wedding=yield ask('婚礼那天，你能回家吗？',`下轮重新排班。比起上14休7，上7休7能赶上婚礼，但少挣${m(3780)}。${h?'多住7晚短租房还要'+m(770)+'。':'长租的房钱不变。'}`,[
+  opt('上14休7，视频参加','第10天还在矿上。'),opt('上7休7，回家参加','刚好在珀斯休息。')])
+ d.future=next(wedding)
+ qa('矿上包吃住，还能省多少？',`假如一天自己花${m(45)}，这${days}天就能省${m(days*45)}。城里的房租却不会自动停。`)
+ qa('工钱里已经算上退休金了吗？','这份合同另交退休金。按符合条件的普通工时收入的12%算，临时加班费未必计入，这笔钱也不能拿来交房租。')
+ qa('真能一整年只上半年班吗？','上七休七如果不换班，一年约排182到183班。但每班12小时，连上一周就是84小时。')
+ return d.end(`你每次在矿上住${x?7:14}天，回城${h?'住短租房':'有间一直租着的房'}，6周干了${days*12}小时，休息时${z?'和朋友烤肉':'去了海边'}。`,`下轮你${wedding?"回家参加婚礼":"只能视频参加婚礼"}。照原来的住法，扣掉食宿和交通能剩${m(d.future)}，比另一种排班${wedding?"少":"多"}${m(next(0)-next(1))}。`,'六周')
+})
+
+job('plumber','加拿大 多伦多','水管工','pipe','半夜漏水，客户付的上门费有多少到你手里？','加元',5.05,'pipe plumber',
+'用加拿大 Job Bank 多伦多地区水管工时薪中位数，先留24%缴税。公司派单、应急出车费、调班和住房成本为模拟。客户支付总额不入个人账。',function*(d){
+ const {m,ask,qa,say,add,pay}=d
+ d.head('白班每小时税前',38,['每天8小时，双休。这个月白班干160小时。','公司还接夜里的急修单。排到你那晚，手机得一直开着。'])
+ const x=yield ask('这个月愿意值几个周末的夜班？','值一晚给'+m(45)+'。真有人叫你出门，每趟另拿'+m(135)+'。',[opt('都不值','只干白班。'),opt('值两晚','有两个周六晚上得留在家附近。'),opt('值四晚','每个周六都要随叫随到。')])
+ add('白班工资',6080);add('值班费',45*x*2)
+ const n=[0,1,3][x]
+ say(x?`值了${x*2}晚，有${n}晚接到电话。客户每次付给公司${m(460)}，你拿到的出车费是${m(135)}。`:'周六半夜，一栋楼的水管漏了。客户付了'+m(460)+'，同事拿到的税前出车费是'+m(135)+'。')
+ add('出车费',135*n)
+ const y=yield ask(x?'跑完急修单，想把加班费换成休息吗？':'周三临时多跑一趟，怎么结算？',x?'公司同意把其中一趟出车费换成带薪调休。':'客户临时改时间，得晚走两小时。公司给你两个选项。',[opt('拿钱',x?'保留这趟出车费。':'按平时时薪的1.5倍算。',m(x?135:114)),opt('换半天假','少拿这笔钱，下周五中午就能回家。','休4小时')])
+ if(x&&y)pay('换调休放弃的出车费',135)
+ if(!x&&!y)add('临时加班费',114)
+ say(y?'你用这笔钱换了半天假。':'你拿了'+m(x?135:114)+'，下周五照常上班。')
+ const cover=yield ask('周五晚上，同事临时有事，能替他去一趟吗？',`这晚原本轮不到你。上门一趟连值班费共${m(180)}，临时找人看孩子要${m(90)}。`,[
+  opt('接下这单','先从工钱里预留24%交税。'),opt('让另一位同事去','今晚自己在家带孩子。')])
+ if(!cover)add('临时替班和出车费',180)
+ const gross=d.balance
+ pay('预留税费',gross*.24)
+ if(!cover)pay('临时看护',90)
+ say(`${cover?'这单你没接。':'替班挣了'+m(180)+'，扣完预留税款和看护费，只多留'+m(46.8)+'。'}算上之前的安排，跟只上白班相比，${round(d.balance-6080*.76)?d.signed(d.balance-6080*.76):"到手的钱一样多"}。`)
+ const meter=yield ask('漏水检测仪至少还要用半年，租还是买？','这家公司要你自己准备仪器。租满半年一共要花'+m(870)+'。',[opt('按月租','坏了免费换。',m(145)+'/月'),opt('买下这台二手的','付清就归你，以后自己出维修费。',m(580))])
+ pay('漏水检测仪',meter?580:145,meter?'once':'regular')
+ say(meter?`这个月多付${m(435)}，半年下来能省${m(290)}，前提是不用修。`:`今天少付${m(435)}。租到第4个月，就够买下这台仪器了。`)
+ const h=yield ask('公司把维修车停在仓库，你住多远？','每天先去仓库取车。每月吃饭、水电和日用品还得留'+m(850)+'。',[opt('住在仓库附近','单程10分钟，整租公寓。',m(2180)),opt('搬远一点','单程40分钟，含交通费。',m(1680))])
+ pay('房租和交通',h?1680:2180);pay('饭钱和日用品',850)
+ qa('上门修一次，钱都进了谁的口袋？','这一单包括夜间派车、人工和维修材料。公司向客户收的总价和给工人的工钱是两笔账。')
+ qa('值班时没人打电话，也有钱拿吗？','按这份合同，有。只要当晚能随叫随到就拿'+m(45)+'，出车才另外算。')
+ qa('当水管工要学几年？','安大略省通常要完成9000小时学徒培训，包括8280小时实操和720小时课堂学习，大约5年。')
+ return d.end(`你${x?'值了'+2*x+'晚夜班，出车'+n+'趟':'周六没值班'}，${cover?'':'另替同事跑了一趟，'}${y?'换了半天假':'选了加班费'}。检测仪${meter?"买了二手的":"按月租"}，回家单程${h?40:10}分钟。`,`搬远一点每月省${m(500)}。光算20个白班，路上就得多花20小时。`)
+})
+
+job('rider','美国 纽约','外卖骑手','bike','手机上线8小时，有几小时算工钱？','美元',7.14,'nyfaq',
+'2026年4月起按纽约标准法估算个人送单时间下限。平台还需满足全体骑手的合计要求，补差分配不确定，本局不加额外补差。小费、单量和15%税款预留为情境估价。',function*(d){
+ const {ask,m,pay,say,qa,add}=d
+ d.head('送单时每小时至少',22.13,['你在纽约送餐，每月跑22天，每天上线8小时。','小费另算。等下一单的时间，不保证每分钟都按这个价给你。'])
+ const x=yield ask('你想几点收工？','同样在线8小时，午饭和晚饭时订单最多。',[opt('早10点到下午6点','一口气跑完。每天约有5小时在送单。'),opt('午饭和晚饭分开跑','上午10点到下午2点，晚上6点到10点。每天约送6个半小时。')])
+ const hours=x?143:110,tips=x?528:352,gross=round(hours*22.13+tips)
+ add('送单费',hours*22.13);add('小费',tips)
+ say(`这个月上线176小时，送单${hours}小时。算上${m(tips)}小费，平均每小时挣${m(gross/176)}，还没扣成本。`)
+ const bike=yield ask('车子怎么解决？','你有一辆旧自行车。租电动车能省力，但车行按月收费。',[opt('骑自己的车','换胎、修刹车。',m(40)),opt('租电动车','月租含换电，另押'+m(150)+'。',m(210))])
+ pay('用车',bike?210:40);if(bike)pay('租车押金',150,'hold')
+ say(`骑车成本摊到每天是${m((bike?210:40)/22)}。`+(x?'下午有4小时空档，你得找地方歇脚。':'下午6点收工，晚高峰才刚开始。'))
+ const h=yield ask('离接单的街区多远，你能接受？','单程时间算上了锁车和步行。',[opt('住远一点','骑车回家50分钟。',m(1100)),opt('合租在附近','回家只要10分钟。',m(1530))])
+ pay('房租',h?1530:1100)
+ say(x?`下午来回一趟，你能在家待${h?'3小时40分钟':'2小时20分钟'}。`:`一个月上班来回要花约${Math.round((h?20:100)*22/60)}小时。`)
+ const gap=x?yield ask('下午2点到6点没单跑，你去哪儿？',`回家一趟要多骑${h?20:100}分钟。留下来可以去街角的咖啡店，点一杯饮料就能坐到晚饭点。`,[opt('回家睡一觉','来回多跑一趟。'),opt('留在附近','每天一杯，22天一共花这么多。',m(110))]):0
+ if(gap)pay('下午歇脚',110)
+ const transit=(h?20:100)*(x&&!gap?2:1)
+ if(x)say(`一个月两顿饭点之间有88小时空档。${gap?'你花了'+m(110)+'在店里歇脚。':'其中约'+Math.round(22*(h?20:100)/60)+'小时花在回家的路上。'}`)
+ const f=yield ask('每天吃饭怎么办？','月底还要预留'+m(gross*.15)+'交税。',[opt('带饭','在家做好，连日用品一起算。',m(640)),opt('在外面吃','跑完一趟就近吃，含日用品。',m(860))])
+ pay('吃饭和日用品',f?860:640);pay('预留税款',gross*.15)
+ const split=round((143*22.13+528)*.85)
+ const straight=round((110*22.13+352)*.85)
+ const forecast=round(d.balance+d.deposit+110*gap-(x?split:straight))
+ say(`扣完车费和预留税款，按每天从上线到收工算，平均一小时挣${m((gross*.85-(bike?210:40)-110*gap)/(22*(x?12:8)))}。`)
+ const next=yield ask('下个月还按这个时间跑吗？','假设单量和小费不变，住处和车都不换。押金不用再交。下面是一个月能剩的钱。',[
+  opt('下午6点收工','连续跑8小时。',m(forecast+straight)),opt('晚上10点收工','分两次跑，中间4小时回家。',m(forecast+split))])
+ d.future=round(forecast+(next?split:straight))
+ qa('坐在餐厅等出餐算钱吗？','接单后去取餐、等出餐、送到顾客手里都算。这一单结束后，在路边等下一单是另一回事。')
+ qa('那我空等的时间就白等了？','这家平台用标准算法。它还要按所有人的送单和待命总时间算最低总报酬，但这笔差额不一定按你的等待时间发给你。')
+ qa('只看小费，够付车钱吗？',`这月你拿到${m(tips)}小费，扣掉用车成本还剩${m(tips-(bike?210:40))}。`)
+ return d.end(`你${x?'一天跑两趟饭点，晚上10点才收工':'下午6点收工'}，${bike?'租电动车':'骑自己的车'}，${h?'住在附近':'回家要50分钟'}。${f?'在外吃饭。':'每天带饭。'}`,`每天往返${transit}分钟。下月你打算${next?"晚上10点":"下午6点"}收工，预计剩${m(d.future)}。晚4小时收工，一个月能多留${m(split-straight)}。`,bike?'付完开销和押金':'付完开销')
+})
+
+job('teacher','英国 利兹','小学老师','school','学生下午3点半放学，你呢？','英镑',9.1,'teach teacher teacherPen',
+'按英格兰适用公立学校条款的全职教师设计。每周五天，本月四周。批改工时、托管和学校假期出游价为场景估计。',function*(d){
+ const {ask,m,say,pay,qa}=d
+ standard(d,2190,['早上8点到校，学生下午3点半放学，双休。','你也有个上小学的孩子。学生放学后，你每天还得花两小时改作业。'])
+ const x=yield ask('下午4点，谁去接孩子？','家离学校步行10分钟。课后托管每天收费'+m(12)+'。',[opt('自己接','哄孩子睡着以后，晚上8点半开始改作业。'),opt('报课后托管','在学校改到5点半，6点前去接。',m(240)+'/月')])
+ if(x)pay('托管费',240)
+ say(x?'你每月花'+m(240)+'，把40小时批改都留在学校。':'晚上10点半，你才合上最后一本作业。这个月有40小时是在家改的。')
+ const y=yield ask('周四开家长会，谁来帮忙？','傍晚6点开始，晚上8点才结束。平常的托管班6点关门。',[opt('请邻居接孩子','周末替她带3小时孩子。'),opt('请人接到家里照顾','晚上8点半你能赶回家。',m(45))])
+ pay('家长会看护',y*45)
+ say(`家长会结束了。${y?'你多付了'+m(45)+'看护费。':'这个周六得去邻居家带孩子。'}房租和家用每月共${m(1310)}。`);pay('房租、交通和家用',1310)
+ const desk=yield ask(x?'这个月托管只管上学日，放假要在家备课。住哪儿？':'孩子睡了，客厅里还有人在看电视。在哪儿改作业？','房东有两套房，离学校都只有10分钟。现在续约，这个月就按新租金算。',[
+  opt('继续住这套',x?'放假就在餐桌上备课。':'在餐桌上改，家人看电视得戴耳机。','不加钱'),
+  opt('搬去多一间书房的那套','关上门就能安静备课，每月多付房租。',m(165))])
+ pay('书房多出的房租',desk*165)
+ say(desk?`多一间房，一个月多花${m(165)}。比20天的托管费少${m(75)}。`:'房租没涨。备课时，餐桌还是你的办公桌。')
+ const z=yield ask('孩子放春假，你也终于有空了。去哪儿？',`海边旅馆平时两晚${m(260)}。等学校一放假，同一间房涨到了${m(470)}。`,[opt('去海边住两晚','家人开车，带上吃的。',m(470)),opt('坐火车去约克玩一天','当天来回，不住店。',m(62))])
+ pay('假期出游',z?62:470)
+ say(`${z?'你去了约克，省下'+m(408)+'。':'只因为赶上学校放假，两晚住宿就贵了'+m(210)+'。'}合同上写着一年到校195天，假期在家备课没算进去。`)
+ const prep=yield ask('下周一开学，还要备4小时课。什么时候做？',`${y?'周六上午空着。':'周六上午得先替邻居带3小时孩子。'}两种安排都没有加班费。`,[opt('周六一口气做完',y?'上午备完，下午能带孩子出去。':'下午备课，整个白天都排满了。'),opt('分四晚做','孩子睡后，每晚再干一小时。')])
+ d.homeworkHours=(x?0:40)+4
+ d.evenings=(x?0:20)+(prep?4:0)
+ qa('老师一年真的只上195天班吗？','这类全职教师通常有190天教学生，另有5天到校培训等。备课和批改有时要在规定时间之外完成。')
+ qa('每年规定的1265小时包括在家改作业吗？','这是学校能统一安排的工作时间上限。老师完成备课、批改等所需的额外时间，还得另外算。')
+ qa('教一年书，养老金怎么变？','参加职业平均工资养老金计划，通常每工作一年，退休后的年养老金就多一笔，大致等于这一年计入养老金的工资除以57。')
+ return d.end(`你${x?'每天付钱请人托管孩子':'平时在家改作业到10点半'}，家长会那天${y?'请了人看孩子':'请邻居帮忙'}。放假带孩子${z?'去了约克':'住了两晚海边旅馆'}。`,`学生下午3点半放学。这个月你还改了40小时作业，开了2小时家长会，放假又用${prep?"4个晚上":"半天"}备课。合计有${d.homeworkHours}小时是在家干的。`)
+})
+
+job('tips','美国 达拉斯','餐厅服务员','diner','时薪只够买杯咖啡，客人不给小费怎么办？','美元',7.14,'tip',
+'联邦小费工资规则。两家餐厅都按每周40小时排班。客流、小费、轮班及14%税款预留为剧情估算。按周均匀分配，本月未触发最低工资补差。',function*(d){
+ const {m,qa,add,pay,say,ask}=d
+ d.head('每小时现金底薪',2.13,['每班8小时，双休。干满4周，底薪一共'+m(340.8)+'。','客人给的小费另算。'])
+ add('四周底薪',340.8)
+ const x=yield ask('早餐和晚餐，你想做哪一班？','两家店排班一样。早餐翻台快，晚餐常有聚会。',[opt('早餐班','早6点到下午2点。能坐公交回家。'),opt('晚餐班','下午4点到夜里12点。住得远要打车，四周多花'+m(150)+'。')])
+ const own=x?2840:1980,all=x?2520:2210
+ 
+ say(x?'试工那晚，一桌客人给了'+m(80)+'小费，顶你近38小时的底薪。':'你一个早上接了十几桌。有的人只喝一杯咖啡，结账时留几枚硬币。')
+ const y=yield ask('两家店都愿意要你，你去哪家？','你应聘的两家店，底薪和排班都一样，分小费的办法不同。',[opt('四个服务员平分小费','哪桌客人给得多，大家都能分到。'),opt('各拿各的小费','客人给你多少，你就拿多少。')])
+ const tips=y?own:all,gross=tips+340.8
+ add('小费',tips)
+ say(`按两家店过去四周的生意算，你负责的桌子一共收到${m(own)}。四个人平分的话，每人${m(all)}。${y?'各拿各的':'平分小费'}，你${d.signed((y?1:-1)*(own-all))}。`)
+ const h=yield ask('上班路上，你愿意花多少时间？',`${x?'搬近了能省下夜里打车的费用。':'住近了就能走路上班。'}`,[opt('继续住原来的合租房','每天来回坐车70分钟。',m(x?1140:990)),opt('搬到店旁边','每天走路来回20分钟。',m(1380))])
+ pay('住房和基本交通',h?1380:990);if(!h&&x)pay('夜间打车',150);pay('预留税款',gross*.14)
+ say('小费也算收入。四周先留'+m(gross*.14)+'准备交税。')
+ const f=yield ask('店里管一顿，其他时间怎么吃？','包括休息日和日用品。',[opt('自己做','带一份饭去上班。',m(545)),opt('下班去吃','在附近找还开门的餐馆。',m(785))])
+ pay('吃饭和日用品',f?785:545)
+ say(`你这4周挣的钱里，${pct(tips,gross)}是小费。客人一分钱都不给，按这里的规定，老板也得把这一周的平均时薪补到${m(7.25)}。`)
+ const fixed=round(d.balance+round(gross*.14)-gross+3200*.86-160)
+ const alt=yield ask('隔壁餐厅开出固定时薪，去吗？',`一样上160小时。隔壁每小时给${m(20)}，没小费也没员工餐。每顿自己多花${m(8)}。算完开销，接下来4周能剩多少？`,[
+  opt('留下拿小费','按这4周的生意算。',m(d.balance)),opt('去隔壁拿固定工资','客人再少也照发。',m(fixed))])
+ d.future=alt?fixed:d.balance
+ qa('客人都不给小费，真就只拿这点钱吗？',`按这家店适用的联邦规则，底薪加小费按工作周平均还不够每小时${m(7.25)}，雇主要补足。`)
+ qa('老板能跟着分小费吗？','老板和经理不能从员工分小费的钱里抽走一份。这里是四名服务员平分。')
+ qa('小费少一半，房租还能交吗？',`小费减半后，四周税前有${m(340.8+tips/2)}。按这次选的住处，住房和交通要${m(h?1380:x?1140:990)}。`)
+ return d.end(`你上${x?'晚':'早'}班，${y?'各拿各的小费':'和同事平分小费'}，${h?'租下了店旁的房间':'继续合租'}。`,`你有${pct(tips,gross)}的收入靠小费。下个月${alt?"去隔壁":"留下"}，4周预计剩${m(d.future)}。${fixed<d.balance?"隔壁工资更高，算上饭钱反而少剩":"扣掉饭钱，隔壁还是多剩"}${m(fixed-d.balance)}。`,'四周')
+})
+
+job('tokyo','日本 东京','便利店店员',1,'多坐70分钟电车，能省多少房租？','日元',.0418,'lc6 lc7 lc8 lc10 paidJP jp1 jp2 jp3',
+'排班按四周估算，月收入已扣税和社保，夜班考虑深夜加成。三套房参考过去挂牌，押金、礼金和报销按剧情合同，未计搬运、换锁及中介费。',function*(d){
+ const {ask,m,pay,qa,say}=d
+ d.head('白班每月到手约',170000,['新宿的便利店全天营业。每班干8小时。','店里报销来回的电车票。'])
+ const w=yield ask('下个月，你想怎么排班？','白班休息1小时，夜班休息2小时。下面是每月到手的钱。',[
+ opt('白班，双休','早8点到下午5点。',m(170000)),opt('夜班，双休','晚10点到早8点。',m(200500)),opt('白班，上四休三','每周少上一天班。',m(138000))])
+ const wage=[170000,200500,138000][w],days=w===2?16:20
+ d.add('到手工资',wage);say([`下午5点交班。跟夜班比，每月少拿${m(30500)}。`,`早上8点下班。这个月上20个夜班，多拿${m(30500)}。`,`这个月多休4天，到手少了${m(32000)}。`][w])
+ const rents=[60000,74980,51000],gifts=[60000,70000,50000]
+ const h=yield ask('离店近一点，还是住得大一点？','签约要押一个月房租。还得另给房东一笔礼金，退房时也拿不回来。',[
+ ['新宿的阁楼','12.6㎡，步行15分钟。'],['笹塚的公寓','19㎡，电车5分钟，单程共25分钟。'],['郊区调布的一居室','20㎡，电车25分钟，单程共50分钟。']].map(([t,s],i)=>opt(t,s+'礼金'+m(gifts[i])+'。',m(rents[i])+'/月')))
+ const rent=rents[h],gift=gifts[h],mins=[15,25,50][h]
+ pay('月租',rent);pay('礼金',gift,'once');pay('住房押金',rent,'hold')
+ say(`拿钥匙就付了${m(2*rent+gift)}，${2*rent+gift>wage?"一个月工资还差"+m(2*rent+gift-wage):"工资还剩"+m(wage-2*rent-gift)}。${h===1?'电车只坐5分钟，算上走路和等车，每天来回50分钟。':`和住${h?'新宿':'调布'}比，每月${h?'省下':'多花'}${m(9000)}，路上${h?'多花':'少花'}约${Math.round(70*days/60)}小时。`}`)
+ const f=yield ask('平时吃饭怎么解决？',w===1?'你上班前，超市刚好开始给便当贴打折标签。':'晚上8点超市才开始打折。你可以先回家，晚点再出来买。',[
+ opt('在店里买便当','一份鸡肉鸡蛋便当'+m(473)+'。下班带走。',m(43000)),opt('去超市抢半价便当','去晚了可能只剩饭团。',m(30000)),opt('自己带饭','休息日做好，分盒冷冻。',m(24000))])
+ pay('三餐',[43000,30000,24000][f]);pay('水电、燃气和手机费',14900)
+ say(`${f?'比在店里买便当省了'+m(f===1?13000:19000)+'。':'按到手工资算，一份便当得干约'+Math.round(473*days*480/wage)+'分钟。'}水电、燃气和手机费还要${m(14900)}。`)
+ const e=yield ask('难得和朋友同一天休息，去哪儿？','下面是整个休息日的花费。',[opt('在家打游戏','买点零食和饮料。',m(1200)),opt('去新宿唱歌','唱完再去居酒屋。',m(7500)),opt('去镰仓看海','坐电车去海边，吃一顿海鲜饭。',m(11000))])
+ pay('休息日出门',[1200,7500,11000][e])
+ const net=round(d.balance+rent+gift)
+ say(`搬家这个月，算上押金和不退的礼金，${d.balance<0?'你得另外掏出':'你还剩'}${m(d.balance)}。下个月不用再交这两笔。`)
+ const off=yield ask('干满半年，家人要来东京玩一周。你能陪几天？',`这半年你出勤超过八成，每周干${w===2?32:40}小时，拿到了10天带薪年假。${w===2?'即使上四休三，也和上五天的人一样多。':'哪怕换成每周干4天、每天8小时，也能拿10天。'}`,[
+  opt('整周都陪家人',`请${w===2?4:5}天假，工资照发。`),opt('只请一天',`连上休息日，能一起玩${w===2?4:3}天。`)])
+ d.leave=off?9:10-days/4
+ qa('搬家第一个月，工资够用吗？',`算上押金和礼金，${d.balance<0?'还得从积蓄里拿':'工资还剩'}${m(d.balance)}。其中${m(rent)}是押金，退房时按合同扣掉应付费用后退回。`)
+ qa('没用完的年假还有几天？',`这次用了${10-d.leave}天。余下${d.leave}天，按你现在的排班还能再休${Math.floor(d.leave/(days/4))}个完整的工作周。`)
+ qa('熬一整夜，8小时都有深夜补贴吗？','法定深夜时段是晚10点到次日早5点，实际工作的时间至少加付25%。休息时间和早5点以后的班另算。')
+ return d.end(`你上${w===1?'夜':'白'}班，住在${['新宿','笹塚','调布'][h]}，单程${mins}分钟。平时${['吃店里的便当','买半价便当','自己带饭'][f]}，放假${['在家打游戏','和朋友去唱歌','去了镰仓'][e]}。`,`陪了家人${off?8-days/4:7}天，还剩${d.leave}天年假。扣掉不退的礼金${m(gift)}，第一年${net*12<gift?'还差':'能存'}${m(net*12-gift)}，押金另算。`,'平时每月',net)
+})
+
+job('truck','美国 芝加哥','长途卡车司机','road','在仓库等了4小时，工资涨了多少？','美元',7.14,'truck fmcsa',
+'以公司提供车辆、燃油、按英里结算的司机合同为例。月度里程、停车、食宿及20%预留为模拟。时限指普通美国州际货运的一般规则。',function*(d){
+ const {ask,m,add,pay,say,qa}=d
+ d.head('每跑一英里挣',.62,['车和油钱公司出。等货不算里程，这份合同也没有等候费。','早上6点出车，8点到了仓库。直到中午，货才装好。'])
+ const x=yield ask('这个月跑哪条线？','两条线第一天都得在外过夜。每英里约1.61公里，右边是税前工钱。',[opt('跑周边城市','跑6200英里，大部分晚上能回家。',m(3844)),opt('跨州跑长途','跑8400英里，18晚睡在驾驶室。',m(5208))])
+ const gross=x?5208:3844
+ add('里程工资',gross);pay('预留税款',gross*.20)
+ say(`那天你白等了4小时，一分等候费都没有。这个月跑${x?8400:6200}英里，预留税款后有${m(gross*.8)}。`)
+ const park=yield ask('中午装好货，今晚在哪儿停车？','你早上6点出车，晚上8点前得停。虽然一班最多能开11小时，但从出车到停车只有14小时，等货也算在内。',[
+  opt('下午6点停','再开6小时。明早要多开一小时。','免费'),opt('晚上7点停','再开7小时，明早能晚起一小时。',m(18))])
+ pay('过夜停车',18*park)
+ say(`今天只开了${8+park}小时。就算一直开到晚上8点，也只能开10小时。${park?'今晚花了'+m(18)+'，明早能多睡一小时。':'这趟少花了'+m(18)+'。'}两边跑完这趟的里程工资一样。`)
+ const h=yield ask('家里那套房还留着吗？',x?'这个月只有12晚睡在家里。':'周末你都在家，平时也常回来。',[opt('留着一居室','自己住。',m(1590)),opt('只租一间卧室','厨房和客厅跟人共用。',m(960))])
+ const rent=h?960:1590
+ pay('房租',rent);say(x?'光算你睡在家里的日子，每晚房租'+m(rent/12)+'。':'换成合租，每月房租能省'+m(630)+'。')
+ const f=yield ask('路上吃什么？','这个月话费和日用还要'+m(170)+'。',[opt('出车带饭','服务区热一下。',m(x?470:350)),opt('在卡车站吃','停车吃份热饭再走。',m(x?910:560))])
+ pay('三餐',x?f?910:470:f?560:350);pay('日用和话费',170)
+ const route=i=>round((i?5208:3844)*.8-rent-170-(i?f?910:470:f?560:350))
+ say(`这个月扣完钱还剩${m(d.balance)}。${x?'在车上过了18夜。':'多数晚上你都在家。'}`)
+ const change=yield ask('下个月还跑这条线吗？','房子不换，吃法也一样。车队下月安排了免费停车位。算完开销分别能剩这么多。',[
+  opt('跑周边','大多数晚上能回家。',m(route(0))),opt('跑跨州','18晚睡在车里。',m(route(1)))])
+ d.future=route(change)
+ qa('白等的4小时能靠晚上多跑补回来吗？','一般货运司机休够10小时再开工，开工后14小时内最多驾驶11小时。早6点开始，等到中午才装完货，通常晚上8点就得停。')
+ qa('每个司机等货都没钱吗？','看合同。有的车队会付等候费。这一份只按里程算，所以在仓库干等也影响收入。')
+ qa('换条线路，吃饭能省多少？','按你选的吃法，跑周边每月比跑跨州少花'+m(f?350:120)+'。')
+ return d.end(`你跑${x?'跨州长途':'周边城市'}，${h?'只租了一间房':'保留了自己的公寓'}，${f?'在卡车站吃饭':'出车带饭'}。`,`下个月跑${change?"跨州":"周边"}，预计剩${m(d.future)}。两条线的差价摊到18晚，平均每晚差${m((route(1)-route(0))/18)}。`)
+})
+
+job('zig','津巴布韦 哈拉雷','手机维修员','notes','才过一晚，工资就买不起两块手机屏了。','津巴布韦金元',7.14/24.3902,'zold zim',
+'2024年9月26日和27日，央行中间价约为每美元14和24.39金元。为比较两天账目，统一按27日折人民币。配件、租金和工资是情境估价。',function*(d){
+ const {ask,m,pay,say,qa}=d
+ standard(d,1400,['2024年9月26日，你在手机店干了一个月，刚发工资。下班还接点私活。','一块进口屏幕卖'+m(560)+'，你的工资够买两块。'],'刚发的工资')
+ const x=yield ask('顾客还没付钱，要先买屏幕吗？',`你报了${m(800)}的包修价，顾客明早才确定修不修。`,[
+ opt('先买下来','万一他不修，这笔钱就压在手里。',m(560)),opt('等他确定再买','今天先不垫钱。')])
+ if(!x)pay('买屏幕',560)
+ say('第二天，顾客说修。偏偏本币贬值了。供货商的美元报价没变，昨天的屏幕今天要'+m(976)+'。')
+ const y=yield ask(x?'这单还接吗？':'修好了，怎么交货？',x?'照昨天的价格修，你得倒贴'+m(176)+'。':'你买得早，手里那块屏还按昨天的成本算。',x?
+ [opt('按原价修','自己补差价，留下老顾客。'),opt('把手机退回去','不进货，这单不挣钱。')]:
+ [opt('请顾客来店里取','按原价收钱。',m(800)),opt('下班后送上门','来回一小时，另收'+m(100)+'。',m(900))])
+ if(x&&!y)pay('买屏幕',976)
+ if(!x||!y)d.add('换屏收款',x?800:800+100*y)
+ say(x&&y?'顾客拿走了手机。':`这单${x?'亏了':'赚了'}${m(d.balance-1400)}。`)
+ const order=yield ask('又有人出钱换屏。这次还接吗？',`顾客愿意付${m(1100)}。进货要${m(976)}，可以先收配件钱。`,[opt('先收配件钱，再下单','装好再收手工费。','赚'+m(124)),opt('只接两单清洁','不用进货，每单收'+m(55)+'。','赚'+m(110))])
+ if(order)d.add('清洁两部手机',110)
+ else{d.add('顾客预付配件费',976);pay('第二块屏幕',976);d.add('换屏手工费',124)}
+ const earned=d.balance-1400
+ say(`今天接的活合起来，${earned<0?'还亏了':'赚了'}${m(earned)}。${earned<0?'第二笔工钱还没填上第一单的亏空。':''}`)
+ const h=yield ask('房东也按美元重算了房租，怎么办？',`房租从${m(560)}涨到了${m(976)}。菜钱和车费还得留${m(420)}。`,[opt('继续一个人住','整间房归你。',m(976)),opt('和堂哥合住','把房间隔开，平摊房租。',m(488))])
+ pay('房租',h?488:976);pay('菜钱和车费',420)
+ say(`按今天的汇率，付完房租和日常开销，${d.balance<0?'还差':'还剩'}${m(d.balance)}。`)
+ const price=yield ask('老顾客想订明天的维修，今天怎么报价？',`他要换同款屏。今天收全款可以马上进货，但他想要折扣。`,[
+  opt('今天收款，马上买屏','明天装好，今天先把钱收齐。',m(1050)),opt('明天按进货价另收手工费','顾客嫌麻烦，可能去别家。','手工费'+m(124))])
+ if(!price){d.add('第三位顾客全款',1050);pay('为明天备货',976)}
+ say(price?'顾客去了隔壁能直接报总价的店。这单没挣到钱。':`屏幕已经买好，手里多了${m(74)}。明天就算再涨价也不用倒贴。`)
+ qa('老板少发工资了吗？','一分没少。按央行汇率折成美元，昨天能换约100美元，今天只能换约57美元。')
+ qa('为什么房租也跟着涨？','房东约定用美元定价，结账时换成本地货币。要是合同写死了本币租金，结果就不同。')
+ qa('下次怎么跟顾客报价？',`配件成本一夜多了${m(416)}。顾客先付配件款，当天就能下单，你再另收手工费。`)
+ return d.end(`你${x?y?'没接第一单维修':'照原价修了手机':'提前买下了屏幕'}，${h?'跟堂哥合住':'继续自己住'}。`,'昨天一个月工资能买两块屏幕，今天只够买一块。折成美元，你的工资一夜缩水约43%。','付完这个月房租和生活费')
+})
+
+job('zurich','瑞士 苏黎世','便利店店员',2,'上三休四，年假和养老金还有多少？','瑞郎',8.39,'sick prem med deductible pen base first lc16 lc17 pay zh1 zh2',
+'模拟24岁、无子女、在加油站便利店工作。按全职税前3910瑞郎及相应工时估算到手，十三薪按多一个月净收入计。医保用2026年苏黎世一区家庭医生险，雇主已保意外，不计保费补贴。职业养老只比较25至34岁法定最低储蓄。次年用相同到手工资和开支作比较，未预测扣款与保费调整。',function*(d){
+ const {ask,m,qa,pay,say}=d,wages=[3325,2741,2120],pen=w=>Math.max(3780,[3910,3128,2346][w]*13-26460)*.07
+ d.head('上三休四，每月到手约',2120,['你今年24岁，在加油站的便利店上班。','每天工作8小时24分，有十三薪。三种合同每年都能带薪休4.4周。'])
+ const w=yield ask('每周上几天班？','全职有22天年假。一周上三天班，请3天假就能休一整周。',schedule.map((s,i)=>opt(s,`每周工作${[42,33.6,25.2][i]}小时。`,m(wages[i])+'/月')))
+ const wage=wages[w],days=5-w
+ d.add('到手工资',wage)
+ say(`先不扣年假和节假日，一年排${days*52}天班。${w===2?'比曼谷单休的酒店前台少156天。':'每周休'+(7-days)+'天。'}公司和你一起交养老保险。${w===2?'等你满25岁，按最低标准算，每年存进职业养老金的钱只有全职的约六分之一。':''}医保得自己买。`)
+ const p=yield ask('每月少交点，还是看病时少掏点？','两份医保保的项目一样。每年看病先自己付到下面的金额，超过后一般再付一成。',[
+ opt('看病少掏钱','每年先自付'+m(300)+'。',m(402.9)+'/月'),opt('每月少交钱','每年先自付'+m(2500)+'。',m(282.3)+'/月')])
+ pay('个人医保',p?282.3:402.9)
+ say(`${p?'一年少交':'一年多交'}${m(120.6*12)}保费。要是全年有${m(3000)}符合报销条件的门诊费，你自己要付${m(p?2550:570)}。每年能重选，过了50岁也能换。`)
+ const h=yield ask('下班回家，你愿意跟人合租吗？','房租和医保都要自己付。',[opt('合租，自己住一间','共用厨房和露台，包水电和网费。骑车15分钟到店。',m(840)),opt('独住29㎡的公寓','有浴缸和厨房。坐公交，单程共25分钟。水电和车票另算。',m(1469))])
+ pay('月租',h?1469:840);pay('交通、通信和杂费',h?215:65)
+ say(`房租占到手工资的${pct(h?1469:840,wage)}。${h?'另付水电、车票和手机费':'另付手机费和日用品'}${m(h?215:65)}。`)
+ const f=yield ask('平时怎么吃？',`附近的店一张披萨卖${m(17)}。`,[opt('自己做饭','到超市买肉、鸡蛋和蔬菜。',m(370)),opt('每周出去吃一顿','其余时间自己做。',m(500)),opt('经常下馆子','偶尔约朋友吃奶酪火锅。',m(775))])
+ pay('三餐',[370,500,775][f])
+ say(`付完饭钱，这个月${d.balance<0?'已经超支':'还剩'}${m(d.balance)}。`)
+ const e=yield ask('休息日去哪儿？',`四个没满25岁的朋友合买青年日票，平摊下来每人${m(20)}就能坐一天火车。`,[
+ opt('骑车去湖边','自己带三明治。','免费'),opt('每周坐火车去玩','这个月去四次，带上自己做的午饭。',m(80)),opt('去雪山住一晚','包括缆车、住宿和往返车票。',m(415))])
+ pay('休息日出游',[0,80,415][e])
+ const annual=d.balance*12+wage
+ say(`照这个月的花法，加上第13个月工资${m(wage)}，一年${annual<0?'还差':'能存'}${m(annual)}。即使上全职，这份工资也排在瑞士最低的一成。`)
+ const target=w===2?0:2
+ const projection=i=>round(annual+13*(wages[i]-wage))
+ const contract=yield ask('明年满25岁，店长问你要不要换合同。','明年开始攒职业养老金。你和公司一起交，这笔钱不算到手工资。下面是每年的存入额。',[w,target].map(i=>opt(schedule[i],`每月到手约${m(wages[i])}，一年排${(5-i)*52}天班，没扣假期。`,m(pen(i))+'/年')))
+ const j=contract?target:w
+ d.future=projection(j);d.annual=round(annual);d.pension=round(pen(j))
+ qa('要是这一年总跑医院，自己最多掏多少？',`只算基本医保覆盖、按一成分摊的普通门诊，你先付${m(p?2500:300)}，超过后自己再付的部分一年最多${m(700)}，合计${m(p?3200:1000)}。保费另算。`)
+ qa('每周只上三天班，老了也能领养老金吗？',`有。这三份合同都交基础养老保险。按明年开始算的职业养老金最低方案，干三天每年存入${m(pen(2))}，干五天存入${m(pen(0))}。工资拿六成，职业养老储蓄却只有约六分之一。`)
+ qa('过了50岁，还能换自付额吗？',`可以。基本医保每年都能按期申请调整。到了26岁会进入成人保费组，50岁不会再单独分一档。按这家保险公司今年的报价，你选的方案成人每月交${m(p?423.2:543.8)}。`)
+ qa('这份工作在瑞士算高薪吗？',`这份工作排在工资最低的10%里。把十三薪摊进去，统一按每周40小时折算，每月税前约${m(3910*13/12*40/42)}。瑞士2024年工资最低的一成，分界线是${m(4635)}。`)
+ qa('上三天和上五天，一年能差多少钱？',`按你选的生活方式，上三休四比上五休二一年少拿${m((3325-2120)*13)}，少排104天班。`)
+ return d.end(`你${schedule[w]}，${h?'自己住一套小公寓':'和室友合租'}。${['平时自己做饭','每周出去吃一顿','经常下馆子'][f]}，休息日${['骑车去湖边','和朋友坐火车出游','去雪山住了一晚'][e]}。`,`今年算上十三薪，一年${annual<0?"还差":"能存"}${m(annual)}。明年${schedule[j]}，${contract?"按同样的花销，一年"+(d.future<0?"还差":"能存")+m(d.future)+"。":""}你和公司另存${m(pen(j))}进职业养老金。`)
+})
+
+const legacy={};
+job('factory','德国 柏林','汽车零件厂装配工','mill','年假30天，还能拿奖金换8天假。','欧元',7.8,'de ig ig2 child berlin cn cn5',
+'按适用德国金属行业集体协议、在厂五年、首次申请且获批的会员设计。工资、净奖金及分摊家用是估算。旅行按父女两人预算。结算看七月账单，缩短工时从下月起。全年对比按2026年柏林日历演算，不重复算一次性的8天假。',function*(d){
+ const {m,ask,qa,say,pay,add}=d
+ standard(d,2260,['早6点上班，午休半小时，下午1点半下班。每天工作7小时，双休。','每年30天带薪年假。女儿7岁，家里每月另领儿童津贴'+m(259)+'。'])
+ add('儿童津贴',259)
+ const bonus=yield ask('7月发奖金，拿钱还是多休8天？','你在厂里干了5年。按厂里的工会协议，干满两年、家里有不到12岁的孩子，就能申请把这笔奖金换成带薪假。',[
+ opt('拿奖金','照常休30天年假。','多拿'+m(540)),opt('多休8天','这8天工资照发，放弃这笔奖金。','共38天')])
+ add('七月到手奖金',bonus?0:540)
+ say(bonus?`请8天假，连上前后两个周末，能一口气休12天。你原来的30天年假一天都没用。`:`算上工资、奖金和儿童津贴，7月一共收到${m(3059)}。`)
+ const trip=yield ask('女儿放暑假了，带她去哪儿？','你们有12天时间。出门住11晚，下面是父女两人的总价。这个月家里还有'+m(1300)+'的固定开销。',[
+ opt('去德国北边的海滨城市罗斯托克',`火车${m(120)}，住宿${m(1100)}，吃饭和门票${m(420)}。`,m(1640)),
+ opt('飞到泰国玩',`机票${m(1380)}，住宿${m(330)}，吃饭和门票${m(260)}。`,m(1970)),
+ opt('留在柏林','去动物园和露天泳池，晚上回家住。',m(130))])
+ const cost=[1640,1970,130][trip]
+ pay('分摊房租、餐费、交通和家用',1300);pay('父女俩的假期',cost)
+ say([`火车票比飞泰国便宜${m(1260)}，住11晚却贵了${m(770)}。`,`光机票就比去德国海边贵${m(1260)}。当地吃住便宜，整趟下来只多花${m(330)}。`,`你俩在家玩了12天，比去海边省了${m(1510)}。`][trip]+`今年还剩${bonus?30:22}天年假。`)
+ const shorter=yield ask('下个月起，每周五都想休息吗？','这家厂允许全职干满两年的员工申请缩短工时，期限6到24个月。厂里同意你先试一年，到期恢复。下面只算工资。',[
+ opt('上五休二','每天7小时。按全年算有30天年假，能休6周。',m(2260)+'/月'),
+ opt('上四休三','每天7小时，周五到周日连休。按全年算有24天年假，也能休6周。',m(1808)+'/月')])
+ const days=shorter?181:224,delta=243*8-days*7
+ say(shorter?`从下个月起，工资降到${m(1808)}，每月少拿${m(452)}。儿童津贴照领。`:`你每周五照常上班，每月工资还是${m(2260)}。比上四休三多拿${m(452)}。`)
+ qa('在德国，进汽车厂都能这样休吗？','要看工厂和合同。这家厂执行金属行业的集体协议，孩子不到12岁、同住且工龄满两年，才按这里的育儿条件申请换假。换家厂，这8天可能就没有了。')
+ qa('换家没这些福利的厂，会差多少？','假设另一家厂每周上五天，每天8小时，年假20天。同样在柏林，按这个日历要上234天班，一年多干'+(234*8-days*7)+'小时。')
+ qa('一年上班的天数怎么算的？',`按2026年柏林日历，${shorter?'周一到周四共209天，减4天公共假期和24天年假':'周一到周五共261天，减7天公共假期和30天年假'}。国内按全年248个制度工作日，再休5天年假，每天8小时，不加班。`)
+ qa('孩子的津贴一年有多少钱？',`按2026年的标准，一个孩子一年${m(259*12)}。符合条件就能领，不随你每周少上一天班而减少。`)
+ d.future=shorter?1808:2260
+ return d.end(`你${bonus?'把奖金换成了假':'领了奖金，用了8天年假'}，和女儿${['去了德国海边','飞去泰国','留在柏林过暑假'][trip]}。下个月开始${shorter?'上四休三':'继续双休'}。`,`照新班表干满一年，上班${days}天，休息${365-days}天。${shorter?'休息的日子比上班还多。':''}和国内双休、休5天年假比，少干${delta}小时。按8小时工作制，约等于少上${Math.round(delta/8)}天班。`,'这个月度完假')
+})
+
+job('havana','古巴 哈瓦那','食堂厨师','cuba','突然停电，刚买的一冰箱肉怎么办？','古巴比索',7.14/320,'power cuba',
+'2024年10月全国大停电。只算母子两人的应急预算。价格和经历为剧情模拟，假设每美元换320比索，不能按银行牌价推断家庭购买力。',function*(d){
+ const {ask,m,pay,qa,say}=d
+ d.head('剩下的买菜钱',3000,['2024年10月，你和母亲住在一起。','这个月的工资扣掉房租和药钱，只剩这笔钱。'])
+ d.add('手头的买菜钱',3000,'opening')
+ const x=yield ask('市场来了批便宜鸡肉，买多少？','两个人吃一顿，平时要'+m(180)+'，今天只要'+m(120)+'。',[opt('买5顿的量','冰箱里留点空。',m(600)),opt('买够10顿','省得再来排队。',m(1200))])
+ const size=x?10:5;pay('鸡肉',size*120)
+ say('下午，全国电网出了故障。家里的电炉和冰箱一起停了。')
+ const n=Math.floor(size/2)
+ const h=yield ask('冰箱里的鸡肉怎么办？','舅舅家有发电机，邻居家有燃气灶。',[opt('和邻居几家一起做饭',`趁肉还新鲜，当天就做。分给邻居后，你家能吃${n}顿。`),opt('叫车送去舅舅家冷冻',`能留下${size}顿，来回车费另付。`,m(650))])
+ const kept=h?size:n,avg=(size*120+650*h)/kept;pay('送肉的车费',h*650)
+ say(`算上${h?'车费':'分出去的肉'}，原来${m(120)}一顿的鸡肉，现在每顿${m(avg)}。`)
+ const f=yield ask('停电第三天，小店开门了。再买点什么？','家里还有米。店主说下一次到货得等几天。',[opt('买四顿罐头','不用开火就能吃。',m(900)),opt('先买两顿面包','剩下的钱留着应急。',m(280))])
+ pay(f?'面包':'罐头',f?280:900)
+ qa('停电是确有其事吗？','2024年10月18日，古巴全国电网发生故障。接下来几天供电反复中断，各家恢复供电的时间不同。')
+ qa('当时少买一点会更划算吗？',h?`同一趟车要花${m(650)}。买5顿每顿${m(250)}，买10顿每顿${m(185)}。`:'按邻居这次的分法，买5顿能留2顿，买10顿能留5顿。')
+ qa('这些钱还能买几顿肉？',`要是恢复平时的价格，剩下的钱能买${Math.floor(d.balance/180)}顿两个人吃的鸡肉。`)
+ return d.end(`你买了${size}顿鸡肉，${h?'送到舅舅家':'跟邻居分了'}，自家留下${kept}顿。又买了${f?'两顿面包':'四顿罐头'}。`,`特价肉最后每顿比平时还贵${m(avg-180)}。`,'买菜钱')
+})
+
+for(const j of jobs.splice(-2)) legacy[j.id]=j;
+job('andes','秘鲁 拉林科纳达','金矿工人','andes','白干25天，换3天给自己挖金，值吗？','索尔',1.88,'pe',
+'采用国际劳工组织报道中的一种结算方式。矿石价格、日薪和食宿为情境估算。三档收成等概率抽取，只用于试玩。',function*(d){
+ const {ask,m,qa,say,pay,add}=d
+ d.head('带上山的积蓄',360,['你到了安第斯山脉的一座金矿小镇。','矿主不开月薪。先给他干25天，接下来3天，挖出来的归你。'])
+ add('原有积蓄',360,'opening')
+ const x=yield ask('山上有两份活，你干哪份？','两份活都干28天。',[opt('在仓库搬货',`每天结清${m(32)}。`,m(896)),opt('跟矿队挖金','前25天没有工钱。最后3天，挖多少拿多少。')])
  if(!x)add('25天工钱',800)
  say(x?'接下来25天没有收入，你得靠带来的钱过日子。':'搬货每天都有钱拿。旁边的矿工要等到第26天，才开始给自己干。')
  const h=yield ask('这28天住哪儿？','下山还要留'+m(40)+'买车票。下面的价格都包饭。',[opt('住矿场宿舍','步行5分钟。',m(320)),opt('和老乡挤一间','单程35分钟。',m(245))])
@@ -497,61 +1205,8 @@ job('electric','加拿大 多伦多','建筑电工','wire','郊区工地多发�
  return d.end(`你在${x?'郊区':'家附近'}干活，${t?'买了检测仪':'按月租检测仪'}，住${h?'一居室':'合租房'}。`,`郊区补贴扣完税，自己开车每月倒贴${m(70.8)}。拼车能多留${m(79.2)}，却要多花40小时通勤和等人。`)
 })
 
-job('factory','德国 柏林','汽车零件厂装配工','mill','女儿暑假有免费托管，还要拿奖金换8天假吗？','欧元',7.8,'de ig ig2 child hort berlinSchool leaveDE berlin cn cn5',
-'柏林，2026年。你是适用金属行业集体协议的工会会员，已在厂里干了五年，首次为同住的7岁女儿申请换假。换假和缩短工时均假设提前申请并获批。女儿在开放式全日制小学读书，托管合同含假期。按每周工作5天、30天年假的合同演算。7月只算个人工资、儿童津贴和自己承担的开销。税后奖金、父女旅行和家庭支出为情境估计。短工时工资按比例估算。全年对比用2026年柏林日历，额外换的假不计入常规年假。',function*(d){
- const {m,ask,qa,say,pay,add}=d
- standard(d,2260,['早上6点开工，午休半小时，下午1点半下班。每天工作7小时，双休。','每年30天带薪年假。女儿7岁，每月另领儿童津贴'+m(259)+'。'])
- add('儿童津贴',259)
- const bonus=yield ask('暑假有免费托管，还拿奖金换假吗？',`柏林小学一到三年级的孩子，暑假也能免费托管。你在厂里干了5年，女儿还不到12岁。按工会协议，你能把7月的奖金换成8天带薪假。`,[
-  opt('拿奖金','照常休30天年假。','多拿'+m(540)),opt('换8天带薪假','放弃这笔奖金，休假时照发工资。','共38天')])
- add('七月到手奖金',bonus?0:540)
- let extra=bonus?8:0,annual=30
- const leave=()=>`还剩${annual}天年假${extra?'，另有'+extra+'天换来的假':''}。`
- say(bonus?`你用${m(540)}换来8天假，平均一天${m(67.5)}。原来的30天年假一天没动。`:`工资、奖金和儿童津贴加起来，7月一共收到${m(d.balance)}。`)
- const care=yield ask('暑假第一周，谁来带女儿？','你已经给女儿办好了暑假托管。周一到周五，早上7点半到下午4点。你爱人送她，你下班去接。',[
-  opt('去免费托管班','你照常上班，下午两点就能接她。','不花钱，不请假'),
-  opt('请5天假陪她',bonus?'用换来的假，30天年假都留着。':'用5天年假，陪她一整周。','休5天')])
- if(care){if(bonus)extra-=5;else annual-=5}
- d.care=care;d.careDays=care?0:5
- say((care?'这5天你陪女儿去图书馆、骑车。':'五天托管费一分钱没交。你每天两点接到女儿，还能一起过个下午。')+leave())
- const length=yield ask('接下来想带女儿出去玩几天？','这趟用年假。把前后两个周末连起来，能多休4天。其余时间女儿还能去托管班。',[
-  opt('请5天，连休9天','周六出发，下个周日回来。','住8晚'),
-  opt('请8天，连休12天','周三出发，隔一周的周日回来。','住11晚')])
- const days=length?8:5,nights=length?11:8
- annual-=days
- pay('自己分摊的房租、交通和家用',1300)
- say(`这个月你要分摊${m(1300)}房租和家用。还剩${m(d.balance)}，超过这个数就得动用积蓄。`)
- const rail=120,flight=1380,hotel=nights*100,thaiHotel=nights*30,fun=length?420:320,thaiFun=length?260:200
- const costs=[rail+hotel+fun,flight+thaiHotel+thaiFun,length?130:100]
- const trip=yield ask('女儿想看海，你们去哪儿？',`下面是父女两个人玩${nights+1}天的总价。`,[
-  opt('去德国北部海滨城市罗斯托克',`火车${m(rail)}，住宿${m(hotel)}，吃饭和门票${m(fun)}。`,m(costs[0])),
-  opt('飞去泰国',`机票${m(flight)}，住宿${m(thaiHotel)}，吃饭和门票${m(thaiFun)}。`,m(costs[1])),
-  opt('留在柏林','跟女儿商量，去附近的湖边和动物园。',m(costs[2]))])
- pay('父女俩的假期',costs[trip])
- say(trip===2?`留在柏林比去德国海边省下${m(costs[0]-costs[2])}。`:`去泰国的机票贵${m(flight-rail)}，吃住和门票却便宜${m(hotel+fun-thaiHotel-thaiFun)}。玩${nights+1}天，两趟只差${m(costs[1]-costs[0])}。`)
- annual+=2
- const use=yield ask('厂里把两天年假补给你了，怎么用？',`休年假时你发了两天烧。你及时通知了工厂，医生也开了这两天不能工作的证明。按德国法律，这两天不扣年假。${leave()}`,[
-  opt('再陪女儿休个长周末','申请下周五和再下个周一休假，厂里已同意。','连休4天'),
-  opt('留到秋假','这两天照常上班，女儿去免费托管班。','留2天')])
- if(!use)annual-=2
- d.annualLeave=annual;d.extraLeave=extra
- say((use?'女儿去找同学玩了，你留了两天假给秋天。':'你只请了两天假，连着周末，父女俩又一起休了四天。')+leave())
- const shorter=yield ask('明年想每周五都休息吗？','你在厂里干了5年，符合全职满两年的条件。厂里同意你把每周35小时改成28小时，先试一年，到期恢复。下面只算工资，儿童津贴照领。',[
-  opt('继续上五休二','每天7小时。全年30天带薪年假，能休6周。',m(2260)+'/月'),
-  opt('改成上四休三','每天7小时，周五到周日连休。全年24天带薪年假，也能休6周。',m(1808)+'/月')])
- const work=shorter?181:224,delta=243*8-work*7
- d.future=shorter?1808:2260
- say(shorter?`每月少拿${m(452)}，换来每周五都能休息。儿童津贴还是每月${m(259)}。`:`工资还是每月${m(2260)}，比上四休三多拿${m(452)}。`)
- qa('柏林小学生放暑假都能免费托管吗？','一到三年级免费，需要先办手续。你女儿申请的是早上7点半到下午4点，假期也能用。想更早送或更晚接，要另外申请。四年级起一般要看家庭收入等情况。')
- qa('休假时生病，可以直接晚两天回去上班吗？','不能自己延长假期。及时通知单位并按要求证明丧失工作能力后，这两天不扣年假。想哪天再休，得重新申请。')
- qa('在德国，进汽车厂都能休这么多天吗？','要看工厂和合同。假设另一家厂每周上五天，每天8小时，年假20天。按同一份日历，一年要上234天班，比你多干'+(234*8-work*7)+'小时。')
- qa('一年上班的天数怎么算的？',`用2026年柏林日历举例，${shorter?'周一到周四共209天，减4天公共假期和24天年假':'周一到周五共261天，减7天公共假期和30天年假'}。没再算拿奖金换的假。国内按全年248个制度工作日，再休5天年假，每天8小时，不加班。`)
- qa('儿童津贴一年能领多少？',`按2026年的标准，一个孩子一年${m(259*12)}。按这次的泰国报价，攒${Math.ceil((flight+thaiHotel)/259)}个月就够父女俩的机票和住宿。`)
- return d.end(`你${bonus?'把奖金换成了8天假':'拿了奖金'}。暑假第一周${care?'你请假陪女儿':'女儿去了免费托管班'}，后来你们${['去了德国海边','飞去泰国','留在柏林'][trip]}，一起休了${nights+1}天。${leave()}`,`如果全年都${shorter?'上四休三':'上五休二'}，按2026年日历，上班${work}天，休息${365-work}天。${shorter?'休息的日子比上班还多。':''}和国内双休、休5天年假比，少干${delta}小时。按8小时工作制，约等于少上${Math.round(delta/8)}天班。`,'7月付完开销')
-})
-
 // The bands describe reported individual income, not ore grades or strike rates.
-function goldBoard(rand){
+function goldBoard15(rand){
  const pool=Array.from({length:374},(_,i)=>i)
  return Array.from({length:9},()=>{
   const k=pool.splice(Math.floor(rand()*pool.length),1)[0]
@@ -562,7 +1217,7 @@ function goldBoard(rand){
 job('gold','津巴布韦 克奎克韦','淘金人','gold','干满22天，能分到多少钱？','美元',7.14,'goldData informal gang',
 '借用2020年卡多马和舒鲁圭两地374人的个人月收入分布，混合计薪方式。7人没有收入，212人挣了不到100美元，130人挣了100到500美元，24人超过500但不超过1000美元，1人超过1000美元。每月从374份样本中不放回抽9份，各档均匀抽两次取小值，最高档模拟上限2000美元。日薪、分成、费用和借款是剧情设定。',function*(d){
  const {m,ask,add,pay,say,qa}=d
- const boards=Array.from({length:3},()=>goldBoard(d.rand))
+ const boards=Array.from({length:3},()=>goldBoard15(d.rand))
  d.head('全部积蓄',30,['你在哈拉雷修手机，每月能挣'+m(50)+'。听说有人挖金一个月挣了你两年的工资，你也来了。','一个月干22天。吃住和路费得先付'+m(60)+'，还差'+m(30)+'，朋友愿意借给你。'])
  let wallet=30,debt=0,total=0,month=0,stop=false
  const income=[],picked=[]
@@ -600,36 +1255,6 @@ job('gold','津巴布韦 克奎克韦','淘金人','gold','干满22天，能分�
  if(!picked.length)qa('当时要是选分成呢？','头一个月，九支队伍里个人分成最高有'+m(Math.max(...boards[0]))+'，最低只有'+m(Math.min(...boards[0]))+'。')
  return d.end(`${stop?'你决定离开矿区。':''}你干了${month*22}天，${month>1?'每月分别挣了'+income.map(v=>m(v)).join('、'):'挣了'+m(total)}。吃住和路费一共${m(month*60)}。${debt?'还欠朋友'+m(debt)+'。':'还清欠款后，手里有'+m(wallet)+'。'}`,
  picked.length?`如果一直拿日薪，扣掉开销能挣${m(month*72)}。${debt?'你来这里是想发财的，现在连回家的路费都得借。':net===month*72?'两种办法刚好打平。':'你这次'+d.signed(net-month*72)+'。'}`:'手里的钱还包括你出发时的积蓄。这里只算这趟挣的。',month+'个月',net)
-})
-
-job('havana','古巴 哈瓦那','食堂厨师','cuba','5公斤鸡腿，差不多是半个月工资。','古巴比索',7.14/325,'cookCU taxCU pesosCU power cuba',
-'2024年10月的哈瓦那。没查到当地食堂厨师的工资单，参考当年奥尔金一家国企招聘厨师的月薪2540比索。假设无奖金，扣5%社保，低于当时个税起征点。参考停电期间民间汇率，每美元325比索，按7.14元折算。5公斤鸡腿和大米参考当年年底哈瓦那价格，并非停电当天的报价。排班、家用、应急餐和其他价格为剧情估算。',function*(d){
- const {ask,m,add,pay,qa,say}=d
- const gross=2540,insurance=gross*.05,wage=gross-insurance
- add('食堂月薪',gross);pay('个人社保',insurance);pay('母亲的药费',250);pay('水电和车费',150)
- d.head('每月到手约',wage,['2024年10月。每天工作8小时，双休。',
-  `家里不用交房租。给母亲买药花了${m(250)}，水电和车费花了${m(150)}。这个月你和母亲还剩${m(d.balance)}买菜。`])
- const x=yield ask('下班路上，鸡腿打折了。买多少？',`家里还有米和豆子。你俩一顿吃半公斤鸡腿。买5公斤，就得花掉半个月工资。`,[
-  opt('买2公斤','够两个人吃4顿。',m(600)),opt('买5公斤','够吃10顿，每顿能省'+m(30)+'。',m(1200))])
- const size=x?10:4,price=x?1200:600
- pay('鸡腿',price)
- say(`买完鸡腿，手里还有${m(d.balance)}。10月18日，古巴全国电网瘫痪。你家的冰箱和电炉都停了。`)
- const h=yield ask('刚买的鸡腿怎么办？','隔壁几家正凑在一起用燃气灶做饭。舅舅家有发电机，冰箱还开着。',[
-  opt('分一半给邻居','大家一起做饭，你和母亲能分到'+size/2+'顿。','不用花钱'),opt('叫车送到舅舅家','把肉冻起来，能留下全部'+size+'顿。来回车费要自己出。',m(500))])
- const kept=h?size:size/2,unit=(price+500*h)/kept
- pay('送鸡腿的车费',500*h)
- say(`${h?'算上来回车费':'分了一半给邻居'}，原来${m(price/size)}一顿的鸡腿，现在每顿合${m(unit)}。你还有${m(d.balance)}。`)
- const s=yield ask('食堂有发电机，你愿意换到晚班吗？','接下来三天，单位给附近居民做晚饭。两班工资一样。',[
-  opt('继续上早班','下午两点回家陪母亲。晚饭还得自己想办法。'),
-  opt('改上晚班','晚上九点下班。食堂管晚饭，还能给母亲带一份。')])
- say(s?`你和母亲这三天的晚饭都有着落了。按街口一份饭${m(100)}算，六份饭值${m(600)}。`:'下午两点你就到家了。母亲说家里还没来电，街口的小店倒是开门了。')
- const f=yield ask(s?'家里还要备点什么？':'今晚吃什么？',`你手里还有${m(d.balance)}。${s?'店主说下次进货要等几天。':'你俩在家都没法开火。'}`,[opt(s?'补一公斤大米':'买两份热饭',s?'等来电以后再煮。':'拎回家就能吃。',m(s?250:200)),opt('买面包和罐头','够两个人吃两顿。',m(300))])
- pay(f?'面包和罐头':s?'大米':'两份热饭',f?300:s?250:200)
- qa('一个月工资真只够买两袋鸡腿吗？',`按这次的价格，两袋要${m(2400)}，你整月到手${m(wage)}，还剩${m(wage-2400)}。这还没付水电和药费。`)
- qa('这份工资是怎么来的？',`参考2024年古巴奥尔金一家国企招厨师的月薪${m(gross)}，扣掉${m(insurance)}社保。哈瓦那这家食堂的实际工资可能不同。`)
- qa('古巴当时真的全国停电了吗？','2024年10月18日古巴全国电网发生故障。此后几天，供电反复中断，各家恢复供电的时间不一样。')
- qa('为什么折成人民币这么少？','这局采用停电时当地民间市场的汇率。银行牌价和民间汇率差别很大。工资和鸡肉都用比索算，换个显示货币，一袋鸡腿还是要花掉将近一半工资。')
- return d.end(`你在食堂干了一个月，到手${m(wage)}。买了${x?5:2}公斤鸡腿，${h?'叫车送去了舅舅家':'和邻居分了一半'}。你${s?'换到晚班，带回了母亲的晚饭':'留在早班，下午回家陪母亲'}。`,`光是这${kept}顿鸡腿，连同${h?'车费':'分给邻居的那份'}，就花了月工资的${pct(price+h*500,wage)}。剩下的钱还要用到月底。`,'停电第三天，手里')
 })
 
 job('nurse','英国 曼彻斯特','医院护士','hospital','同样干三天，周日白班比平日夜班多拿多少？','英镑',9.1,'nhs26 night leave pensionUK',
@@ -751,7 +1376,7 @@ job('tips','美国 达拉斯','餐厅服务员','diner','时薪只够买杯咖�
  add('四周底薪',340.8)
  const x=yield ask('早餐和晚餐，你想做哪一班？','两家店排班一样。早餐翻台快，晚餐常有聚会。',[opt('早餐班','早6点到下午2点。能坐公交回家。'),opt('晚餐班','下午4点到夜里12点。住得远要打车，四周多花'+m(150)+'。')])
  const own=x?2840:1980,all=x?2520:2210
- 
+
  say(x?'试工那晚，一桌客人给了'+m(80)+'小费，顶你近38小时的底薪。':'你一个早上接了十几桌。有的人只喝一杯咖啡，结账时留几枚硬币。')
  const y=yield ask('两家店都愿意要你，你去哪家？','你应聘的两家店，底薪和排班都一样，分小费的办法不同。',[opt('四个服务员平分小费','哪桌客人给得多，大家都能分到。'),opt('各拿各的小费','客人给你多少，你就拿多少。')])
  const tips=y?own:all,gross=tips+340.8
@@ -865,57 +1490,7 @@ job('zurich','瑞士 苏黎世','便利店店员',2,'上三休四，年假和养
  return d.end(`你${schedule[w]}，${h?'自己住一套小公寓':'和室友合租'}。${['平时自己做饭','每周出去吃一顿','经常下馆子'][f]}，休息日${['骑车去湖边','和朋友坐火车出游','去雪山住了一晚'][e]}。`,`算上第13个月工资${m(wage)}，按这个月的开销，一年${annual<0?'还差':'能存'}${m(annual)}。`)
 })
 
-const legacy={};
-job('factory','德国 柏林','汽车零件厂装配工','mill','年假30天，还能拿奖金换8天假。','欧元',7.8,'de ig ig2 child berlin cn cn5',
-'按适用德国金属行业集体协议、在厂五年、首次申请且获批的会员设计。工资、净奖金及分摊家用是估算。旅行按父女两人预算。结算看七月账单，缩短工时从下月起。全年对比按2026年柏林日历演算，不重复算一次性的8天假。',function*(d){
- const {m,ask,qa,say,pay,add}=d
- standard(d,2260,['早6点上班，午休半小时，下午1点半下班。每天工作7小时，双休。','每年30天带薪年假。女儿7岁，家里每月另领儿童津贴'+m(259)+'。'])
- add('儿童津贴',259)
- const bonus=yield ask('7月发奖金，拿钱还是多休8天？','你在厂里干了5年。按厂里的工会协议，干满两年、家里有不到12岁的孩子，就能申请把这笔奖金换成带薪假。',[
- opt('拿奖金','照常休30天年假。','多拿'+m(540)),opt('多休8天','这8天工资照发，放弃这笔奖金。','共38天')])
- add('七月到手奖金',bonus?0:540)
- say(bonus?`请8天假，连上前后两个周末，能一口气休12天。你原来的30天年假一天都没用。`:`算上工资、奖金和儿童津贴，7月一共收到${m(3059)}。`)
- const trip=yield ask('女儿放暑假了，带她去哪儿？','你们有12天时间。出门住11晚，下面是父女两人的总价。这个月家里还有'+m(1300)+'的固定开销。',[
- opt('去德国北边的海滨城市罗斯托克',`火车${m(120)}，住宿${m(1100)}，吃饭和门票${m(420)}。`,m(1640)),
- opt('飞到泰国玩',`机票${m(1380)}，住宿${m(330)}，吃饭和门票${m(260)}。`,m(1970)),
- opt('留在柏林','去动物园和露天泳池，晚上回家住。',m(130))])
- const cost=[1640,1970,130][trip]
- pay('分摊房租、餐费、交通和家用',1300);pay('父女俩的假期',cost)
- say([`火车票比飞泰国便宜${m(1260)}，住11晚却贵了${m(770)}。`,`光机票就比去德国海边贵${m(1260)}。当地吃住便宜，整趟下来只多花${m(330)}。`,`你俩在家玩了12天，比去海边省了${m(1510)}。`][trip]+`今年还剩${bonus?30:22}天年假。`)
- const shorter=yield ask('下个月起，每周五都想休息吗？','这家厂允许全职干满两年的员工申请缩短工时，期限6到24个月。厂里同意你先试一年，到期恢复。下面只算工资。',[
- opt('上五休二','每天7小时。按全年算有30天年假，能休6周。',m(2260)+'/月'),
- opt('上四休三','每天7小时，周五到周日连休。按全年算有24天年假，也能休6周。',m(1808)+'/月')])
- const days=shorter?181:224,delta=243*8-days*7
- say(shorter?`从下个月起，工资降到${m(1808)}，每月少拿${m(452)}。儿童津贴照领。`:`你每周五照常上班，每月工资还是${m(2260)}。比上四休三多拿${m(452)}。`)
- qa('在德国，进汽车厂都能这样休吗？','要看工厂和合同。这家厂执行金属行业的集体协议，孩子不到12岁、同住且工龄满两年，才按这里的育儿条件申请换假。换家厂，这8天可能就没有了。')
- qa('换家没这些福利的厂，会差多少？','假设另一家厂每周上五天，每天8小时，年假20天。同样在柏林，按这个日历要上234天班，一年多干'+(234*8-days*7)+'小时。')
- qa('一年上班的天数怎么算的？',`按2026年柏林日历，${shorter?'周一到周四共209天，减4天公共假期和24天年假':'周一到周五共261天，减7天公共假期和30天年假'}。国内按全年248个制度工作日，再休5天年假，每天8小时，不加班。`)
- qa('孩子的津贴一年有多少钱？',`按2026年的标准，一个孩子一年${m(259*12)}。符合条件就能领，不随你每周少上一天班而减少。`)
- d.future=shorter?1808:2260
- return d.end(`你${bonus?'把奖金换成了假':'领了奖金，用了8天年假'}，和女儿${['去了德国海边','飞去泰国','留在柏林过暑假'][trip]}。下个月开始${shorter?'上四休三':'继续双休'}。`,`照新班表干满一年，上班${days}天，休息${365-days}天。${shorter?'休息的日子比上班还多。':''}和国内双休、休5天年假比，少干${delta}小时。按8小时工作制，约等于少上${Math.round(delta/8)}天班。`,'这个月度完假')
-})
-
-job('havana','古巴 哈瓦那','食堂厨师','cuba','突然停电，刚买的一冰箱肉怎么办？','古巴比索',7.14/320,'power cuba',
-'2024年10月全国大停电。只算母子两人的应急预算。价格和经历为剧情模拟，假设每美元换320比索，不能按银行牌价推断家庭购买力。',function*(d){
- const {ask,m,pay,qa,say}=d
- d.head('剩下的买菜钱',3000,['2024年10月，你和母亲住在一起。','这个月的工资扣掉房租和药钱，只剩这笔钱。'])
- d.add('手头的买菜钱',3000,'opening')
- const x=yield ask('市场来了批便宜鸡肉，买多少？','两个人吃一顿，平时要'+m(180)+'，今天只要'+m(120)+'。',[opt('买5顿的量','冰箱里留点空。',m(600)),opt('买够10顿','省得再来排队。',m(1200))])
- const size=x?10:5;pay('鸡肉',size*120)
- say('下午，全国电网出了故障。家里的电炉和冰箱一起停了。')
- const n=Math.floor(size/2)
- const h=yield ask('冰箱里的鸡肉怎么办？','舅舅家有发电机，邻居家有燃气灶。',[opt('和邻居几家一起做饭',`趁肉还新鲜，当天就做。分给邻居后，你家能吃${n}顿。`),opt('叫车送去舅舅家冷冻',`能留下${size}顿，来回车费另付。`,m(650))])
- const kept=h?size:n,avg=(size*120+650*h)/kept;pay('送肉的车费',h*650)
- say(`算上${h?'车费':'分出去的肉'}，原来${m(120)}一顿的鸡肉，现在每顿${m(avg)}。`)
- const f=yield ask('停电第三天，小店开门了。再买点什么？','家里还有米。店主说下一次到货得等几天。',[opt('买四顿罐头','不用开火就能吃。',m(900)),opt('先买两顿面包','剩下的钱留着应急。',m(280))])
- pay(f?'面包':'罐头',f?280:900)
- qa('停电是确有其事吗？','2024年10月18日，古巴全国电网发生故障。接下来几天供电反复中断，各家恢复供电的时间不同。')
- qa('当时少买一点会更划算吗？',h?`同一趟车要花${m(650)}。买5顿每顿${m(250)}，买10顿每顿${m(185)}。`:'按邻居这次的分法，买5顿能留2顿，买10顿能留5顿。')
- qa('这些钱还能买几顿肉？',`要是恢复平时的价格，剩下的钱能买${Math.floor(d.balance/180)}顿两个人吃的鸡肉。`)
- return d.end(`你买了${size}顿鸡肉，${h?'送到舅舅家':'跟邻居分了'}，自家留下${kept}顿。又买了${f?'两顿面包':'四顿罐头'}。`,`特价肉最后每顿比平时还贵${m(avg-180)}。`,'买菜钱')
-})
-
-for(const j of jobs.splice(-2)) legacy[j.id]=j;
+for(const j of jobs.splice(-17)) legacy[j.id]=j;
 const $=s=>document.querySelector(s), stage=$('#stage'),nav=$('#nav'),modal=$('#modal')
 const byId=id=>jobs.find(j=>j.id===id)
 const labels=['zurich','gold','factory','bangkok','nurse','tokyo','pit','zig','havana','andes','crew','rider','tips','truck','clerk','dev','teacher','electric','plumber']
@@ -925,7 +1500,7 @@ const btn=(action,text,cl='')=>`<button class="${cl}" data-go="${action}">${text
 const art=(j,night=false)=>typeof j.art==='number'?cityArt(j.art,night?2:0,'mini'):scene9(j.art)
 const title=j=>j.city+' · '+j.role
 const T='worldshift.14.'
-const storageKey=id=>T+id+(['havana','factory'].includes(id)?'.2':'')
+const storageKey=id=>T+id+(['havana','factory'].includes(id)?'.2':'.3')
 let state={},money=false,cur=null,friend=false,tab='all',timer=0,backTo=null,storage=true
 function seed(){return Math.floor(Math.random()*4294967296)}
 function fresh(){return {a:[],seed:seed()}}
@@ -1016,9 +1591,9 @@ function go(hash,replace=false){
 function route(){
  clearInterval(timer);closeModal()
  let id=location.hash.slice(1)
- const guest=/^share-([a-z]+)-([0-8]{1,10})-([0-9a-z]{1,7})$/.exec(id)
+ const guest=/^share(?:16)?-([a-z]+)-([0-8]{1,10})-([0-9a-z]{1,7})$/.exec(id)
  if(guest){
-  const j=guest[2].length===3&&Object.hasOwnProperty.call(legacy,guest[1])?legacy[guest[1]]:byId(guest[1]),v={a:Array.from(guest[2],Number),seed:parseInt(guest[3],36)}
+  const j=id.startsWith('share-')&&(!['factory','havana'].includes(guest[1])||guest[2].length===3)&&Object.hasOwnProperty.call(legacy,guest[1])?legacy[guest[1]]:byId(guest[1]),v={a:Array.from(guest[2],Number),seed:parseInt(guest[3],36)}
   if(j&&valid(j,v)){const d=play(j,v.a,v.seed,money);if(d.done){friend=true;render(d);return}}
  }
  if(id==='zurich-new')id='zurich'
@@ -1095,8 +1670,9 @@ document.addEventListener('click',e=>{
 
 
 function share(d){
- const url=new URL(location.protocol==='file:'?'https://shaofengzou233-cell.github.io/world-shift/?v=15':location.href)
- url.hash='share-'+d.j.id+'-'+d.a.join('')+'-'+d.seed.toString(36)
+ const url=new URL(location.protocol==='file:'?'https://shaofengzou233-cell.github.io/world-shift/?v=16':location.href)
+ url.searchParams.set('v','16')
+ url.hash='share16-'+d.j.id+'-'+d.a.join('')+'-'+d.seed.toString(36)
  
  const text=title(d.j)+'，'+(d.j.id==='gold'?d.rounds+'个月'+(d.amount<0?'亏了':'净挣'):d.result)+d.m(d.amount)
  openModal('分享我的打工经历',`<div id="poster"></div><p>长按图片保存，或复制链接发给朋友。打开就能看到你的结局。</p><textarea readonly rows="3" id="copyText"></textarea><div class="actions">${btn('copy','复制链接','primary')}${navigator.share?btn('send','系统分享','secondary'):''}</div><p id="status"></p>`)
