@@ -93,7 +93,7 @@ article{width:min(570px,100%);background:var(--card);max-height:89vh;overflow:au
 <section id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden><article><div class="spread"><h2 id="modalTitle"></h2><button class="round" data-go="close" aria-label="关闭">×</button></div><div id="content"></div></article></section>
 <script>
 'use strict'
-const refs={"de": ["https://www.igmetall-bbs.de/fileadmin/user/Dokumente/2025/Quartal_01/TBME24_Ergebnisbroschuere.pdf#page=6", "柏林地区金属工会"], "union": ["https://www.igmetall.de/tarif/tarifrunden/metall-und-elektro/jetzt-gibts-das-tarifliche-zusatzgeld-t-zug", "德国金属工会奖金换假规则"], "au": ["https://au.seek.com/Dump-Truck-Operator-%2B-FIFO-jobs/in-All-Perth-WA", "SEEK · 西澳矿卡招聘"], "au2": ["https://careers.mineralresources.com.au/jobs/heavy-vehicle-fitter-fifo-onslow-wa-australia-2b441af2-2c2e-42ea-861b-ad8d3f9083cb", "西澳矿区招聘与营地待遇"], "super": ["https://www.ato.gov.au/rates/key-superannuation-rates-and-thresholds/?anchor=Superguarantee", "澳洲税务局退休金规则"], "zold": ["https://www.rbz.co.zw/documents/Exchange_Rates/2024/September/RATES_26_SEPTEMBER_2024.pdf#page=1", "津巴布韦央行 · 9月26日"], "zim": ["https://www.rbz.co.zw/documents/Exchange_Rates/2024/September/RATES_27_SEPTEMBER_2024.pdf#page=1", "津巴布韦央行 · 9月27日"], "power": ["https://www.cbsnews.com/news/cuba-blackout-electricity-not-fully-restored-major-power-outage/", "CBS · 2024年10月停电"], "cuba": ["https://eltoque.com/cuba-2024-comer-menos-pagar-mas", "elTOQUE · 2024 古巴食品价格"], "gstudy": ["https://www.lidsen.com/journals/rpse/rpse-02-04-026", "津巴布韦中部省小型金矿调查"], "film": ["https://www.bilibili.com/video/BV17E896RE5G/", "影视飓风 · 非洲淘金"], "pe": ["https://www.ilo.org/es/resource/noticias/cachorreo-el-sistema-con-que-se-explota-laboralmente-los-mineros-en-la", "国际劳工组织 · 秘鲁金矿"], "gang": ["https://www.crisisgroup.org/sites/default/files/294-all-that-glitters-zimbabwe-.pdf#page=19", "国际危机组织 · 矿区冲突"], "ny": ["https://www.nyc.gov/mayors-office/news/2025/04/mayor-adams-full-minimum-pay-rate-app-based-restaurant-delivery-workers-now-in", "纽约市政府 · 2025年外卖报酬"], "nyfaq": ["https://www.nyc.gov/site/dca/workers/workersrights/food-delivery-worker-laws-faqs.page", "纽约市政府计薪问答"], "tip": ["https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa", "美国劳工部 · 小费工资"], "truck": ["https://www.bls.gov/ooh/transportation-and-material-moving/heavy-and-tractor-trailer-truck-drivers.htm", "美国劳工统计局 · 重型卡车司机"], "fmcsa": ["https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations", "美国货运驾驶时限"], "jp": ["https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/chingin/q11.html", "日本厚生劳动省固定加班费问答"], "office": ["https://haken.en-japan.com/shinjukuku/ippanjimu/zaitaku/", "エン派遣 · 新宿办公室招聘"], "tech": ["https://in.indeed.com/career/junior-software-engineer/salaries/Bengaluru--Karnataka", "Indeed · 班加罗尔初级软件工程师"], "clock": ["https://www.timeanddate.com/worldclock/converted.html?p1=179&p2=438", "纽约和班加罗尔时差"], "nhs": ["https://www.nhsemployers.org/articles/pay-scales-202526", "NHS · 2025/26 薪级表"], "night": ["https://www.nhsemployers.org/articles/unsocial-hours-payments", "NHS · 夜间和周日补贴"], "leave": ["https://www.nhsemployers.org/publications/tchandbook", "NHS 年假手册"], "teach": ["https://getintoteaching.education.gov.uk/life-as-a-teacher/pay-and-benefits/teacher-pay", "英国教育部 · 教师薪资"], "teacher": ["https://assets.publishing.service.gov.uk/media/687a6260312ee8a5f0806bb5/School_teachers__pay_and_conditions_document_2025_and_guidance_on_school_teachers__pay_and_conditions.pdf#page=50", "英格兰教师工作条件"], "wire": ["https://www.jobbank.gc.ca/marketreport/wages-occupation/20684/geo9219", "加拿大 Job Bank · 多伦多电工"], "electric": ["https://www.skilledtradesontario.ca/wp-content/uploads/2024/09/Apprenticeship-Programs-Chart-EN-09.06.24.pdf#page=4", "安大略省学徒培训时数"], "pipe": ["https://www.jobbank.gc.ca/marketreport/wages-occupation/4747/22437", "加拿大 Job Bank · 多伦多水管工"], "plumber": ["https://www.skilledtradesontario.ca/trade-information/plumber/", "安大略省水管工资料"], "pay": ["https://dam-api.bfs.admin.ch/hub/api/dam/assets/36195847/master#page=1", "瑞士联邦统计局 · 工资分布"], "norm": ["https://dam-api.bfs.admin.ch/hub/api/dam/assets/36450345/master#page=14", "工资折算方法"], "prop": ["https://data.stadt-zuerich.ch/dataset/bau_hae_preis_stockwerkeigentum_stadtquartier_od5157", "苏黎世市成交数据"], "prem": ["https://www.kkwaedenswil.ch/home/kk/files/Pr%C3%A4mien_2026_KVG_Hausarztversicherung__RS__Kanton_Z%C3%BCrich_Region_1.pdf#page=1", "苏黎世保费表"], "ages": ["https://www.bag.admin.ch/dam/de/sd-web/f8HESC8Hplkf/EFIND2024_d_Franchise_Verteilung_nach_Altersklasse_und_Geschlecht.pdf#page=1", "各年龄段的医保选择"], "med": ["https://www.bag.admin.ch/en/health-insurance-premiums-and-co-payment", "医保自付规则"], "accident": ["https://www.ch.ch/en/retirement/preparing-for-retirement/", "退休后意外险"], "sick": ["https://www.gav-service.ch/gav/705020/version/7/vertrag/13828?date=01.01.2026", "便利店行业协议"], "pen": ["https://faq.bsv.admin.ch/de/berufliche-vorsorge/ich-arbeite-teilzeit-bin-ich-der-beruflichen-vorsorge-versichert", "兼职养老金"], "base": ["https://www.bsv.admin.ch/de/altersvorsorge-beruflichen-vorsorge", "职业养老储蓄规则"], "first": ["https://www.ch.ch/en/work/old-age-pension/oasi/oasi-contributions/", "基本养老保险"], "work": ["https://www.arbeit.swiss/en/jobseekers/insurance-benefits", "失业保险"], "days": ["https://www.arbeit.swiss/api/media/fileservice/sdweb-docs-prod-arbeitswiss-files/files/2026/07/23/c96c36f1-6fa8-4c7d-b828-c982666dffba.pdf#page=15", "领取天数"], "rate": ["https://www.arbeit.swiss/api/media/fileservice/sdweb-docs-prod-arbeitswiss-files/files/2026/06/03/cd4b3cd5-7d5c-4b32-ba68-65eba4075d8a.pdf#page=183", "每日津贴算法"], "hair": ["https://coiffeur-saleh.ch/standorte/shopville-zurich-hb/", "火车站理发店"], "teeth": ["https://www.jkdental.ch/angebot", "JK 洗牙"], "clean": ["https://batmaid.ch/de/plans-overview", "Batmaid 家政"], "id": ["tokyo", "bangkok"], "lc0": ["https://www.hoteljob.in.th/position/129574/", "酒店前台招聘参考"], "lc1": ["https://www.bsrbikeshop.com/motorbike-rentals", "租车行"], "lc2": ["https://kpmg.com/th/en/insights/2026/01/th-tax-news-flash-issue-157.html", "泰国社保"], "lc3": ["https://www.mol.go.th/wp-content/uploads/sites/2/1998/01/Labour_Protection_Act_BE2541.pdf#page=16", "休假规定"], "lc4": ["https://propertyhub.in.th/en/listings/condo-32-sq-m-din-daeng-bangkok-for-850-000---6526316", "32㎡ 挂牌房源"], "lc5": ["https://propertyhub.in.th/en/listings/owner-sale-ideo-sutthisanratchada-1br-34-67-sq-m-24th-floor-fully-furnished-400m-from-mrt-sutthisan---4315670", "地铁旁的公寓"], "lc6": ["https://crew.lawson.co.jp/jobfind-pc/job/Kanto/127269", "罗森新宿门店"], "lc7": ["https://www.keio.co.jp/global/routes/stations/shinjuku/", "京王线票价"], "lc8": ["https://www.lawson.co.jp/sp/recommend/original/detail/1531932_2168.html", "便当"], "lc9": ["https://www.tohotheater.jp/theater/076/price.html", "电影票"], "lc10": ["https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/joken_kankyou_rule.html", "休假规定"], "lc11": ["https://www.gav-service.ch/gav/705020/version/7/vertrag/13828?date=01.01.2026", "行业协议"], "lc12": ["https://www.coop-pronto.ch/de/standorte/zuerich-wehntalerstrasse", "门店"], "lc13": ["https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/steuern-finanzen/steuern/quellensteuer/quellensteuertarif/2026/p208840_QuellensteuerTarif_A_ohne_KS_ENT1.pdf", "预扣税"], "lc14": ["https://www.kkwaedenswil.ch/home/kk/files/Pr%C3%A4mien_2026_KVG_Hausarztversicherung__RS__Kanton_Z%C3%BCrich_Region_1.pdf", "医保"], "lc15": ["https://svazurich.ch/ihr-anliegen/privatpersonen/praemienverbilligung/praemienverbilligung_2026/online-rechner.html", "保费补贴"], "lc16": ["https://www.sbb.ch/en/offers/friends-day-pass-youth", "青年通票"], "lc17": ["https://budgetberatung.ch/fileadmin/budgetberatung.ch/Downloads/DE/RL_BB_mit_WZ/25_26_BB_Einzelperson_mW.pdf", "个人预算"], "lc18": ["https://www.coop.ch/de/lebensmittel/vorraete/grundnahrungsmittel/teigwaren/spaghetti/prix-garantie-spaghetti/p/7362486", "意面"], "lc19": ["https://www.ubereats.com/ch-de/store/la-puro-pizza/tOiLpTqoRNyuQHxhWoR9Ig", "披萨"], "ig": ["https://www.igmetall.de/tarif/tarifrunden/metall-und-elektro/tarifliches-zusatzgeld-oder-acht-freie-tage", "德国金属工会 · 工时和奖金换假"], "child": ["https://www.arbeitsagentur.de/familie-und-kinder/infos-rund-um-kindergeld/kindergeld-anspruch-hoehe-dauer", "德国就业局 · 儿童津贴"], "berlin": ["https://www.berlin.de/tourismus/infos/1887651-1721039-feiertage-schulferien.html", "柏林公共假期"], "cn5": ["https://know.12348.gov.cn/s/relate/?qid=5c207a4c36aec52ac4b1b002", "国内年假"], "nhs26": ["https://www.nhsemployers.org/articles/pay-scales-202627", "NHS 2026/27 薪级"], "teacherPen": ["https://educationhub.blog.gov.uk/2022/11/teachers-pensions-what-you-need-to-know/", "英国教师养老金"], "pensionUK": ["https://www.nhsbsa.nhs.uk/employee-section/understanding-your-statement/pension", "NHS 养老金"], "informal": ["https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40africa/%40ro-abidjan/%40sro-harare/documents/publication/wcms_619740.pdf#page=18", "国际劳工组织 · 津巴布韦非正规就业"], "goldData": ["https://annalsofglobalhealth.org/articles/3621/files/submission/proof/3621-1-14850-1-10-20220315.pdf#page=6", "2020矿工调查 · 第6页"], "deductible": ["https://www.bag.admin.ch/en/health-insurance-optional-deductibles", "瑞士医保自付额"], "ig2": ["https://www.igmetall.de/en/dam/jcr%3A4fbe0571-c39b-4e63-b6be-30fa496b979f/20261104_DFI_Broschuere_2026_2027_final.703453039677fe8f4ca0842de2a258e0.pdf#page=33", "工会缩短工时资格"], "cn": ["https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/ldgx/content/post_12097737.html", "国内制度工作日"], "thaiRoom": ["https://www.renthub.in.th/วินเนอร์-อพาทเมนต์-ประชาสงเคราะห์14แยก14-กดเลื่อนขวาดูรูปภาพ", "曼谷挂牌房源 "], "jp1": ["https://suumo.jp/chintai/jnc_000083410856/", "东京挂牌房源 1"], "jp2": ["https://suumo.jp/chintai/jnc_000111381668/", "东京挂牌房源 2"], "jp3": ["https://suumo.jp/chintai/jnc_000109819662/", "东京挂牌房源 3"], "zh1": ["https://wg27.wgzimmer.ch/wg-zimmer/zuerich/8046-zuerich-d8b3ca8a.html", "苏黎世挂牌房源 1"], "zh2": ["https://www.immoscout24.ch/mieten/4003636398", "苏黎世挂牌房源 2"]}
+const refs={"de": ["https://www.igmetall-bbs.de/fileadmin/user/Dokumente/2025/Quartal_01/TBME24_Ergebnisbroschuere.pdf#page=6", "柏林地区金属工会"], "union": ["https://www.igmetall.de/tarif/tarifrunden/metall-und-elektro/jetzt-gibts-das-tarifliche-zusatzgeld-t-zug", "德国金属工会奖金换假规则"], "au": ["https://au.seek.com/Dump-Truck-Operator-%2B-FIFO-jobs/in-All-Perth-WA", "SEEK · 西澳矿卡招聘"], "au2": ["https://careers.mineralresources.com.au/jobs/heavy-vehicle-fitter-fifo-onslow-wa-australia-2b441af2-2c2e-42ea-861b-ad8d3f9083cb", "西澳矿区招聘与营地待遇"], "super": ["https://www.ato.gov.au/rates/key-superannuation-rates-and-thresholds/?anchor=Superguarantee", "澳洲税务局退休金规则"], "zold": ["https://www.rbz.co.zw/documents/Exchange_Rates/2024/September/RATES_26_SEPTEMBER_2024.pdf#page=1", "津巴布韦央行 · 9月26日"], "zim": ["https://www.rbz.co.zw/documents/Exchange_Rates/2024/September/RATES_27_SEPTEMBER_2024.pdf#page=1", "津巴布韦央行 · 9月27日"], "power": ["https://www.cbsnews.com/news/cuba-blackout-electricity-not-fully-restored-major-power-outage/", "CBS · 2024年10月停电"], "cuba": ["https://eltoque.com/cuba-2024-comer-menos-pagar-mas", "elTOQUE · 2024 古巴食品价格"], "gstudy": ["https://www.lidsen.com/journals/rpse/rpse-02-04-026", "津巴布韦中部省小型金矿调查"], "film": ["https://www.bilibili.com/video/BV17E896RE5G/", "影视飓风 · 非洲淘金"], "pe": ["https://www.ilo.org/es/resource/noticias/cachorreo-el-sistema-con-que-se-explota-laboralmente-los-mineros-en-la", "国际劳工组织 · 秘鲁金矿"], "gang": ["https://www.crisisgroup.org/sites/default/files/294-all-that-glitters-zimbabwe-.pdf#page=19", "国际危机组织 · 矿区冲突"], "ny": ["https://www.nyc.gov/mayors-office/news/2025/04/mayor-adams-full-minimum-pay-rate-app-based-restaurant-delivery-workers-now-in", "纽约市政府 · 2025年外卖报酬"], "nyfaq": ["https://www.nyc.gov/site/dca/workers/workersrights/food-delivery-worker-laws-faqs.page", "纽约市政府计薪问答"], "tip": ["https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa", "美国劳工部 · 小费工资"], "truck": ["https://www.bls.gov/ooh/transportation-and-material-moving/heavy-and-tractor-trailer-truck-drivers.htm", "美国劳工统计局 · 重型卡车司机"], "fmcsa": ["https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations", "美国货运驾驶时限"], "jp": ["https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/chingin/q11.html", "日本厚生劳动省固定加班费问答"], "office": ["https://haken.en-japan.com/shinjukuku/ippanjimu/zaitaku/", "エン派遣 · 新宿办公室招聘"], "tech": ["https://in.indeed.com/career/junior-software-engineer/salaries/Bengaluru--Karnataka", "Indeed · 班加罗尔初级软件工程师"], "clock": ["https://www.timeanddate.com/worldclock/converted.html?p1=179&p2=438", "纽约和班加罗尔时差"], "nhs": ["https://www.nhsemployers.org/articles/pay-scales-202526", "NHS · 2025/26 薪级表"], "night": ["https://www.nhsemployers.org/articles/unsocial-hours-payments", "NHS · 夜间和周日补贴"], "leave": ["https://www.nhsemployers.org/publications/tchandbook", "NHS 年假手册"], "teach": ["https://getintoteaching.education.gov.uk/life-as-a-teacher/pay-and-benefits/teacher-pay", "英国教育部 · 教师薪资"], "teacher": ["https://assets.publishing.service.gov.uk/media/687a6260312ee8a5f0806bb5/School_teachers__pay_and_conditions_document_2025_and_guidance_on_school_teachers__pay_and_conditions.pdf#page=50", "英格兰教师工作条件"], "wire": ["https://www.jobbank.gc.ca/marketreport/wages-occupation/20684/geo9219", "加拿大 Job Bank · 多伦多电工"], "electric": ["https://www.skilledtradesontario.ca/wp-content/uploads/2024/09/Apprenticeship-Programs-Chart-EN-09.06.24.pdf#page=4", "安大略省学徒培训时数"], "pipe": ["https://www.jobbank.gc.ca/marketreport/wages-occupation/4747/22437", "加拿大 Job Bank · 多伦多水管工"], "plumber": ["https://www.skilledtradesontario.ca/trade-information/plumber/", "安大略省水管工资料"], "pay": ["https://dam-api.bfs.admin.ch/hub/api/dam/assets/36195847/master#page=1", "瑞士联邦统计局 · 工资分布"], "norm": ["https://dam-api.bfs.admin.ch/hub/api/dam/assets/36450345/master#page=14", "工资折算方法"], "prop": ["https://data.stadt-zuerich.ch/dataset/bau_hae_preis_stockwerkeigentum_stadtquartier_od5157", "苏黎世市成交数据"], "prem": ["https://www.kkwaedenswil.ch/home/kk/files/Pr%C3%A4mien_2026_KVG_Hausarztversicherung__RS__Kanton_Z%C3%BCrich_Region_1.pdf#page=1", "苏黎世保费表"], "ages": ["https://www.bag.admin.ch/dam/de/sd-web/f8HESC8Hplkf/EFIND2024_d_Franchise_Verteilung_nach_Altersklasse_und_Geschlecht.pdf#page=1", "各年龄段的医保选择"], "med": ["https://www.bag.admin.ch/en/health-insurance-premiums-and-co-payment", "医保自付规则"], "accident": ["https://www.ch.ch/en/retirement/preparing-for-retirement/", "退休后意外险"], "sick": ["https://www.gav-service.ch/gav/705020/version/7/vertrag/13828?date=01.01.2026", "便利店行业协议"], "pen": ["https://faq.bsv.admin.ch/de/berufliche-vorsorge/ich-arbeite-teilzeit-bin-ich-der-beruflichen-vorsorge-versichert", "兼职养老金"], "base": ["https://www.bsv.admin.ch/de/altersvorsorge-beruflichen-vorsorge", "职业养老储蓄规则"], "first": ["https://www.ch.ch/en/work/old-age-pension/oasi/oasi-contributions/", "基本养老保险"], "work": ["https://www.arbeit.swiss/en/jobseekers/insurance-benefits", "失业保险"], "days": ["https://www.arbeit.swiss/api/media/fileservice/sdweb-docs-prod-arbeitswiss-files/files/2026/07/23/c96c36f1-6fa8-4c7d-b828-c982666dffba.pdf#page=15", "领取天数"], "rate": ["https://www.arbeit.swiss/api/media/fileservice/sdweb-docs-prod-arbeitswiss-files/files/2026/06/03/cd4b3cd5-7d5c-4b32-ba68-65eba4075d8a.pdf#page=183", "每日津贴算法"], "hair": ["https://coiffeur-saleh.ch/standorte/shopville-zurich-hb/", "火车站理发店"], "teeth": ["https://www.jkdental.ch/angebot", "JK 洗牙"], "clean": ["https://batmaid.ch/de/plans-overview", "Batmaid 家政"], "id": ["tokyo", "bangkok"], "lc0": ["https://www.hoteljob.in.th/position/129574/", "酒店前台招聘参考"], "lc1": ["https://www.bsrbikeshop.com/motorbike-rentals", "租车行"], "lc2": ["https://kpmg.com/th/en/insights/2026/01/th-tax-news-flash-issue-157.html", "泰国社保"], "lc3": ["https://www.mol.go.th/wp-content/uploads/sites/2/1998/01/Labour_Protection_Act_BE2541.pdf#page=16", "休假规定"], "lc4": ["https://propertyhub.in.th/en/listings/condo-32-sq-m-din-daeng-bangkok-for-850-000---6526316", "32㎡ 挂牌房源"], "lc5": ["https://propertyhub.in.th/en/listings/owner-sale-ideo-sutthisanratchada-1br-34-67-sq-m-24th-floor-fully-furnished-400m-from-mrt-sutthisan---4315670", "地铁旁的公寓"], "lc6": ["https://crew.lawson.co.jp/jobfind-pc/job/Kanto/127269", "罗森新宿门店"], "lc7": ["https://www.keio.co.jp/global/routes/stations/shinjuku/", "京王线票价"], "lc8": ["https://www.lawson.co.jp/sp/recommend/original/detail/1531932_2168.html", "便当"], "lc9": ["https://www.tohotheater.jp/theater/076/price.html", "电影票"], "lc10": ["https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/joken_kankyou_rule.html", "休假规定"], "lc11": ["https://www.gav-service.ch/gav/705020/version/7/vertrag/13828?date=01.01.2026", "行业协议"], "lc12": ["https://www.coop-pronto.ch/de/standorte/zuerich-wehntalerstrasse", "门店"], "lc13": ["https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/steuern-finanzen/steuern/quellensteuer/quellensteuertarif/2026/p208840_QuellensteuerTarif_A_ohne_KS_ENT1.pdf", "预扣税"], "lc14": ["https://www.kkwaedenswil.ch/home/kk/files/Pr%C3%A4mien_2026_KVG_Hausarztversicherung__RS__Kanton_Z%C3%BCrich_Region_1.pdf", "医保"], "lc15": ["https://svazurich.ch/ihr-anliegen/privatpersonen/praemienverbilligung/praemienverbilligung_2026/online-rechner.html", "保费补贴"], "lc16": ["https://www.sbb.ch/en/offers/friends-day-pass-youth", "青年通票"], "lc17": ["https://budgetberatung.ch/fileadmin/budgetberatung.ch/Downloads/DE/RL_BB_mit_WZ/25_26_BB_Einzelperson_mW.pdf", "个人预算"], "lc18": ["https://www.coop.ch/de/lebensmittel/vorraete/grundnahrungsmittel/teigwaren/spaghetti/prix-garantie-spaghetti/p/7362486", "意面"], "lc19": ["https://www.ubereats.com/ch-de/store/la-puro-pizza/tOiLpTqoRNyuQHxhWoR9Ig", "披萨"], "ig": ["https://www.igmetall.de/tarif/tarifrunden/metall-und-elektro/tarifliches-zusatzgeld-oder-acht-freie-tage", "德国金属工会 · 工时和奖金换假"], "child": ["https://www.arbeitsagentur.de/familie-und-kinder/infos-rund-um-kindergeld/kindergeld-anspruch-hoehe-dauer", "德国就业局 · 儿童津贴"], "berlin": ["https://www.berlin.de/tourismus/infos/1887651-1721039-feiertage-schulferien.html", "柏林公共假期"], "cn5": ["https://know.12348.gov.cn/s/relate/?qid=5c207a4c36aec52ac4b1b002", "国内年假"], "nhs26": ["https://www.nhsemployers.org/articles/pay-scales-202627", "NHS 2026/27 薪级"], "teacherPen": ["https://educationhub.blog.gov.uk/2022/11/teachers-pensions-what-you-need-to-know/", "英国教师养老金"], "pensionUK": ["https://www.nhsbsa.nhs.uk/employee-section/understanding-your-statement/pension", "NHS 养老金"], "informal": ["https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40africa/%40ro-abidjan/%40sro-harare/documents/publication/wcms_619740.pdf#page=18", "国际劳工组织 · 津巴布韦非正规就业"], "goldData": ["https://annalsofglobalhealth.org/articles/3621/files/submission/proof/3621-1-14850-1-10-20220315.pdf#page=6", "2020矿工调查 · 第6页"], "deductible": ["https://www.bag.admin.ch/en/health-insurance-optional-deductibles", "瑞士医保自付额"], "ig2": ["https://www.igmetall.de/en/dam/jcr%3A4fbe0571-c39b-4e63-b6be-30fa496b979f/20261104_DFI_Broschuere_2026_2027_final.703453039677fe8f4ca0842de2a258e0.pdf#page=33", "工会缩短工时资格"], "cn": ["https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/ldgx/content/post_12097737.html", "国内制度工作日"], "thaiRoom": ["https://www.renthub.in.th/วินเนอร์-อพาทเมนต์-ประชาสงเคราะห์14แยก14-กดเลื่อนขวาดูรูปภาพ", "曼谷挂牌房源 "], "jp1": ["https://suumo.jp/chintai/jnc_000083410856/", "东京挂牌房源 1"], "jp2": ["https://suumo.jp/chintai/jnc_000111381668/", "东京挂牌房源 2"], "jp3": ["https://suumo.jp/chintai/jnc_000109819662/", "东京挂牌房源 3"], "zh1": ["https://wg27.wgzimmer.ch/wg-zimmer/zuerich/8046-zuerich-d8b3ca8a.html", "苏黎世挂牌房源 1"], "zh2": ["https://www.immoscout24.ch/mieten/4003636398", "苏黎世挂牌房源 2"], "cookCU": ["https://ufdcimages.uflib.ufl.edu/UF/00/09/89/42/01206/04-06-2024.pdf#page=2", "2024年4月 · 奥尔金国企厨师招聘，第2页"], "taxCU": ["https://www.cibercuba.com/s/gacetaoficial/resolucion-41-de-2023-de-ministerio-de-finanzas-y-precios", "古巴工资社保和个税规则 · 第41号决议"], "pesosCU": ["https://www.cibercuba.com/noticias/2024-10-19-u1-e207888-s27061-nid290416-divisas-mantiene-estables-tras-colapso-sistema", "2024年10月19日 · 民间兑换行情"], "hort": ["https://familienportal.berlin.de/artikel/ganztagsbetreuung-fuer-berliner-grundschulkinder", "柏林家庭服务网 · 假期托管时段和申请"], "berlinSchool": ["https://www.berlin.de/sen/bildung/schule/bildungswege/grundschule/start_ins_schulleben_einfache_sprache.pdf#page=12", "柏林教育部门 · 小学一至三年级免费托管"], "leaveDE": ["https://www.gesetze-im-internet.de/burlg/__9.html", "德国联邦休假法第9条 · 年假期间生病"]}
 const jobs=[]
 function job(id,place,role,art,hook,unit,rate,refs,note,play){
  const [country,city]=place.split(' ')
@@ -435,7 +435,7 @@ job('clerk','日本 东京','公司文员','office','工资高的那份工作，
 job('crew','津巴布韦 矿区小镇','临时搬运工','crew','出门前先给钱的临时工，到了才知道要干什么。','美元',7.14,'gang informal',
 '借鉴矿区招工和暴力冲突报道。人物、工钱、回程与合同为虚构的一周。',function*(d){
  const {m,ask,qa,say,add,pay}=d
- d.head('身上只有',45,['再过一周，房东就要来收'+m(36)+'房租。','你每天清早去车站找活。今天有两拨人招工。'])
+ d.head('身上只有',45,['再过一周，房东就要来收'+m(36)+'房租。','你没有固定工资。仓库卸货一天给'+m(12)+'，矿上开价高得多。'])
  add('原有积蓄',45,'opening')
  const x=yield ask('今天跟谁去？','熟人说矿上缺人，具体干什么到了才知道。',[opt('给仓库卸货','干8小时，收工结清。',m(12)),opt('坐车去矿上',`说好一天${m(45)}，上车先给${m(15)}。`)])
  add(x?'预付的钱':'卸货工钱',x?15:12)
@@ -497,33 +497,57 @@ job('electric','加拿大 多伦多','建筑电工','wire','郊区工地多发�
  return d.end(`你在${x?'郊区':'家附近'}干活，${t?'买了检测仪':'按月租检测仪'}，住${h?'一居室':'合租房'}。`,`郊区补贴扣完税，自己开车每月倒贴${m(70.8)}。拼车能多留${m(79.2)}，却要多花40小时通勤和等人。`)
 })
 
-job('factory','德国 柏林','汽车零件厂装配工','mill','年假30天，还能拿奖金换8天假。','欧元',7.8,'de ig ig2 child berlin cn cn5',
-'按适用德国金属行业集体协议、在厂五年、首次申请且获批的会员设计。工资、净奖金及分摊家用是估算。旅行按父女两人预算。结算看七月账单，缩短工时从下月起。全年对比按2026年柏林日历演算，不重复算一次性的8天假。',function*(d){
+job('factory','德国 柏林','汽车零件厂装配工','mill','女儿暑假有免费托管，还要拿奖金换8天假吗？','欧元',7.8,'de ig ig2 child hort berlinSchool leaveDE berlin cn cn5',
+'柏林，2026年。你是适用金属行业集体协议的工会会员，已在厂里干了五年，首次为同住的7岁女儿申请换假。换假和缩短工时均假设提前申请并获批。女儿在开放式全日制小学读书，托管合同含假期。按每周工作5天、30天年假的合同演算。7月只算个人工资、儿童津贴和自己承担的开销。税后奖金、父女旅行和家庭支出为情境估计。短工时工资按比例估算。全年对比用2026年柏林日历，额外换的假不计入常规年假。',function*(d){
  const {m,ask,qa,say,pay,add}=d
- standard(d,2260,['早6点上班，午休半小时，下午1点半下班。每天工作7小时，双休。','每年30天带薪年假。女儿7岁，家里每月另领儿童津贴'+m(259)+'。'])
+ standard(d,2260,['早上6点开工，午休半小时，下午1点半下班。每天工作7小时，双休。','每年30天带薪年假。女儿7岁，每月另领儿童津贴'+m(259)+'。'])
  add('儿童津贴',259)
- const bonus=yield ask('7月发奖金，拿钱还是多休8天？','你在厂里干了5年。按厂里的工会协议，干满两年、家里有不到12岁的孩子，就能申请把这笔奖金换成带薪假。',[
- opt('拿奖金','照常休30天年假。','多拿'+m(540)),opt('多休8天','这8天工资照发，放弃这笔奖金。','共38天')])
+ const bonus=yield ask('暑假有免费托管，还拿奖金换假吗？',`柏林小学一到三年级的孩子，暑假也能免费托管。你在厂里干了5年，女儿还不到12岁。按工会协议，你能把7月的奖金换成8天带薪假。`,[
+  opt('拿奖金','照常休30天年假。','多拿'+m(540)),opt('换8天带薪假','放弃这笔奖金，休假时照发工资。','共38天')])
  add('七月到手奖金',bonus?0:540)
- say(bonus?`请8天假，连上前后两个周末，能一口气休12天。你原来的30天年假一天都没用。`:`算上工资、奖金和儿童津贴，7月一共收到${m(3059)}。`)
- const trip=yield ask('女儿放暑假了，带她去哪儿？','你们有12天时间。出门住11晚，下面是父女两人的总价。这个月家里还有'+m(1300)+'的固定开销。',[
- opt('去德国北边的海滨城市罗斯托克',`火车${m(120)}，住宿${m(1100)}，吃饭和门票${m(420)}。`,m(1640)),
- opt('飞到泰国玩',`机票${m(1380)}，住宿${m(330)}，吃饭和门票${m(260)}。`,m(1970)),
- opt('留在柏林','去动物园和露天泳池，晚上回家住。',m(130))])
- const cost=[1640,1970,130][trip]
- pay('分摊房租、餐费、交通和家用',1300);pay('父女俩的假期',cost)
- say([`火车票比飞泰国便宜${m(1260)}，住11晚却贵了${m(770)}。`,`光机票就比去德国海边贵${m(1260)}。当地吃住便宜，整趟下来只多花${m(330)}。`,`你俩在家玩了12天，比去海边省了${m(1510)}。`][trip]+`今年还剩${bonus?30:22}天年假。`)
- const shorter=yield ask('下个月起，每周五都想休息吗？','这家厂允许全职干满两年的员工申请缩短工时，期限6到24个月。厂里同意你先试一年，到期恢复。下面只算工资。',[
- opt('上五休二','每天7小时。按全年算有30天年假，能休6周。',m(2260)+'/月'),
- opt('上四休三','每天7小时，周五到周日连休。按全年算有24天年假，也能休6周。',m(1808)+'/月')])
- const days=shorter?181:224,delta=243*8-days*7
- say(shorter?`从下个月起，工资降到${m(1808)}，每月少拿${m(452)}。儿童津贴照领。`:`你每周五照常上班，每月工资还是${m(2260)}。比上四休三多拿${m(452)}。`)
- qa('在德国，进汽车厂都能这样休吗？','要看工厂和合同。这家厂执行金属行业的集体协议，孩子不到12岁、同住且工龄满两年，才按这里的育儿条件申请换假。换家厂，这8天可能就没有了。')
- qa('换家没这些福利的厂，会差多少？','假设另一家厂每周上五天，每天8小时，年假20天。同样在柏林，按这个日历要上234天班，一年多干'+(234*8-days*7)+'小时。')
- qa('一年上班的天数怎么算的？',`按2026年柏林日历，${shorter?'周一到周四共209天，减4天公共假期和24天年假':'周一到周五共261天，减7天公共假期和30天年假'}。国内按全年248个制度工作日，再休5天年假，每天8小时，不加班。`)
- qa('孩子的津贴一年有多少钱？',`按2026年的标准，一个孩子一年${m(259*12)}。符合条件就能领，不随你每周少上一天班而减少。`)
+ let extra=bonus?8:0,annual=30
+ const leave=()=>`还剩${annual}天年假${extra?'，另有'+extra+'天换来的假':''}。`
+ say(bonus?`你用${m(540)}换来8天假，平均一天${m(67.5)}。原来的30天年假一天没动。`:`工资、奖金和儿童津贴加起来，7月一共收到${m(d.balance)}。`)
+ const care=yield ask('暑假第一周，谁来带女儿？','你已经给女儿办好了暑假托管。周一到周五，早上7点半到下午4点。你爱人送她，你下班去接。',[
+  opt('去免费托管班','你照常上班，下午两点就能接她。','不花钱，不请假'),
+  opt('请5天假陪她',bonus?'用换来的假，30天年假都留着。':'用5天年假，陪她一整周。','休5天')])
+ if(care){if(bonus)extra-=5;else annual-=5}
+ d.care=care;d.careDays=care?0:5
+ say((care?'这5天你陪女儿去图书馆、骑车。':'五天托管费一分钱没交。你每天两点接到女儿，还能一起过个下午。')+leave())
+ const length=yield ask('接下来想带女儿出去玩几天？','这趟用年假。把前后两个周末连起来，能多休4天。其余时间女儿还能去托管班。',[
+  opt('请5天，连休9天','周六出发，下个周日回来。','住8晚'),
+  opt('请8天，连休12天','周三出发，隔一周的周日回来。','住11晚')])
+ const days=length?8:5,nights=length?11:8
+ annual-=days
+ pay('自己分摊的房租、交通和家用',1300)
+ say(`这个月你要分摊${m(1300)}房租和家用。还剩${m(d.balance)}，超过这个数就得动用积蓄。`)
+ const rail=120,flight=1380,hotel=nights*100,thaiHotel=nights*30,fun=length?420:320,thaiFun=length?260:200
+ const costs=[rail+hotel+fun,flight+thaiHotel+thaiFun,length?130:100]
+ const trip=yield ask('女儿想看海，你们去哪儿？',`下面是父女两个人玩${nights+1}天的总价。`,[
+  opt('去德国北部海滨城市罗斯托克',`火车${m(rail)}，住宿${m(hotel)}，吃饭和门票${m(fun)}。`,m(costs[0])),
+  opt('飞去泰国',`机票${m(flight)}，住宿${m(thaiHotel)}，吃饭和门票${m(thaiFun)}。`,m(costs[1])),
+  opt('留在柏林','跟女儿商量，去附近的湖边和动物园。',m(costs[2]))])
+ pay('父女俩的假期',costs[trip])
+ say(trip===2?`留在柏林比去德国海边省下${m(costs[0]-costs[2])}。`:`去泰国的机票贵${m(flight-rail)}，吃住和门票却便宜${m(hotel+fun-thaiHotel-thaiFun)}。玩${nights+1}天，两趟只差${m(costs[1]-costs[0])}。`)
+ annual+=2
+ const use=yield ask('厂里把两天年假补给你了，怎么用？',`休年假时你发了两天烧。你及时通知了工厂，医生也开了这两天不能工作的证明。按德国法律，这两天不扣年假。${leave()}`,[
+  opt('再陪女儿休个长周末','申请下周五和再下个周一休假，厂里已同意。','连休4天'),
+  opt('留到秋假','这两天照常上班，女儿去免费托管班。','留2天')])
+ if(!use)annual-=2
+ d.annualLeave=annual;d.extraLeave=extra
+ say((use?'女儿去找同学玩了，你留了两天假给秋天。':'你只请了两天假，连着周末，父女俩又一起休了四天。')+leave())
+ const shorter=yield ask('明年想每周五都休息吗？','你在厂里干了5年，符合全职满两年的条件。厂里同意你把每周35小时改成28小时，先试一年，到期恢复。下面只算工资，儿童津贴照领。',[
+  opt('继续上五休二','每天7小时。全年30天带薪年假，能休6周。',m(2260)+'/月'),
+  opt('改成上四休三','每天7小时，周五到周日连休。全年24天带薪年假，也能休6周。',m(1808)+'/月')])
+ const work=shorter?181:224,delta=243*8-work*7
  d.future=shorter?1808:2260
- return d.end(`你${bonus?'把奖金换成了假':'领了奖金，用了8天年假'}，和女儿${['去了德国海边','飞去泰国','留在柏林过暑假'][trip]}。下个月开始${shorter?'上四休三':'继续双休'}。`,`照新班表干满一年，上班${days}天，休息${365-days}天。${shorter?'休息的日子比上班还多。':''}和国内双休、休5天年假比，少干${delta}小时。按8小时工作制，约等于少上${Math.round(delta/8)}天班。`,'这个月度完假')
+ say(shorter?`每月少拿${m(452)}，换来每周五都能休息。儿童津贴还是每月${m(259)}。`:`工资还是每月${m(2260)}，比上四休三多拿${m(452)}。`)
+ qa('柏林小学生放暑假都能免费托管吗？','一到三年级免费，需要先办手续。你女儿申请的是早上7点半到下午4点，假期也能用。想更早送或更晚接，要另外申请。四年级起一般要看家庭收入等情况。')
+ qa('休假时生病，可以直接晚两天回去上班吗？','不能自己延长假期。及时通知单位并按要求证明丧失工作能力后，这两天不扣年假。想哪天再休，得重新申请。')
+ qa('在德国，进汽车厂都能休这么多天吗？','要看工厂和合同。假设另一家厂每周上五天，每天8小时，年假20天。按同一份日历，一年要上234天班，比你多干'+(234*8-work*7)+'小时。')
+ qa('一年上班的天数怎么算的？',`用2026年柏林日历举例，${shorter?'周一到周四共209天，减4天公共假期和24天年假':'周一到周五共261天，减7天公共假期和30天年假'}。没再算拿奖金换的假。国内按全年248个制度工作日，再休5天年假，每天8小时，不加班。`)
+ qa('儿童津贴一年能领多少？',`按2026年的标准，一个孩子一年${m(259*12)}。按这次的泰国报价，攒${Math.ceil((flight+thaiHotel)/259)}个月就够父女俩的机票和住宿。`)
+ return d.end(`你${bonus?'把奖金换成了8天假':'拿了奖金'}。暑假第一周${care?'你请假陪女儿':'女儿去了免费托管班'}，后来你们${['去了德国海边','飞去泰国','留在柏林'][trip]}，一起休了${nights+1}天。${leave()}`,`如果全年都${shorter?'上四休三':'上五休二'}，按2026年日历，上班${work}天，休息${365-work}天。${shorter?'休息的日子比上班还多。':''}和国内双休、休5天年假比，少干${delta}小时。按8小时工作制，约等于少上${Math.round(delta/8)}天班。`,'7月付完开销')
 })
 
 // The bands describe reported individual income, not ore grades or strike rates.
@@ -578,24 +602,34 @@ job('gold','津巴布韦 克奎克韦','淘金人','gold','干满22天，能分�
  picked.length?`如果一直拿日薪，扣掉开销能挣${m(month*72)}。${debt?'你来这里是想发财的，现在连回家的路费都得借。':net===month*72?'两种办法刚好打平。':'你这次'+d.signed(net-month*72)+'。'}`:'手里的钱还包括你出发时的积蓄。这里只算这趟挣的。',month+'个月',net)
 })
 
-job('havana','古巴 哈瓦那','食堂厨师','cuba','突然停电，刚买的一冰箱肉怎么办？','古巴比索',7.14/320,'power cuba',
-'2024年10月全国大停电。只算母子两人的应急预算。价格和经历为剧情模拟，假设每美元换320比索，不能按银行牌价推断家庭购买力。',function*(d){
- const {ask,m,pay,qa,say}=d
- d.head('剩下的买菜钱',3000,['2024年10月，你和母亲住在一起。','这个月的工资扣掉房租和药钱，只剩这笔钱。'])
- d.add('手头的买菜钱',3000,'opening')
- const x=yield ask('市场来了批便宜鸡肉，买多少？','两个人吃一顿，平时要'+m(180)+'，今天只要'+m(120)+'。',[opt('买5顿的量','冰箱里留点空。',m(600)),opt('买够10顿','省得再来排队。',m(1200))])
- const size=x?10:5;pay('鸡肉',size*120)
- say('下午，全国电网出了故障。家里的电炉和冰箱一起停了。')
- const n=Math.floor(size/2)
- const h=yield ask('冰箱里的鸡肉怎么办？','舅舅家有发电机，邻居家有燃气灶。',[opt('和邻居几家一起做饭',`趁肉还新鲜，当天就做。分给邻居后，你家能吃${n}顿。`),opt('叫车送去舅舅家冷冻',`能留下${size}顿，来回车费另付。`,m(650))])
- const kept=h?size:n,avg=(size*120+650*h)/kept;pay('送肉的车费',h*650)
- say(`算上${h?'车费':'分出去的肉'}，原来${m(120)}一顿的鸡肉，现在每顿${m(avg)}。`)
- const f=yield ask('停电第三天，小店开门了。再买点什么？','家里还有米。店主说下一次到货得等几天。',[opt('买四顿罐头','不用开火就能吃。',m(900)),opt('先买两顿面包','剩下的钱留着应急。',m(280))])
- pay(f?'面包':'罐头',f?280:900)
- qa('停电是确有其事吗？','2024年10月18日，古巴全国电网发生故障。接下来几天供电反复中断，各家恢复供电的时间不同。')
- qa('当时少买一点会更划算吗？',h?`同一趟车要花${m(650)}。买5顿每顿${m(250)}，买10顿每顿${m(185)}。`:'按邻居这次的分法，买5顿能留2顿，买10顿能留5顿。')
- qa('这些钱还能买几顿肉？',`要是恢复平时的价格，剩下的钱能买${Math.floor(d.balance/180)}顿两个人吃的鸡肉。`)
- return d.end(`你买了${size}顿鸡肉，${h?'送到舅舅家':'跟邻居分了'}，自家留下${kept}顿。又买了${f?'两顿面包':'四顿罐头'}。`,`特价肉最后每顿比平时还贵${m(avg-180)}。`,'买菜钱')
+job('havana','古巴 哈瓦那','食堂厨师','cuba','5公斤鸡腿，差不多是半个月工资。','古巴比索',7.14/325,'cookCU taxCU pesosCU power cuba',
+'2024年10月的哈瓦那。没查到当地食堂厨师的工资单，参考当年奥尔金一家国企招聘厨师的月薪2540比索。假设无奖金，扣5%社保，低于当时个税起征点。参考停电期间民间汇率，每美元325比索，按7.14元折算。5公斤鸡腿和大米参考当年年底哈瓦那价格，并非停电当天的报价。排班、家用、应急餐和其他价格为剧情估算。',function*(d){
+ const {ask,m,add,pay,qa,say}=d
+ const gross=2540,insurance=gross*.05,wage=gross-insurance
+ add('食堂月薪',gross);pay('个人社保',insurance);pay('母亲的药费',250);pay('水电和车费',150)
+ d.head('每月到手约',wage,['2024年10月。每天工作8小时，双休。',
+  `家里不用交房租。给母亲买药花了${m(250)}，水电和车费花了${m(150)}。这个月你和母亲还剩${m(d.balance)}买菜。`])
+ const x=yield ask('下班路上，鸡腿打折了。买多少？',`家里还有米和豆子。你俩一顿吃半公斤鸡腿。买5公斤，就得花掉半个月工资。`,[
+  opt('买2公斤','够两个人吃4顿。',m(600)),opt('买5公斤','够吃10顿，每顿能省'+m(30)+'。',m(1200))])
+ const size=x?10:4,price=x?1200:600
+ pay('鸡腿',price)
+ say(`买完鸡腿，手里还有${m(d.balance)}。10月18日，古巴全国电网瘫痪。你家的冰箱和电炉都停了。`)
+ const h=yield ask('刚买的鸡腿怎么办？','隔壁几家正凑在一起用燃气灶做饭。舅舅家有发电机，冰箱还开着。',[
+  opt('分一半给邻居','大家一起做饭，你和母亲能分到'+size/2+'顿。','不用花钱'),opt('叫车送到舅舅家','把肉冻起来，能留下全部'+size+'顿。来回车费要自己出。',m(500))])
+ const kept=h?size:size/2,unit=(price+500*h)/kept
+ pay('送鸡腿的车费',500*h)
+ say(`${h?'算上来回车费':'分了一半给邻居'}，原来${m(price/size)}一顿的鸡腿，现在每顿合${m(unit)}。你还有${m(d.balance)}。`)
+ const s=yield ask('食堂有发电机，你愿意换到晚班吗？','接下来三天，单位给附近居民做晚饭。两班工资一样。',[
+  opt('继续上早班','下午两点回家陪母亲。晚饭还得自己想办法。'),
+  opt('改上晚班','晚上九点下班。食堂管晚饭，还能给母亲带一份。')])
+ say(s?`你和母亲这三天的晚饭都有着落了。按街口一份饭${m(100)}算，六份饭值${m(600)}。`:'下午两点你就到家了。母亲说家里还没来电，街口的小店倒是开门了。')
+ const f=yield ask(s?'家里还要备点什么？':'今晚吃什么？',`你手里还有${m(d.balance)}。${s?'店主说下次进货要等几天。':'你俩在家都没法开火。'}`,[opt(s?'补一公斤大米':'买两份热饭',s?'等来电以后再煮。':'拎回家就能吃。',m(s?250:200)),opt('买面包和罐头','够两个人吃两顿。',m(300))])
+ pay(f?'面包和罐头':s?'大米':'两份热饭',f?300:s?250:200)
+ qa('一个月工资真只够买两袋鸡腿吗？',`按这次的价格，两袋要${m(2400)}，你整月到手${m(wage)}，还剩${m(wage-2400)}。这还没付水电和药费。`)
+ qa('这份工资是怎么来的？',`参考2024年古巴奥尔金一家国企招厨师的月薪${m(gross)}，扣掉${m(insurance)}社保。哈瓦那这家食堂的实际工资可能不同。`)
+ qa('古巴当时真的全国停电了吗？','2024年10月18日古巴全国电网发生故障。此后几天，供电反复中断，各家恢复供电的时间不一样。')
+ qa('为什么折成人民币这么少？','这局采用停电时当地民间市场的汇率。银行牌价和民间汇率差别很大。工资和鸡肉都用比索算，换个显示货币，一袋鸡腿还是要花掉将近一半工资。')
+ return d.end(`你在食堂干了一个月，到手${m(wage)}。买了${x?5:2}公斤鸡腿，${h?'叫车送去了舅舅家':'和邻居分了一半'}。你${s?'换到晚班，带回了母亲的晚饭':'留在早班，下午回家陪母亲'}。`,`光是这${kept}顿鸡腿，连同${h?'车费':'分给邻居的那份'}，就花了月工资的${pct(price+h*500,wage)}。剩下的钱还要用到月底。`,'停电第三天，手里')
 })
 
 job('nurse','英国 曼彻斯特','医院护士','hospital','同样干三天，周日白班比平日夜班多拿多少？','英镑',9.1,'nhs26 night leave pensionUK',
@@ -831,6 +865,57 @@ job('zurich','瑞士 苏黎世','便利店店员',2,'上三休四，年假和养
  return d.end(`你${schedule[w]}，${h?'自己住一套小公寓':'和室友合租'}。${['平时自己做饭','每周出去吃一顿','经常下馆子'][f]}，休息日${['骑车去湖边','和朋友坐火车出游','去雪山住了一晚'][e]}。`,`算上第13个月工资${m(wage)}，按这个月的开销，一年${annual<0?'还差':'能存'}${m(annual)}。`)
 })
 
+const legacy={};
+job('factory','德国 柏林','汽车零件厂装配工','mill','年假30天，还能拿奖金换8天假。','欧元',7.8,'de ig ig2 child berlin cn cn5',
+'按适用德国金属行业集体协议、在厂五年、首次申请且获批的会员设计。工资、净奖金及分摊家用是估算。旅行按父女两人预算。结算看七月账单，缩短工时从下月起。全年对比按2026年柏林日历演算，不重复算一次性的8天假。',function*(d){
+ const {m,ask,qa,say,pay,add}=d
+ standard(d,2260,['早6点上班，午休半小时，下午1点半下班。每天工作7小时，双休。','每年30天带薪年假。女儿7岁，家里每月另领儿童津贴'+m(259)+'。'])
+ add('儿童津贴',259)
+ const bonus=yield ask('7月发奖金，拿钱还是多休8天？','你在厂里干了5年。按厂里的工会协议，干满两年、家里有不到12岁的孩子，就能申请把这笔奖金换成带薪假。',[
+ opt('拿奖金','照常休30天年假。','多拿'+m(540)),opt('多休8天','这8天工资照发，放弃这笔奖金。','共38天')])
+ add('七月到手奖金',bonus?0:540)
+ say(bonus?`请8天假，连上前后两个周末，能一口气休12天。你原来的30天年假一天都没用。`:`算上工资、奖金和儿童津贴，7月一共收到${m(3059)}。`)
+ const trip=yield ask('女儿放暑假了，带她去哪儿？','你们有12天时间。出门住11晚，下面是父女两人的总价。这个月家里还有'+m(1300)+'的固定开销。',[
+ opt('去德国北边的海滨城市罗斯托克',`火车${m(120)}，住宿${m(1100)}，吃饭和门票${m(420)}。`,m(1640)),
+ opt('飞到泰国玩',`机票${m(1380)}，住宿${m(330)}，吃饭和门票${m(260)}。`,m(1970)),
+ opt('留在柏林','去动物园和露天泳池，晚上回家住。',m(130))])
+ const cost=[1640,1970,130][trip]
+ pay('分摊房租、餐费、交通和家用',1300);pay('父女俩的假期',cost)
+ say([`火车票比飞泰国便宜${m(1260)}，住11晚却贵了${m(770)}。`,`光机票就比去德国海边贵${m(1260)}。当地吃住便宜，整趟下来只多花${m(330)}。`,`你俩在家玩了12天，比去海边省了${m(1510)}。`][trip]+`今年还剩${bonus?30:22}天年假。`)
+ const shorter=yield ask('下个月起，每周五都想休息吗？','这家厂允许全职干满两年的员工申请缩短工时，期限6到24个月。厂里同意你先试一年，到期恢复。下面只算工资。',[
+ opt('上五休二','每天7小时。按全年算有30天年假，能休6周。',m(2260)+'/月'),
+ opt('上四休三','每天7小时，周五到周日连休。按全年算有24天年假，也能休6周。',m(1808)+'/月')])
+ const days=shorter?181:224,delta=243*8-days*7
+ say(shorter?`从下个月起，工资降到${m(1808)}，每月少拿${m(452)}。儿童津贴照领。`:`你每周五照常上班，每月工资还是${m(2260)}。比上四休三多拿${m(452)}。`)
+ qa('在德国，进汽车厂都能这样休吗？','要看工厂和合同。这家厂执行金属行业的集体协议，孩子不到12岁、同住且工龄满两年，才按这里的育儿条件申请换假。换家厂，这8天可能就没有了。')
+ qa('换家没这些福利的厂，会差多少？','假设另一家厂每周上五天，每天8小时，年假20天。同样在柏林，按这个日历要上234天班，一年多干'+(234*8-days*7)+'小时。')
+ qa('一年上班的天数怎么算的？',`按2026年柏林日历，${shorter?'周一到周四共209天，减4天公共假期和24天年假':'周一到周五共261天，减7天公共假期和30天年假'}。国内按全年248个制度工作日，再休5天年假，每天8小时，不加班。`)
+ qa('孩子的津贴一年有多少钱？',`按2026年的标准，一个孩子一年${m(259*12)}。符合条件就能领，不随你每周少上一天班而减少。`)
+ d.future=shorter?1808:2260
+ return d.end(`你${bonus?'把奖金换成了假':'领了奖金，用了8天年假'}，和女儿${['去了德国海边','飞去泰国','留在柏林过暑假'][trip]}。下个月开始${shorter?'上四休三':'继续双休'}。`,`照新班表干满一年，上班${days}天，休息${365-days}天。${shorter?'休息的日子比上班还多。':''}和国内双休、休5天年假比，少干${delta}小时。按8小时工作制，约等于少上${Math.round(delta/8)}天班。`,'这个月度完假')
+})
+
+job('havana','古巴 哈瓦那','食堂厨师','cuba','突然停电，刚买的一冰箱肉怎么办？','古巴比索',7.14/320,'power cuba',
+'2024年10月全国大停电。只算母子两人的应急预算。价格和经历为剧情模拟，假设每美元换320比索，不能按银行牌价推断家庭购买力。',function*(d){
+ const {ask,m,pay,qa,say}=d
+ d.head('剩下的买菜钱',3000,['2024年10月，你和母亲住在一起。','这个月的工资扣掉房租和药钱，只剩这笔钱。'])
+ d.add('手头的买菜钱',3000,'opening')
+ const x=yield ask('市场来了批便宜鸡肉，买多少？','两个人吃一顿，平时要'+m(180)+'，今天只要'+m(120)+'。',[opt('买5顿的量','冰箱里留点空。',m(600)),opt('买够10顿','省得再来排队。',m(1200))])
+ const size=x?10:5;pay('鸡肉',size*120)
+ say('下午，全国电网出了故障。家里的电炉和冰箱一起停了。')
+ const n=Math.floor(size/2)
+ const h=yield ask('冰箱里的鸡肉怎么办？','舅舅家有发电机，邻居家有燃气灶。',[opt('和邻居几家一起做饭',`趁肉还新鲜，当天就做。分给邻居后，你家能吃${n}顿。`),opt('叫车送去舅舅家冷冻',`能留下${size}顿，来回车费另付。`,m(650))])
+ const kept=h?size:n,avg=(size*120+650*h)/kept;pay('送肉的车费',h*650)
+ say(`算上${h?'车费':'分出去的肉'}，原来${m(120)}一顿的鸡肉，现在每顿${m(avg)}。`)
+ const f=yield ask('停电第三天，小店开门了。再买点什么？','家里还有米。店主说下一次到货得等几天。',[opt('买四顿罐头','不用开火就能吃。',m(900)),opt('先买两顿面包','剩下的钱留着应急。',m(280))])
+ pay(f?'面包':'罐头',f?280:900)
+ qa('停电是确有其事吗？','2024年10月18日，古巴全国电网发生故障。接下来几天供电反复中断，各家恢复供电的时间不同。')
+ qa('当时少买一点会更划算吗？',h?`同一趟车要花${m(650)}。买5顿每顿${m(250)}，买10顿每顿${m(185)}。`:'按邻居这次的分法，买5顿能留2顿，买10顿能留5顿。')
+ qa('这些钱还能买几顿肉？',`要是恢复平时的价格，剩下的钱能买${Math.floor(d.balance/180)}顿两个人吃的鸡肉。`)
+ return d.end(`你买了${size}顿鸡肉，${h?'送到舅舅家':'跟邻居分了'}，自家留下${kept}顿。又买了${f?'两顿面包':'四顿罐头'}。`,`特价肉最后每顿比平时还贵${m(avg-180)}。`,'买菜钱')
+})
+
+for(const j of jobs.splice(-2)) legacy[j.id]=j;
 const $=s=>document.querySelector(s), stage=$('#stage'),nav=$('#nav'),modal=$('#modal')
 const byId=id=>jobs.find(j=>j.id===id)
 const labels=['zurich','gold','factory','bangkok','nurse','tokyo','pit','zig','havana','andes','crew','rider','tips','truck','clerk','dev','teacher','electric','plumber']
@@ -840,6 +925,7 @@ const btn=(action,text,cl='')=>`<button class="${cl}" data-go="${action}">${text
 const art=(j,night=false)=>typeof j.art==='number'?cityArt(j.art,night?2:0,'mini'):scene9(j.art)
 const title=j=>j.city+' · '+j.role
 const T='worldshift.14.'
+const storageKey=id=>T+id+(['havana','factory'].includes(id)?'.2':'')
 let state={},money=false,cur=null,friend=false,tab='all',timer=0,backTo=null,storage=true
 function seed(){return Math.floor(Math.random()*4294967296)}
 function fresh(){return {a:[],seed:seed()}}
@@ -850,11 +936,11 @@ function valid(j,o){
 try{
  money=localStorage.getItem(T+'local')==='1'
  for(const j of jobs){
-  const v=JSON.parse(localStorage.getItem(T+j.id)||'null')
+  const v=JSON.parse(localStorage.getItem(storageKey(j.id))||'null')
   if(valid(j,v))state[j.id]=v
  }
 }catch{storage=false}
-function save(id,val){try{localStorage.setItem(T+id,JSON.stringify(val))}catch{storage=false}}
+function save(id,val){try{localStorage.setItem(storageKey(id),JSON.stringify(val))}catch{storage=false}}
 const topPage=()=>{window.scrollTo(0,0);stage.focus({preventScroll:true})}
 function catalog(){
  cur=null;friend=false;document.title='全球打工重开'
@@ -888,7 +974,7 @@ function options(d){
 }
 function outcome(d){
  const gold=d.j.id==='gold',label=gold?d.rounds+'个月'+(d.amount<0?'亏了':d.amount?'净挣':'收支相抵'):d.result
- const old=friend?state[d.j.id]:null
+ const old=friend&&d.j===byId(d.j.id)?state[d.j.id]:null
  return `<section class="result"><p>${d.story}</p><span>${label}</span><h2 class="${d.amount<0?'loss':''}">${d.m(d.amount)}</h2><p class="insight">${d.fact}</p></section>
  ${old&&play(d.j,old.a,old.seed).done?compare(d,play(d.j,old.a,old.seed,money)):''}
  <section class="faq"><h2>你可能还想知道</h2>${d.faq.map(([q,t],i)=>details('q'+i,q,t)).join('')}</section>
@@ -932,7 +1018,7 @@ function route(){
  let id=location.hash.slice(1)
  const guest=/^share-([a-z]+)-([0-8]{1,10})-([0-9a-z]{1,7})$/.exec(id)
  if(guest){
-  const j=byId(guest[1]),v={a:Array.from(guest[2],Number),seed:parseInt(guest[3],36)}
+  const j=guest[2].length===3&&Object.hasOwnProperty.call(legacy,guest[1])?legacy[guest[1]]:byId(guest[1]),v={a:Array.from(guest[2],Number),seed:parseInt(guest[3],36)}
   if(j&&valid(j,v)){const d=play(j,v.a,v.seed,money);if(d.done){friend=true;render(d);return}}
  }
  if(id==='zurich-new')id='zurich'
@@ -1009,7 +1095,7 @@ document.addEventListener('click',e=>{
 
 
 function share(d){
- const url=new URL(location.protocol==='file:'?'https://shaofengzou233-cell.github.io/world-shift/?v=14':location.href)
+ const url=new URL(location.protocol==='file:'?'https://shaofengzou233-cell.github.io/world-shift/?v=15':location.href)
  url.hash='share-'+d.j.id+'-'+d.a.join('')+'-'+d.seed.toString(36)
  
  const text=title(d.j)+'，'+(d.j.id==='gold'?d.rounds+'个月'+(d.amount<0?'亏了':'净挣'):d.result)+d.m(d.amount)
